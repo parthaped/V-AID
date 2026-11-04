@@ -30,10 +30,10 @@ Rule the diagram encodes: nothing in the cloud band or the on-robot computer can
 
 ```mermaid
 flowchart TB
-  subgraph CLOUD["Cloud / edge (optional, 5G or Wi-Fi, never receives biometrics)"]
-    cloud[Cloud LLM planner] <-.-> edge[Home edge node] <-.-> app[Caregiver app] <-.-> fiveg[5G + Wi-Fi module]
+  subgraph CLOUD["Home edge node / cloud (Wi-Fi, never receives biometrics)"]
+    cloud[Cloud LLM planner] <-.-> edge[Home edge node, team laptop] <-.-> app[Caregiver app] <-.-> fiveg[Wi-Fi, 5G if sponsored]
   end
-  subgraph JETSON["On-robot computer: Jetson Orin Nano Super 8 GB, ROS 2"]
+  subgraph JETSON["On-robot computer: Raspberry Pi 5 8 GB (Jetson if loaned), ROS 2"]
     mic[Mic array] --> asr[Wake word + ASR]
     mic --> ident[Identity: ArcFace + ECAPA fusion]
     cam[OAK-D Lite] --> ident
@@ -57,8 +57,8 @@ flowchart TB
   exec -- motion targets + heartbeat --> arm
   exec -- motion targets + heartbeat --> gait
   subgraph HW["Actuators and sensors"]
-    legs[12 leg actuators] 
-    armact[5 arm actuators + wrist lock]
+    legs[12 DIY QDD leg joints] 
+    armact[6 arm servos]
     sens[IMU, ToF, bumpers]
     bms[Battery + BMS]
     estop[E-stop button]
@@ -74,7 +74,7 @@ flowchart TB
 
 ![Electrical power and bus diagram](diagrams/fig2-electrical-power.svg)
 
-Three rails. The 12 V and 5 V rails are always on so the safety MCU, radios and Jetson stay up; only the 24 V motor bus passes through the contactor that the E-stop button and the safety MCU open. Data buses: CAN FD between the MCU and all actuator drivers, UART or CAN between the Jetson and the MCU, USB 3 for the camera and microphone array.
+Three rails. The 12 V and 5 V rails are always on so the safety MCU, radio and main computer stay up; only the 24 V motor bus passes through the contactor that the E-stop button and the safety MCU open. Data buses: two CAN 2.0B buses from the MCU to the leg drivers (six joints each), a CAN-to-servo bridge for the arm, UART or CAN between the main computer and the MCU, USB 3 for the camera and microphone array.
 
 ## Figure 3. Spoken-request data flow and latency budget
 
@@ -89,7 +89,7 @@ flowchart LR
   voice -- v --> fuse
   asr -- request text --> rag[Memory retrieval, < 200 ms]
   fuse -- speaker card --> rag
-  rag --> ctx[Context assembly] --> llm[Local LLM 3B, first token < 0.5 s]
+  rag --> ctx[Context assembly] --> llm[LLM planner: edge node 7B, or local 1.5B fallback]
   llm -- JSON skill call --> val[Validator + TTS confirmation]
   val -- user says yes --> exec[Skill executor]
   exec -- outcome + transcript --> learn[Post-task extraction]
@@ -150,7 +150,7 @@ flowchart LR
   subgraph READ["Read path, before every request"]
     q[Query builder] --> ret[Hybrid retrieval, audience filter] --> ctx[Context assembler]
   end
-  subgraph STORE["Stores on NVMe"]
+  subgraph STORE["Stores on the main computer SSD"]
     sql[(SQLite: people, objects, places, preferences, tasks, memories)]
     vec[(Vector index, 384-d)]
   end
@@ -161,11 +161,11 @@ flowchart LR
   ret <-- kNN --> vec
   wr -- rows --> sql
   wr -- embed + insert --> vec
-  ctx --> llm[Local LLM] -- skill JSON --> exe[Skill executor] -- outcome --> usr[Transcript] -- after task --> ext
+  ctx --> llm[LLM planner] -- skill JSON --> exe[Skill executor] -- outcome --> usr[Transcript] -- after task --> ext
 ```
 
 ## Figure 7. Leg actuator unit
 
 ![Leg actuator unit](diagrams/fig7-leg-actuator.svg)
 
-Salvaged 6374-class outrunner, printed 8:1 planetary, 14-bit output encoder, FOC driver on CAN FD. Target 0.8 kg, 20 N·m peak, about USD 90 per unit; validated on the single-leg rig against one purchased reference actuator before building twelve.
+The baseline leg joint for the USD 1–2k budget: 8308 or 6374-class outrunner, printed 8:1 planetary, 14-bit output encoder, one axis of an MKS XDrive Mini on CAN 2.0B. Target 0.65 kg, 20 N·m peak, about USD 90 per joint; twelve per robot. Integrated units (Damiao, RobStride) are the upgrade if funding allows; see actuator-sourcing.md.

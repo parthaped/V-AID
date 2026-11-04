@@ -6,6 +6,16 @@
 
 **Recommendation (summary):** put the **Jetson Orin Nano Super Developer Kit (8 GB)** on the robot. The 2019 "Jetson Nano" is not a candidate anymore; Orin Nano is its current replacement, and the Super firmware upgrade (December 2024) raised it to the performance class we need at the same USD 249 price. Keep a **Raspberry Pi 5** as the engineering fallback and as the rolling-testbed brain in January. Use an **M1 (or newer) Mac mini**, if the team already owns one, as a *home edge node* on the Wi-Fi network for a larger model and nightly memory consolidation, never on the robot.
 
+## Budget revision, 2026-11-04
+
+The team set the prototype budget at USD 1,000 to 2,000 delivered. Twelve leg joints take about USD 1,080 of that, so the on-robot computer becomes the **Raspberry Pi 5 8 GB** (USD 80 to 90, or a department loan), with three changes that keep the agentic stack responsive:
+
+1. **Vision moves onto the camera.** The OAK-D Lite (already owned) runs object detection and face detection on its own chip, so the Pi does not carry YOLO or SCRFD.
+2. **The planner moves to a home edge node.** A team laptop runs a 7B-class model under Ollama over Wi-Fi and returns one skill call; this replaces the 3B model that would have run on the Jetson.
+3. **The Pi keeps a small fallback model.** Qwen2.5-1.5B at Q4 runs at about 8 to 15 tokens/s on a Pi 5, enough to map a simple request to the fixed skill menu when the edge node is off, at 2 to 3 s instead of under 2 s.
+
+PR-11 is relaxed to under 3 s with the edge node. The Jetson Orin Nano Super remains the technically better host (the matrix below is unchanged) and is fitted if the department, an advisor's lab or NVIDIA lends or sponsors one; no software changes are needed, since the skill menu and ROS 2 interfaces are the same.
+
 Figures below are from vendor datasheets and published community benchmarks as of late 2026 and are marked where they should be re-verified before the final report.
 
 ---
@@ -118,9 +128,9 @@ Cloud (optional, Verizon 5G)
   Hosted LLM API for hard multi-step plans when the edge node is unreachable; never receives biometrics
 ```
 
-Model choices to start with on the Jetson (swap freely, the skill menu is the stable interface): Qwen2.5-3B-Instruct or Llama-3.2-3B-Instruct at Q4 for request understanding; bge-small-en-v1.5 for embeddings; Whisper small (TensorRT); SCRFD + ArcFace (InsightFace) for faces; ECAPA-TDNN (SpeechBrain) for voices; YOLO11n for objects; Piper for speech.
+Model choices if a Jetson is fitted (swap freely, the skill menu is the stable interface): Qwen2.5-3B-Instruct or Llama-3.2-3B-Instruct at Q4 for request understanding; bge-small-en-v1.5 for embeddings; Whisper small (TensorRT); SCRFD + ArcFace (InsightFace) for faces; ECAPA-TDNN (SpeechBrain) for voices; YOLO11n for objects; Piper for speech.
 
-## 5. Memory budget on the Jetson (to be measured in week 1)
+## 5. Memory budget if a Jetson is fitted (to be measured in week 1)
 
 | Component | Target RSS |
 |---|---|

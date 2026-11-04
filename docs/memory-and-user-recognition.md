@@ -47,7 +47,7 @@ Owner says: "V-AID, this is my daughter Maria." The robot: asks Maria to look at
 
 ### 2.1 Stores
 
-Two stores on the Jetson's NVMe, both plain files so the team can inspect them:
+Two stores on the main computer's SSD, both plain files so the team can inspect them:
 
 **Structured store (SQLite).** Tables:
 
@@ -112,16 +112,17 @@ Request: "bring me the 10 mm wrench"
 
 ---
 
-## 3. Models and resources (on the Jetson)
+## 3. Models and resources (Raspberry Pi 5 baseline; Jetson if fitted)
 
 | Function | Model | Size | Latency target |
 |---|---|---|---|
 | Wake word | openWakeWord | 1 MB | always on |
-| ASR | Whisper small, TensorRT | 0.5 GB | under 0.7 s per 4 s |
-| Face | SCRFD-2.5G + ArcFace r50 (buffalo_s pack) | 0.1 GB | under 50 ms per frame |
+| ASR | Whisper base on the Pi 5 CPU (small, TensorRT, on a Jetson) | 0.2 GB | about 1 s per 4 s, verify |
+| Face | SCRFD detection on the OAK-D's own chip; ArcFace embedding on the OAK-D or the Pi 5 | 0.1 GB | under 100 ms per face |
 | Voice | ECAPA-TDNN | 0.1 GB | under 300 ms |
 | Embeddings | bge-small-en-v1.5 | 0.1 GB | under 30 ms |
-| LLM | Qwen2.5-3B-Instruct Q4 (or Llama-3.2-3B) | 2.5 GB | first token under 0.5 s |
+| LLM, planner | Qwen2.5-7B-Instruct Q4 on the edge node (laptop, Ollama) | on laptop | first token under 0.5 s |
+| LLM, on-robot fallback | Qwen2.5-1.5B-Instruct Q4 on the Pi 5 (3B on a Jetson) | 1.5 GB | 8 to 15 tokens/s, verify |
 | TTS | Piper | 0.1 GB | under 300 ms |
 
 Cloud or edge planner (optional, FR-21): a larger hosted or edge-node model receives the same context minus biometrics, for requests the local model marks as "needs_plan" (multi-step, ambiguous). The local executor still validates every step.

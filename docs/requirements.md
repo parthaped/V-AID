@@ -3,7 +3,7 @@
 **Project:** V-AID, a legged robot dog with an arm and a memory
 **Course:** Rutgers ECE Senior Capstone Design, 14:332:449 (Fall 2026) and 14:332:448 (Spring 2027)
 **Team project number:** S27-__ (assign when issued on Canvas)
-**Document status:** Draft 0.3, 2026-11-03. Supersedes the vision board V1.1 as the source of truth for *what* V-AID must do.
+**Document status:** Draft 0.4, 2026-11-04. Budget revised to USD 1,000 to 2,000 delivered. Source of truth for *what* V-AID must do; the vision board (V1.2) summarizes it.
 
 This document follows the four-part structure the department asks for in the conceptual design report (Recognize the need, Define the scope, Preliminary design, Plan the project) so it can be condensed straight into the 3 to 6 page IEEE-format report. Companion documents: [statement-of-work.md](statement-of-work.md), [compute-host-selection.md](compute-host-selection.md), [memory-and-user-recognition.md](memory-and-user-recognition.md), [actuator-sourcing.md](actuator-sourcing.md), [references.md](references.md).
 
@@ -25,7 +25,7 @@ The gap V-AID targets is a robot that is **capable enough to fetch and carry**, 
 | Boston Dynamics Spot + Arm | yes | yes | no | six figures |
 | Sony aibo | yes (toy scale) | no | recognizes faces, no tasks | USD 2.9k + cloud fee |
 | Service dog | yes | mouth | yes | USD 20k to 50k, waitlist |
-| **V-AID (target)** | **yes** | **yes, 3 swappable hands** | **yes, face + voice + memory** | **under USD 5k BOM** |
+| **V-AID (target)** | **yes** | **yes, soft hand (3 swappable hands stretch)** | **yes, face + voice + memory** | **USD 1–2k BOM** |
 
 Enabling trends: open-source quadruped controllers trained in simulation, small open-weight language models that run on a 25 W embedded GPU, robot memory research (NVIDIA ReMEmbR and similar long-horizon memory agents), and cheap stereo depth cameras (OAK-D Lite).
 
@@ -59,13 +59,13 @@ Build and demonstrate, by the Spring 2027 Capstone Expo, a sub-20 kg quadruped w
 ### 2.2 In scope (must have for the Expo demo)
 
 - Legged locomotion on flat indoor floors: stand, trot at 0.5 m/s, turn, crouch, sit, and dock.
-- One arm with a quick-change wrist and at least two of the three hands (soft fin-ray, precision pincer; octopus tentacle is stretch).
+- One 5-DOF arm (open-source SO-101 pattern on serial bus servos) with a soft fin-ray hand. The quick-change wrist and the other two hands are stretch goals.
 - Perception: OAK-D Lite depth camera on a pan/tilt head, microphone array, IMU, bumpers or time-of-flight sensors.
 - Agentic software stack on the robot: wake word, speech-to-text, LLM-based request understanding with a fixed skill menu, text-to-speech.
 - Personal memory: multi-user profiles, episodic task log, preference store, retrieval-augmented generation (RAG) for context, learning from corrections.
 - Identity: face recognition and speaker recognition with opt-in enrollment, fused into one identity decision, with a relationship-to-owner field (owner, family, caregiver, guest).
 - Safety: independent safety microcontroller with E-stop, speed and force limits, geofence, and a dead-man watchdog on the main computer.
-- Connectivity: Wi-Fi on the home network; Verizon 5G module for remote check-in and optional cloud LLM calls.
+- Connectivity: Wi-Fi on the home network to a home edge node (a team laptop) that runs the larger planner; a Verizon 5G module only if sponsored.
 - Six demo use cases from the vision board, of which the Expo demo must show at least three live: fetch a known object, greet and recognize a person, dock and charge.
 
 ### 2.3 Out of scope (explicitly)
@@ -80,8 +80,8 @@ Build and demonstrate, by the Spring 2027 Capstone Expo, a sub-20 kg quadruped w
 
 | ID | Constraint | Source |
 |---|---|---|
-| C-1 | Total standing mass including payload at or under 20 kg | Vision board sizing; one-person liftable |
-| C-2 | Bill of materials at or under USD 5,000; department budget is USD 300 plus seed money and sponsorships, so most hardware must be salvaged, loaned or sponsored | ECE Capstone Handbook section 5.2 |
+| C-1 | Standing mass 15 kg target including payload, 20 kg hard ceiling | Vision board sizing; one-person liftable; smaller joints fit the budget |
+| C-2 | Prototype bill of materials USD 1,000 to 2,000 delivered (baseline about USD 1,850); department budget is USD 300 plus seed money and sponsorships, so owned, loaned and salvaged parts are used wherever possible | Team decision 2026-11-04; ECE Capstone Handbook section 5.2 |
 | C-3 | All purchases through the department order form; no student reimbursements | Handbook section 5.2 FAQ |
 | C-4 | Prototype complete for Round III presentation (late March 2027) and Expo (late April 2027) | Handbook section 3 |
 | C-5 | Biometric data (face and voice embeddings) stays on the robot; enrollment is opt-in; "forget me" must work | Illinois BIPA and similar biometric privacy laws; social-impact section of the report |
@@ -103,9 +103,9 @@ Requirement IDs: **FR** functional, **PR** performance, **IR** interface, **SR**
 | FR-2 | The robot shall trot on flat hard floor and low carpet at 0.5 m/s and turn in place. | M | T |
 | FR-3 | The robot shall crouch to lower the arm base by at least 0.10 m for floor pick-ups. | M | T |
 | FR-4 | The robot shall back onto its dock and charge without human help. | M | D |
-| PR-1 | Standing mass including battery, arm and payload: at or under 20 kg. | M | T |
+| PR-1 | Standing mass including battery, arm and payload: 15 kg target, 20 kg ceiling. | M | T |
 | PR-2 | Footprint (L x W) at or under 0.65 x 0.40 m so it fits a standard hallway and doorway with margin. | M | I |
-| PR-3 | Knee actuators shall deliver at least 10 N·m continuous and 25 N·m peak (49 N per foot, 0.2 m moment arm, 2.5x dynamic factor). | M | A, T |
+| PR-3 | Knee actuators shall deliver at least 7.5 N·m continuous and 18 N·m peak (15 kg: 37 N per foot, 0.2 m moment arm, 2.5x dynamic factor). | M | A, T |
 | PR-4 | Battery endurance: 45 minutes of mixed walking and standing, or 2 hours standing-and-talking, per charge. | S | T |
 | PR-5 | Gait shall be trained in simulation (Isaac Lab or MuJoCo) and transferred to hardware with no more than one week of on-robot tuning. | S | A |
 
@@ -114,10 +114,10 @@ Requirement IDs: **FR** functional, **PR** performance, **IR** interface, **SR**
 | ID | Requirement | Pri | Verify |
 |---|---|---|---|
 | FR-5 | The arm shall reach from floor level (0.0 m) to table height (0.75 m) in front of the robot. | M | T |
-| FR-6 | The wrist shall swap among the stored hands without human help in under 15 s. | S | T |
+| FR-6 | The wrist shall swap among the stored hands without human help in under 15 s. | C | T |
 | FR-7 | The robot shall grasp at least five known household objects (phone, keys, TV remote, 10 mm wrench, water bottle) from a flat surface. | M | T |
 | FR-8 | The robot shall hand an object to a person and release only on a gentle tug or a spoken "got it". | M | D |
-| PR-6 | Arm payload: 0.5 kg at full reach; 1.0 kg close to the body. | M | T |
+| PR-6 | Arm payload: 0.3 kg at full reach; 0.5 kg close to the body. | M | T |
 | PR-7 | Grasp success rate on the five known objects: at least 80 percent over 20 trials each. | S | T |
 
 ### 3.3 Perception and identity
@@ -145,7 +145,7 @@ Requirement IDs: **FR** functional, **PR** performance, **IR** interface, **SR**
 | FR-19 | After a task, the robot shall extract new facts (where the object was found, how the hand-over went, corrections the user gave) and store them with a timestamp and a confidence. | M | T |
 | FR-20 | Memories shall be scoped: a memory has a subject (who it is about) and an audience (who may hear it). The owner can see all; guests only what they said themselves. | M | T |
 | FR-21 | Where the 5G or Wi-Fi link is up, the robot may offload hard multi-step planning to a cloud model; where it is down, it shall still handle the skill menu locally. | S | T |
-| PR-11 | Time from end of speech to spoken confirmation: under 2 s locally. | S | T |
+| PR-11 | Time from end of speech to spoken confirmation: under 3 s with the planner on the home edge node; under 2 s if a Jetson is fitted. | S | T |
 | PR-12 | Memory retrieval under 200 ms with 10,000 stored memory chunks. | S | T |
 | PR-13 | Preference recall: after being told a preference once (for example "hand me things handle first"), the robot applies it on the next request at least 9 times out of 10. | S | T |
 | FR-22 | The robot shall learn a new object name by being shown the object and told the name, and later find it by that name. | C | D |
@@ -167,7 +167,7 @@ Requirement IDs: **FR** functional, **PR** performance, **IR** interface, **SR**
 | ID | Requirement | Pri | Verify |
 |---|---|---|---|
 | IR-1 | Main computer to safety MCU: CAN bus or UART with heartbeat and checksummed frames. | M | I |
-| IR-2 | Joint actuators on CAN (CAN FD preferred) at 500 Hz or better. | M | T |
+| IR-2 | Leg joints on two CAN 2.0B buses (six joints each) at 400 Hz or better; arm servos on a serial servo bus. | M | T |
 | IR-3 | Camera over USB 3 (OAK-D Lite), microphone array over USB or I2S. | M | I |
 | IR-4 | Caregiver app over the 5G link: live view and status, with consent shown on the robot's LEDs. | S | D |
 | IR-5 | Software framework: ROS 2 Humble or Jazzy; messages and services documented. | M | I |
@@ -176,7 +176,7 @@ Requirement IDs: **FR** functional, **PR** performance, **IR** interface, **SR**
 
 | ID | Requirement | Pri | Verify |
 |---|---|---|---|
-| NR-1 | Main computer power draw at or under 25 W sustained; whole robot idle under 40 W. | S | T |
+| NR-1 | Main computer power draw at or under 12 W sustained (25 W if a Jetson is fitted); whole robot idle under 40 W. | S | T |
 | NR-2 | Boot to ready in under 90 s. | S | T |
 | NR-3 | All code in the team GitHub organization with CI for simulation tests. | M | I |
 | NR-4 | Wipe-clean shell; no exposed pinch points on the arm within reach of fingers. | M | I |
@@ -186,20 +186,20 @@ Requirement IDs: **FR** functional, **PR** performance, **IR** interface, **SR**
 Full-size figures: [Figure 1, system block diagram](diagrams/fig1-system-block.svg); [Figure 2, electrical power and buses](diagrams/fig2-electrical-power.svg); [Figure 3, spoken-request data flow](diagrams/fig3-voice-request-pipeline.svg); [Figure 4, fetch flowchart](diagrams/fig4-fetch-flowchart.svg). Index and Mermaid sources in [block-diagrams.md](block-diagrams.md).
 
 ```
-                 Cloud / edge (optional, over Verizon 5G or Wi-Fi)
-   [Cloud LLM planner] [Remote caregiver app] [Vision-language search]
+                 Home edge node or cloud (optional, over Wi-Fi; 5G if sponsored)
+   [Edge LLM planner, team laptop] [Caregiver app] [Vision-language search]
                  |                 |                  |
    ------------------------------------------------------------------
-                 On-robot computer: Jetson Orin Nano Super (8 GB)
-   [Wake word + ASR] -> [On-robot agent: local LLM, skill menu] -> [Skill executor]
+                 On-robot computer: Raspberry Pi 5 8 GB (Jetson Orin Nano Super if loaned)
+   [Wake word + ASR] -> [On-robot agent: small LLM fallback, skill menu] -> [Skill executor]
    [Face + speaker ID] -> [Identity fusion] -> [Memory: SQLite + vector index, RAG]
-   [Perception: OAK-D depth, YOLO objects, people, SLAM map]
+   [Perception: detection on the OAK-D's own chip, depth, people, SLAM map]
                  |  heartbeat + skill commands (CAN / UART)
    ------------------------------------------------------------------
                  Real-time + safety MCU (always on)
    [Gait controller] [Arm controller] [Safety supervisor: E-stop, limits, geofence]
                  |  CAN
-   [12 leg actuators] [5 arm actuators + wrist lock] [IMU, ToF, bumpers, BMS]
+   [12 DIY QDD leg joints] [6 arm servos] [IMU, ToF, bumpers, BMS]
 ```
 
 The rule that governs the split: nothing in the top band can move a motor directly. The LLM picks from a fixed menu of tested skills; the bottom band can veto anything. Compute selection for the middle band is argued in [compute-host-selection.md](compute-host-selection.md); the memory and identity design in [memory-and-user-recognition.md](memory-and-user-recognition.md).
@@ -224,9 +224,9 @@ Nice to have: FR-6 (tool changer), FR-21 (cloud planner), FR-22 (learn new objec
 
 ### 4.2 Hardware and software needed
 
-Hardware: Jetson Orin Nano Super dev kit; safety MCU (Teensy 4.1 or STM32 Nucleo with CAN); 12 leg actuators and 5 arm actuators (see actuator study); OAK-D Lite; USB mic array (ReSpeaker class); 6S Li-ion pack with BMS; 5G module (Verizon-certified) and Wi-Fi; 3D printers and aluminum stock (EE 109 lab); dock with contacts.
+Hardware: Raspberry Pi 5 8 GB (department loan if available; Jetson Orin Nano Super if loaned or sponsored); safety MCU (STM32G474 Nucleo, three CAN controllers); 12 DIY quasi-direct-drive leg joints (see actuator study); SO-101-style arm on six Feetech STS3215 servos; OAK-D Lite (owned); USB mic array (ReSpeaker class); 6S Li-ion pack with BMS; Wi-Fi (5G module only if sponsored); 3D printers and aluminum stock (EE 109 lab); dock with contacts; hoverboard for the January test cart.
 
-Software: Ubuntu 22.04 + JetPack 6 on the Jetson; ROS 2; Isaac Lab or MuJoCo for gait training; llama.cpp or TensorRT-LLM for the local model; faster-whisper, openWakeWord, Piper; InsightFace and SpeechBrain for identity; SQLite + sqlite-vec (or LanceDB) for memory; Python and C++.
+Software: Ubuntu 24.04 on the Pi 5 (JetPack 6 if a Jetson is fitted); ROS 2; Isaac Lab or MuJoCo for gait training; llama.cpp for the small local model and Ollama on the edge node; DepthAI for on-camera detection; faster-whisper, openWakeWord, Piper; InsightFace and SpeechBrain for identity; SQLite + sqlite-vec for memory; Python and C++.
 
 ### 4.3 Knowledge the team needs
 
@@ -237,26 +237,34 @@ Legged control and sim-to-real; FOC motor control and CAN; mechanical design for
 | Risk | Why it matters | Mitigation |
 |---|---|---|
 | Legged control is its own project | A trained gait can eat the whole timeline | Train in sim from month 1; buy or borrow a known-good leg design; rolling testbed carries the rest of the demo if legs slip |
-| Actuator cost and mass | 17 actuators dominate BOM and the 20 kg budget | Salvage and QDD builds per the actuator study; sponsor requests in Fall |
-| 8 GB memory on the Jetson | LLM + vision + ASR + embeddings compete for RAM | 4B-class model locally, cloud for hard planning; measured memory budget in the compute study |
+| Actuator cost and mass | Twelve leg joints are about 60 percent of a USD 1–2k budget | DIY quasi-direct-drive joints at about USD 90 each, verified on the single-leg rig; hoverboard abduction joints as the lean option; integrated units only if funding allows |
+| Compute on a USD 1–2k budget | A Pi 5 runs a 1.5B model at about 8 to 15 tokens/s, too slow to plan comfortably | Detection on the OAK-D, planner on a laptop edge node over Wi-Fi, small local model as fallback; Jetson if loaned or sponsored |
 | Face or voice misidentification | A wrong identity leaks another user's memories | Fusion with thresholds, guest-by-default, audience scoping on every memory |
 | Privacy and biometric law | Rutgers IRB and state biometric statutes | On-device only, opt-in enrollment, forget command, no cloud biometrics |
-| Budget: USD 300 department funds | Not enough for a single actuator | Seed money application by third week of February; sponsorships; loaned Jetson and Pi from the department |
+| Budget: USD 1–2k total, USD 300 from the department | Overruns on actuators or shipping push past USD 2,000 | Seed money by the third week of February; owned OAK-D and loaned Pi; lean hoverboard option; buy one joint's parts first and price the rest from it |
 
-### 4.5 Cost estimate (rough, to verify)
+### 4.5 Cost estimate (rough, to verify; revised 2026-11-04 for a USD 1,000 to 2,000 budget)
 
 | Item | Qty | Est. USD | Note |
 |---|---|---|---|
-| Jetson Orin Nano Super dev kit | 1 | 249 | Or department loan |
-| Leg actuators (QDD, salvaged outrunner + printed gearbox + driver) | 12 | 1,200 to 1,800 | See actuator study |
-| Arm actuators and wrist | 5 + 1 | 400 to 700 | Mix of used Dynamixel and QDD |
-| OAK-D Lite | 1 | 150 | |
-| Mic array, speaker, LEDs | 1 | 80 | |
-| Safety MCU, CAN transceivers, wiring | 1 | 80 | |
-| 6S Li-ion pack + BMS + charger + dock | 1 | 250 | |
-| 5G module + antenna | 1 | 150 to 250 | Verizon sponsorship target |
-| Frame, prints, fasteners, shells | 1 | 300 | |
-| **Total** | | **2,900 to 3,800** | Within the USD 5k ceiling, far above USD 300 department funds |
+| Leg joints, DIY quasi-direct-drive: 8308-class motor (about 45), printed 8:1 planetary (about 15), MT6701 encoder (about 5), bearings and fasteners (about 8), half an MKS XDrive Mini (about 17) | 12 | 1,080 | Lean option: hoverboard hub motors at the 4 abduction joints saves about 360 and adds about 6 kg |
+| Arm: SO-101 pattern, six Feetech STS3215 12 V servos, bus adapter, printed links | 1 | 130 | 5 DOF + gripper; Hugging Face puts the non-printed parts at about USD 130 |
+| Main computer: Raspberry Pi 5 8 GB, active cooler, SSD | 1 | 0 to 120 | 0 if loaned by the department; Jetson Orin Nano Super (249) only if loaned or sponsored |
+| OAK-D Lite | 1 | 0 | Owned |
+| Mic array, speaker, LEDs | 1 | 45 | |
+| Safety MCU (STM32G474 Nucleo), CAN transceivers, wiring | 1 | 60 | |
+| 6S Li-ion pack, BMS, charger, fuse, contactor, E-stop | 1 | 170 | |
+| DC-DC converters (12 V, 5 V) | 2 | 30 | |
+| Frame, prints, bearings, fasteners, shells | 1 | 120 | Aluminum extrusion plus PETG and Nylon-CF prints |
+| Dock contacts | 1 | 20 | |
+| Edge node for the planner | 1 | 0 | Team laptop running Ollama |
+| 5G module | 0 | 0 | Only if Verizon sponsors |
+| **Parts subtotal** | | **1,655 to 1,775** | |
+| Shipping and tariffs, about 10 percent | | 165 to 175 | |
+| **Delivered total** | | **1,820 to 1,950** | Within the USD 2,000 ceiling |
+| **Lean option delivered** (hoverboard abduction joints) | | **1,420 to 1,560** | Robot about 19 kg; needs the 20 kg ceiling |
+
+Mass estimate for the baseline: leg joints 7.8 kg, frame 1.5 kg, battery 1.2 kg, arm 0.8 kg, electronics and head 0.8 kg, shells 0.6 kg; about 12.7 kg robot, within the 15 kg target with a 0.3 kg payload.
 
 ### 4.6 Preliminary schedule (Gantt in text; dates follow the 2024 handbook pattern, confirm on Canvas)
 

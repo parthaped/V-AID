@@ -18,11 +18,12 @@ Planning documents for V-AID, a legged robot dog with an arm and a personal memo
 
 ## Key decisions recorded here
 
-1. On-robot computer: Jetson Orin Nano Super 8 GB. Raspberry Pi 5 is the fallback and the January testbed brain. A Mac mini is only a home edge node.
+1. On-robot computer: Raspberry Pi 5 8 GB for the USD 1–2k budget, with detection on the OAK-D and the larger planner on a laptop edge node over Wi-Fi; Jetson Orin Nano Super if loaned or sponsored. A Mac mini only as a home edge node.
 2. Memory: no model retraining. Structured memories in SQLite plus a vector index, retrieved per speaker before each request, with subject and audience tags for multi-user privacy.
 3. Identity: ArcFace faces plus ECAPA-TDNN voices, fused; guest by default; owner-only enrollment; "forget me" deletes everything.
-4. Actuators: hoverboard hub motors go on a rolling testbed, not the legs. Leg joints use salvaged e-skate outrunners with printed planetary gearboxes, validated against one purchased reference actuator on a single-leg rig by December.
+4. Actuators: leg joints are DIY quasi-direct-drive units (8308-class motor, printed 8:1 planetary, MT6701 encoder, MKS XDrive Mini) at about USD 90 each, verified on a single-leg rig in Fall. Hoverboard hub motors drive the January test cart and are the lean option for the abduction joints. Integrated units (Damiao, RobStride) only if funding allows. The arm is an SO-101-style servo arm.
 5. Safety: a separate microcontroller owns gait, arm limits, geofence and E-stop; the LLM only selects from a fixed skill menu.
+6. Budget: USD 1,000 to 2,000 delivered; baseline about USD 1,850, lean about USD 1,500 (requirements.md section 4.5).
 
 ## Program facts that shape the plan (from the January 2024 handbook; confirm current dates on Canvas)
 

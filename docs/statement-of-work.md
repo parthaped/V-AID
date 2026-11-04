@@ -19,16 +19,16 @@ Two technologies have matured enough for a student team to close part of this ga
 
 ## 2. Proposed solution
 
-V-AID is a quadruped robot under 20 kg with a 5-degree-of-freedom arm, a quick-change wrist with three stored hands, an OAK-D Lite depth camera on a pan/tilt head, a microphone array, and an NVIDIA Jetson Orin Nano Super as the on-robot computer. A separate safety microcontroller owns balance, braking, force limits and the E-stop.
+V-AID is a quadruped robot of about 13 kg with a 5-degree-of-freedom servo arm and a soft fin-ray hand, an OAK-D Lite depth camera on a pan/tilt head, a microphone array, and a Raspberry Pi 5 as the on-robot computer (a Jetson Orin Nano Super if loaned or sponsored), with a larger language model on a home edge node. A separate safety microcontroller owns balance, braking, force limits and the E-stop.
 
 What makes it different:
 
 1. **It knows who is asking.** Face and speaker recognition identify enrolled people and their relationship to the owner (owner, family, caregiver, guest). Permissions and memories follow the person, not the command.
 2. **It remembers.** A per-person memory (preferences, names for objects, where things usually are, how hand-overs went) is retrieved with retrieval-augmented generation before every task and updated after it. Telling it once ("hand me things handle first") is enough.
-3. **Smart in the cloud, safe on the robot.** Request understanding runs locally against a fixed menu of tested skills; a cloud model over Verizon 5G is optional for hard planning; nothing in the cloud can move a motor.
-4. **Built to a household price.** Target BOM under USD 5,000, using salvaged motors, 3D-printed actuators and shells, and sponsored compute and connectivity.
+3. **Smart off the robot, safe on the robot.** Request understanding is limited to a fixed menu of tested skills; a larger model on a home edge node plans harder requests; nothing off the robot can move a motor.
+4. **Built to a student price.** Target BOM USD 1,000 to 2,000, using do-it-yourself quasi-direct-drive leg joints, an open-source servo arm, owned and loaned parts, and 3D-printed shells.
 
-Three body concepts were studied (A Scout, B Hunter, C Pack). Concept B "Hunter" is the reference build: light gray shell, OAK-D on a pan/tilt head, about 0.59 x 0.39 x 0.45 m, 15 kg robot plus 5 kg carried.
+Three body concepts were studied (A Scout, B Hunter, C Pack). Concept B "Hunter" is the reference build: light gray shell, OAK-D on a pan/tilt head, about 0.59 x 0.39 x 0.45 m, about 13 kg, 15 kg target with payload.
 
 ## 3. Objectives and success criteria
 
@@ -43,7 +43,7 @@ Measured targets are in [requirements.md](requirements.md) section 3 (identifica
 
 ## 4. Scope
 
-**In scope:** indoor flat-floor locomotion; one arm with at least two hands; six demonstrated use cases (phone pick-up for a wheelchair user, carry while walking, find keys, greet, remote check-in, dock), three of which run live at Expo; on-device identity and memory; safety MCU; caregiver check-in over 5G.
+**In scope:** indoor flat-floor locomotion; one servo arm with a soft hand; six demonstrated use cases (phone pick-up for a wheelchair user, carry while walking, find keys, greet, remote check-in, dock), three of which run live at Expo; on-device identity and memory; safety MCU; caregiver check-in over Wi-Fi (5G only if sponsored).
 
 **Out of scope:** stairs and outdoors; payload above 1 kg; medical functions; unsupervised operation around children or pets; learning new motor skills from demonstration (stretch).
 
@@ -70,10 +70,10 @@ Five workstreams; each member owns one and backs up another. Replace the role pl
 | Workstream | Owner | Backup | Fall 2026 (449) | Spring 2027 (448) |
 |---|---|---|---|---|
 | A. Legs and gait | Member 1 | Member 2 | Actuator trade study, single-actuator build and test, sim environment and gait training started | Four legs built, standing by early Mar, trotting by mid Mar, dock maneuver |
-| B. Arm, wrist and hands | Member 2 | Member 1 | Arm kinematics, hand designs printed, wrist lock prototype | Bench grasp tests Jan to Feb, mounted on robot Mar, hand-over tuning |
+| B. Arm and hand | Member 2 | Member 1 | Arm kinematics, SO-101-style servo arm assembled, fin-ray hand printed | Bench grasp tests Jan to Feb, mounted on robot Mar, hand-over tuning; tool changer only if ahead of schedule |
 | C. Compute, safety and power | Member 3 | Member 5 | Compute selection, safety MCU design, CAN bus, battery and BMS spec, order long-lead parts | Rolling testbed Jan, safety tests, power integration, dock electronics |
-| D. Perception and identity | Member 4 | Member 3 | OAK-D pipeline, object detector, face and speaker enrollment prototype on the Jetson | SLAM map of demo room, identity fusion tuning, accuracy tests |
-| E. Agent, memory and app | Member 5 | Member 4 | Wake word + ASR + local LLM on the Jetson, memory schema, RAG prototype | Skill executor on ROS 2, learning from corrections, caregiver app over 5G, cloud planner |
+| D. Perception and identity | Member 4 | Member 3 | OAK-D on-camera detection, face and speaker enrollment prototype on the Pi 5 | SLAM map of demo room, identity fusion tuning, accuracy tests |
+| E. Agent, memory and app | Member 5 | Member 4 | Wake word + ASR on the Pi 5, planner on a laptop edge node, memory schema, RAG prototype | Skill executor on ROS 2, learning from corrections, caregiver app over Wi-Fi |
 | Shared | POC | all | SOW, report, Round I slides, sponsor asks | Rounds II and III, poster, video, final report |
 
 Milestones: M1 rolling testbed does voice-to-fetch with the arm on a bench (end of Jan). M2 identity and memory end to end on the testbed (mid Feb, Round II). M3 quadruped walks with arm mounted (mid Mar, Round III). M4 three live use cases pass five consecutive runs (mid Apr). M5 Expo.
@@ -82,15 +82,15 @@ Milestones: M1 rolling testbed does voice-to-fetch with the arm on a bench (end 
 
 - Department budget USD 300 (handbook 5.2); seed-money grant application by the third week of February; department loan of a Jetson or Raspberry Pi if available; EE 109 lab access and safety training in January.
 - Sponsorship asks (Fall): Verizon (5G module, data plan, edge compute), NVIDIA education program (Jetson), Luxonis (OAK-D educational discount), local makerspaces (used hoverboards and e-skate motors for salvage).
-- Rough prototype BOM USD 2,900 to 3,800 (requirements.md section 4.5). Mass-production estimate for the final report: under USD 2,000 at 1,000 units given injection-molded shells and volume actuator pricing.
+- Prototype BOM USD 1,000 to 2,000 delivered: baseline about USD 1,850, lean about USD 1,500 (requirements.md section 4.5). Mass-production estimate for the final report: under USD 1,200 at 1,000 units given injection-molded shells and volume motor pricing.
 
 ## 8. Constraints, standards and regulatory items to address in the report
 
-Mass 20 kg; BOM USD 5k; Ubuntu and ROS 2 (POSIX, open source); CAN 2.0B / CAN FD (ISO 11898); IEEE 802.11 and 3GPP 5G NR through certified modules (FCC Part 15); Bluetooth for the app (IEEE 802.15.1); battery UL 2271 / IEC 62133 intent; collaborative-robot force limits guided by ISO/TS 15066; biometric privacy (Illinois BIPA as the strictest US reference, on-device processing, opt-in); accessibility framing per WCAG for the app.
+Mass 15 kg target, 20 kg ceiling; BOM USD 1–2k; Ubuntu and ROS 2 (POSIX, open source); CAN 2.0B / CAN FD (ISO 11898); IEEE 802.11 and 3GPP 5G NR through certified modules (FCC Part 15); Bluetooth for the app (IEEE 802.15.1); battery UL 2271 / IEC 62133 intent; collaborative-robot force limits guided by ISO/TS 15066; biometric privacy (Illinois BIPA as the strictest US reference, on-device processing, opt-in); accessibility framing per WCAG for the app.
 
 ## 9. Risks
 
-Top risks and mitigations are tracked in [requirements.md](requirements.md) section 4.4: legged control schedule, actuator cost and mass, 8 GB memory ceiling on the Jetson, misidentification, biometric privacy, and the USD 300 budget.
+Top risks and mitigations are tracked in [requirements.md](requirements.md) section 4.4: legged control schedule, actuator cost and mass, compute on a USD 1-2k budget, misidentification, biometric privacy, and the USD 300 budget.
 
 ## 10. Advisor agreement
 

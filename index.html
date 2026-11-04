@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V-AID Vision Board · V1.1 (offline export)</title>
+<title>V-AID Vision Board · V1.2</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -898,10 +898,10 @@ window.__mountBoard=function(name,host){
 
 <div style="width: 1440px; height: 920px; box-sizing: border-box; padding: 72px; background: #F3F4F2; color: #15191D; font-family: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif; display: flex; gap: 56px">
 <div style="width: 600px; flex-shrink: 0; display: flex; flex-direction: column; gap: 22px">
-<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">CAPSTONE CONCEPT · DRAFT 0.2 · SEPT 2026 · NOT FINAL</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">CAPSTONE CONCEPT · V1.2 · NOV 2026 · PRELIMINARY DESIGN</div>
 <h1 style="margin: 0; font-size: 120px; line-height: 0.95; letter-spacing: -0.03em; font-weight: 700">V-AID</h1>
 <p style="margin: 0; font-size: 28px; line-height: 1.3; font-weight: 500">A legged robot dog with an arm and a memory. It learns the person it serves, so nobody has to drive it with a remote or program each task.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4E5761">Think Unitree A2-style legs plus a Spot-style arm, scaled down to a student budget: an OAK-D Lite for eyes, an LLM for understanding requests, and a personal memory that improves with use. Verizon 5G adds cloud and edge smarts. Everything that keeps people safe stays on the robot.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4E5761">Think Unitree A2-style legs plus a Spot-style arm, scaled down to a student budget of USD 1,000 to 2,000: an OAK-D Lite for eyes, an LLM for understanding requests, and a personal memory that improves with use. A laptop on the home Wi-Fi does the heavy thinking. Everything that keeps people safe stays on the robot.</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 6px">
 <div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #1D5FA8">01</div>
@@ -919,7 +919,7 @@ window.__mountBoard=function(name,host){
 <div style="font-size: 14px; line-height: 1.45; color: #4E5761">No vet, no walks, no waitlist. Wipe it down; it docks and charges itself.</div>
 </div>
 </div>
-<div style="margin-top: auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; color: #4E5761">Assumptions: "20 kg" = total standing mass incl. payload · costs are rough estimates to verify · theory and vision only, no code yet</div>
+<div style="margin-top: auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; color: #4E5761">Assumptions: 15 kg target standing mass incl. payload, 20 kg ceiling · costs are Nov 2026 estimates to verify · design stage, no hardware yet</div>
 </div>
 <div style="flex-grow: 1; min-width: 0; background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden">
 <canvas ref="{{heroRef}}" aria-label="3D animation of the V-AID legged robot dog trotting, then reaching with its arm" style="width: 100%; height: 708px; display: block"></canvas>
@@ -957,6 +957,42 @@ renderVals() {
 return { heroRef: this.refFor('hero', { mode: 'showcase', camAngle: 0.6, camElev: 0.28, robot: { variant: 'hunter' } }) };
 }
 }</script>
+<template id="tpl-Progress">
+
+<div style="width: 1440px; height: 1100px; box-sizing: border-box; padding: 64px; background: #F3F4F2; color: #15191D; font-family: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">STATUS · 4 NOVEMBER 2026 · PRELIMINARY DESIGN DONE · NO HARDWARE BUILT YET</div>
+<h2 style="margin: 0; font-size: 40px; letter-spacing: -0.02em">Where we are, and what it will cost</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4E5761; max-width: 1100px">Two months in: the concept, requirements and trade studies are done, and the budget is set at USD 1,000 to 2,000. That budget drove the three biggest changes since V1.1: home-built leg joints, a hobby-servo arm, and a Raspberry Pi on the robot with the heavy thinking done on a laptop.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #2E7D4F">DONE</div><div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #2E7D4F; flex-shrink: 0">&#10003;</span><span>Vision board and V1.1 digital twins (this site)</span></div><div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #2E7D4F; flex-shrink: 0">&#10003;</span><span>Requirements: 51 numbered, testable requirements</span></div><div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #2E7D4F; flex-shrink: 0">&#10003;</span><span>Project proposal and statement of work</span></div><div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #2E7D4F; flex-shrink: 0">&#10003;</span><span>Seven preliminary block diagrams and flowcharts</span></div><div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #2E7D4F; flex-shrink: 0">&#10003;</span><span>Compute study: Pi 5 vs Jetson Orin Nano vs Mac mini</span></div><div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #2E7D4F; flex-shrink: 0">&#10003;</span><span>Memory and identity design: face + voice, per-person memory</span></div><div style="display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #2E7D4F; flex-shrink: 0">&#10003;</span><span>Actuator study: hoverboard and salvaged motors, Nov price survey</span></div></div>
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #1D5FA8">DECIDED</div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #1D5FA8; width: 64px; flex-shrink: 0; padding-top: 1px">BODY</span><span>Concept B &ldquo;Hunter&rdquo;, about 13 kg, 15 kg target with payload</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #1D5FA8; width: 64px; flex-shrink: 0; padding-top: 1px">LEGS</span><span>12 DIY quasi-direct-drive joints, about $90 each</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #1D5FA8; width: 64px; flex-shrink: 0; padding-top: 1px">ARM</span><span>Open-source 5-DOF servo arm with a soft fin-ray hand; tool changer is a stretch goal</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #1D5FA8; width: 64px; flex-shrink: 0; padding-top: 1px">BRAIN</span><span>Raspberry Pi 5 on the robot, detection on the OAK-D, planner on a laptop over Wi-Fi; Jetson if loaned</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #1D5FA8; width: 64px; flex-shrink: 0; padding-top: 1px">MEMORY</span><span>No retraining; per-person memories retrieved before every request</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #1D5FA8; width: 64px; flex-shrink: 0; padding-top: 1px">SAFETY</span><span>A separate microcontroller owns limits and the E-stop; the LLM only picks tested skills</span></div></div>
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #C8231B">NEXT</div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #C8231B; width: 40px; flex-shrink: 0; padding-top: 1px">DEC</span><span>Round I, conceptual design report, first leg joint on the test rig</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #C8231B; width: 40px; flex-shrink: 0; padding-top: 1px">JAN</span><span>Hoverboard test cart runs voice, memory and the arm</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #C8231B; width: 40px; flex-shrink: 0; padding-top: 1px">FEB</span><span>Round II; twelve joints built</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #C8231B; width: 40px; flex-shrink: 0; padding-top: 1px">MAR</span><span>Walking with the arm mounted; Round III</span></div><div style="display: flex; gap: 12px; font-size: 15px; line-height: 1.45"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #C8231B; width: 40px; flex-shrink: 0; padding-top: 1px">APR</span><span>Capstone Expo</span></div></div>
+</div>
+<div style="background: #15191D; color: #F3F4F2; border-radius: 16px; padding: 28px 32px; display: grid; grid-template-columns: 360px 1fr; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #AEB6BE">BUDGET · DELIVERED</div>
+<div><div style="font-size: 44px; font-weight: 700; letter-spacing: -0.02em">$1,000–2,000</div><div style="font-size: 14px; color: #AEB6BE">ceiling set by the team, Nov 2026</div></div>
+<div style="display: flex; gap: 28px">
+<div><div style="font-size: 26px; font-weight: 600; color: #E0AE1A">≈ $1,850</div><div style="font-size: 13px; color: #AEB6BE">baseline build</div></div>
+<div><div style="font-size: 26px; font-weight: 600">≈ $1,500</div><div style="font-size: 13px; color: #AEB6BE">lean: hoverboard hip motors</div></div>
+</div>
+<div style="font-size: 13px; line-height: 1.5; color: #AEB6BE">Department funds $300; seed money covers the rest. Prices from a November 2026 survey, to verify before ordering.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 11px; justify-content: center">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #AEB6BE">BASELINE PARTS · ABOUT $1,775 BEFORE SHIPPING</div>
+<div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">Leg joints (12 DIY)</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 100.0%; background: #E0AE1A; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$1,080</span></div><div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">Battery, BMS, power</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 18.5%; background: #E0AE1A; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$200</span></div><div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">Frame, prints, dock</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 13.0%; background: #E0AE1A; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$140</span></div><div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">Arm (6 servos)</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 12.0%; background: #E0AE1A; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$130</span></div><div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">Raspberry Pi 5 ($0 if loaned)</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 11.1%; background: #E0AE1A; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$120</span></div><div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">Safety MCU, CAN, wiring</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 5.6%; background: #E0AE1A; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$60</span></div><div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">Mic, speaker, LEDs</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 4.2%; background: #E0AE1A; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$45</span></div><div style="display: grid; grid-template-columns: 230px 1fr 64px; gap: 14px; align-items: center; font-size: 14px"><span style="color: #D5DADF">OAK-D Lite (owned)</span><span style="height: 12px; background: #2B3036; border-radius: 6px; overflow: hidden"><span style="display: block; height: 12px; width: 0.6%; background: #4E5761; border-radius: 6px"></span></span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; text-align: right; color: #F3F4F2">$0</span></div>
+</div>
+</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; color: #4E5761">Full requirements, trade studies and block diagrams: github.com/parthaped/V-AID, docs folder · V1.1 twins still show the three-hand tool bay, now a stretch goal</div>
+</div>
+</template>
+<script>window.__B["Progress"] = class extends DCLogic {
+renderVals() {
+return {};
+}
+}</script>
 <template id="tpl-Why">
 
 <div style="width: 1440px; height: 1180px; box-sizing: border-box; padding: 64px; background: #F3F4F2; color: #15191D; font-family: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
@@ -988,7 +1024,7 @@ return { heroRef: this.refFor('hero', { mode: 'showcase', camAngle: 0.6, camElev
 <div style="position: absolute; left: 512px; top: 472px; width: 16px; height: 16px; border-radius: 50%; background: #4E5761"></div>
 <div style="position: absolute; left: 306px; top: 468px; width: 196px; text-align: right; font-size: 13px; line-height: 16px"><b>Boston Dynamics Spot + arm</b><br>six figures, enterprise only</div>
 <div style="position: absolute; left: 468px; top: 118px; width: 24px; height: 24px; border-radius: 50%; background: #C8231B"></div>
-<div style="position: absolute; left: 380px; top: 150px; width: 200px; text-align: center; font-size: 14px; line-height: 18px; color: #A3201A"><b>V-AID</b><br>target under $5k</div>
+<div style="position: absolute; left: 380px; top: 150px; width: 200px; text-align: center; font-size: 14px; line-height: 18px; color: #A3201A"><b>V-AID</b><br>target under $2k</div>
 <div style="position: absolute; left: 80px; top: 584px; width: 500px; font-size: 12px; line-height: 16px; color: #6B737B">Placement is our qualitative judgment from published specs and reviews.</div>
 </div>
 
@@ -1048,14 +1084,14 @@ return {};
 
 <div style="width: 1440px; height: 1410px; box-sizing: border-box; padding: 64px; background: #F3F4F2; color: #15191D; font-family: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">BODY CONCEPTS · V1.1 DIGITAL TWINS AT REAL SCALE · ALL 12-DOF LEGGED · SAME BRAIN, 3-HAND TOOL BAY</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">BODY CONCEPTS · V1.1 DIGITAL TWINS AT REAL SCALE · ALL 12-DOF LEGGED · SAME BRAIN · B IS THE BUILD</div>
 <h2 style="margin: 0; font-size: 44px; letter-spacing: -0.02em">An A2-style dog with an arm, at three budgets</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4E5761; max-width: 1080px">Sizing check used for all three: 20 kg across four feet is about 49 N per foot. With a ~0.2 m moment arm at the knee, that is ~10 N·m just to stand, and roughly 2–3× that while trotting or rising. Knees get an extra belt reduction on every concept.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4E5761; max-width: 1080px">Sizing check at the 15 kg target: about 37 N per foot. With a ~0.2 m moment arm at the knee, that is ~7.5 N·m just to stand, and roughly 2–3× that while trotting or rising. Knees get an extra belt reduction on every concept.</p>
 </div>
 
 <div style="background: #15191D; color: #F3F4F2; border-radius: 16px; padding: 20px 26px; display: flex; gap: 40px; align-items: center">
 <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #AEB6BE; width: 170px">REFERENCE<br>UNITREE A2</div>
-<div style="font-size: 15px; line-height: 1.55; flex-grow: 1">About 37 kg with batteries · 12 DOF · joints up to ~180 N·m · ~25 kg walking payload · no arm · listed at US$100,000 on Unitree's store. V-AID targets the same proportions at roughly 60% scale, adds a 5-DOF arm, and trades industrial ruggedness for a home-safe, sub-$5k build.</div>
+<div style="font-size: 15px; line-height: 1.55; flex-grow: 1">About 37 kg with batteries · 12 DOF · joints up to ~180 N·m · ~25 kg walking payload · no arm · listed at US$100,000 on Unitree's store. V-AID targets the same proportions at roughly 60% scale, adds a 5-DOF arm, and trades industrial ruggedness for a home-safe, sub-$2k build.</div>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
@@ -1069,10 +1105,10 @@ return {};
 <div style="font-size: 15px; color: #15191D; line-height: 1.45; background: #F3F4F2; border-radius: 10px; padding: 10px 12px"><b>How to spot it:</b> white shell, blue accents, OAK-D built into the nose glass behind a blue brow light. No head.</div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45">
 <div><b>Size (L × W × H).</b> ≈ 0.51 × 0.33 × 0.33 m, ~11 kg est.</div>
-<div><b>Actuators.</b> 12 smaller quasi-direct-drive motors (60 mm class)</div>
-<div><b>20 kg standing.</b> Meets it; best walking at ~15 kg total</div>
-<div><b>Hand it wears.</b> Precision pincer (all three live in its bay)</div>
-<div><b>Rough hardware est..</b> $1,800–2,800</div>
+<div><b>Actuators.</b> 12 smaller DIY quasi-direct-drive joints (60 mm class)</div>
+<div><b>Mass check.</b> About 11 kg; the easiest to walk</div>
+<div><b>Hand it wears.</b> Precision pincer (tool bay is a stretch goal)</div>
+<div><b>Rough hardware est..</b> $1,300–1,600</div>
 <div><b>7-month risk.</b> Medium</div>
 </div>
 <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E1E4E7; font-size: 14px; line-height: 1.45; color: #4E5761">Best for a low-cost build that still carries the full brain and tool bay.</div>
@@ -1088,10 +1124,10 @@ return {};
 <div style="font-size: 15px; color: #15191D; line-height: 1.45; background: #F3F4F2; border-radius: 10px; padding: 10px 12px"><b>How to spot it:</b> light-gray shell, red accents, OAK-D on a pan/tilt head that looks around.</div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45">
 <div><b>Size (L × W × H).</b> ≈ 0.59 × 0.39 × 0.45 m, ~15 kg est.</div>
-<div><b>Actuators.</b> 12 quasi-direct-drive motors (80 mm "8108 class") on CAN</div>
-<div><b>20 kg standing.</b> ~15 kg robot + ~5 kg carried, with margin to trot</div>
+<div><b>Actuators.</b> 12 DIY quasi-direct-drive joints (8308 motor, printed 8:1 planetary) on CAN</div>
+<div><b>Mass check.</b> About 13 kg; 15 kg target with payload</div>
 <div><b>Hand it wears.</b> Soft fin-ray hand, safest for handing things to people</div>
-<div><b>Rough hardware est..</b> $2,800–4,500</div>
+<div><b>Rough hardware est..</b> $1,650–1,950 (the build)</div>
 <div><b>7-month risk.</b> Medium–high; the build this board is designed around</div>
 </div>
 <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E1E4E7; font-size: 14px; line-height: 1.45; color: #4E5761">Best for the demo: looks like a robot dog, hands things over safely.</div>
@@ -1108,9 +1144,9 @@ return {};
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45">
 <div><b>Size (L × W × H).</b> ≈ 0.65 × 0.49 × 0.66 m (to mast top), ~19 kg est.</div>
 <div><b>Actuators.</b> Larger knee motors or deeper knee reduction</div>
-<div><b>20 kg standing.</b> Comfortable, with headroom to walk loaded</div>
+<div><b>Mass check.</b> About 19 kg; needs the 20 kg ceiling</div>
 <div><b>Hand it wears.</b> Octopus tentacle for odd shapes and bottles</div>
-<div><b>Rough hardware est..</b> $4,500–6,500</div>
+<div><b>Rough hardware est..</b> $2,500–3,500 (over budget)</div>
 <div><b>7-month risk.</b> High: more mass, more heat, harder to make home-safe</div>
 </div>
 <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E1E4E7; font-size: 14px; line-height: 1.45; color: #4E5761">Best for carrying and odd-shaped objects; the lidar mast adds mapping range.</div>
@@ -1120,7 +1156,7 @@ return {};
 
 <div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #4E5761">SHARED BY ALL THREE: THE SOFTWARE CARRIES OVER</div>
-<div style="font-size: 16px; line-height: 1.55">OAK-D Lite in a pan/tilt face module (owned) · main computer (Jetson Orin Nano-class, or Pi 5 + AI accelerator) · 5-DOF arm with a quick-change wrist + 3 hands stored in a rear tool bay · Li-ion pack with BMS, swappable · 5G modem · mic array + speaker · LED status bars · big E-stop · auto-charging dock · 3D-printed and aluminum shells. Gait is trained in simulation first, then transferred to hardware.</div>
+<div style="font-size: 16px; line-height: 1.55">OAK-D Lite in a pan/tilt face module (owned; detection runs on its own chip) · Raspberry Pi 5 on the robot (Jetson Orin Nano Super if loaned) with the planner on a laptop over Wi-Fi · open-source 5-DOF servo arm with a soft fin-ray hand (quick-change wrist and 3-hand bay are stretch goals) · Li-ion pack with BMS, swappable · mic array + speaker · LED status bars · big E-stop · auto-charging dock · 3D-printed shells on an aluminum frame. Gait is trained in simulation first, then transferred to hardware.</div>
 </div>
 </div>
 </template>
@@ -1202,7 +1238,7 @@ packRef: this.refFor('pack', { mode: 'showcase', camAngle: 1.7, camElev: 0.3, ro
 </div>
 <div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #1D5FA8">OFFICES + CAMPUSES</div>
-<div style="font-size: 14px; line-height: 1.45">Deliver small items between desks, greet and guide visitors, after-hours walk-throughs with a live 5G feed.</div>
+<div style="font-size: 14px; line-height: 1.45">Deliver small items between desks, greet and guide visitors, after-hours walk-throughs with a live video feed.</div>
 <div style="font-size: 13px; line-height: 1.4; color: #4E5761; margin-top: auto">Facilities teams, front desks, campus buildings</div>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
@@ -1252,7 +1288,7 @@ var data = [
 ['Carry + walk with you', 'Groceries, laundry or tools ride in side bags while it matches your pace.'],
 ['Find what\'s lost', '"Where are my keys?" It checks memory, then scans the room until it finds them.'],
 ['Greet + recognize', 'Knows its people by face and voice (opt-in), greets them by name, remembers their preferences.'],
-['Watch the home over 5G', 'Walks the house while you\'re away and streams live to a caregiver app, with consent.'],
+['Watch the home', 'Walks the house while you\'re away and streams live to a caregiver app, with consent.'],
 ['Dock + charge itself', 'The only upkeep: wipe it down. It backs onto its dock, lies down and charges.']
 ];
 var cases = data.map((d, i) => ({ n: '0' + (i + 1), title: d[0], text: d[1], bg: i === on ? '#15191D' : '#FFFFFF', fg: i === on ? '#FFFFFF' : '#15191D', num: i === on ? '#FF8A80' : '#C8231B' }));
@@ -1266,7 +1302,7 @@ stageRef: this.refFor('stage', { mode: 'usecases', camAngle: 0.55, camElev: 0.36
 
 <div style="width: 1440px; height: 1410px; box-sizing: border-box; padding: 64px; background: #F3F4F2; color: #15191D; font-family: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif; display: flex; flex-direction: column; gap: 30px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">END EFFECTORS · V1.1 · THREE HANDS STORED INSIDE THE BODY · ONE SWAP ≈ 8 S IN THE LOOP</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">END EFFECTORS · STRETCH GOAL · THE BUDGET BUILD SHIPS WITH THE FIN-RAY HAND ONLY</div>
 <h2 style="margin: 0; font-size: 42px; letter-spacing: -0.02em">Three hands, one quick-change wrist</h2>
 </div>
 
@@ -1453,8 +1489,8 @@ sceneRef: this.refFor('scene', { mode: 'scene', fov: 30, robot: { variant: 'hunt
 <div style="position: absolute; left: 64px; top: 170px; width: 1312px; height: 190px; background: #E3ECF6; border-radius: 16px"></div>
 <div style="position: absolute; left: 64px; top: 400px; width: 1312px; height: 220px; background: #E8E9E6; border-radius: 16px"></div>
 <div style="position: absolute; left: 64px; top: 660px; width: 1312px; height: 220px; background: #F6E9DD; border-radius: 16px"></div>
-<div style="position: absolute; left: 88px; top: 184px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #1D5FA8">CLOUD / EDGE VIA VERIZON 5G · OPTIONAL · SLOW BUT SMART</div>
-<div style="position: absolute; left: 88px; top: 414px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #3A424A">ON-ROBOT COMPUTER · WORKS OFFLINE</div>
+<div style="position: absolute; left: 88px; top: 184px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #1D5FA8">HOME EDGE NODE (LAPTOP) OR CLOUD · OVER WI-FI · OPTIONAL</div>
+<div style="position: absolute; left: 88px; top: 414px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #3A424A">ON-ROBOT COMPUTER · RASPBERRY PI 5 · WORKS OFFLINE</div>
 <div style="position: absolute; left: 88px; top: 674px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #A34B00">REAL-TIME + SAFETY MICROCONTROLLER · ALWAYS ON</div>
 
 <svg width="78" height="8" viewBox="0 0 78 8" preserveAspectRatio="none" style="position: absolute; left: 336px; top: 260px; width: 78px; height: 8px; overflow: visible; fill: none; stroke: #6B737B; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled" orient="auto" markerWidth="5" markerHeight="5" refX="3.2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#6B737B" stroke="none" style="fill: context-stroke"/></marker></defs><path d="M 0 4 L 78 4" marker-end="url(#dc-arrow-head-filled)"></path></svg>
@@ -1504,7 +1540,7 @@ return {};
 }</script>
 <template id="tpl-Packaging">
 
-<div style="width: 1440px; height: 990px; box-sizing: border-box; padding: 64px; background: #F3F4F2; color: #15191D; font-family: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif; display: flex; flex-direction: column; gap: 26px">
+<div style="width: 1440px; height: 1000px; box-sizing: border-box; padding: 64px; background: #F3F4F2; color: #15191D; font-family: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.08em; color: #4E5761">PACKAGING · V1.1 X-RAY OF CONCEPT B "HUNTER" · SAME LAYOUT ON A AND C</div>
 <h2 style="margin: 0; font-size: 40px; letter-spacing: -0.02em">Where things go, and why</h2>
@@ -1556,14 +1592,14 @@ var on = (this.state && this.state.on) || 0;
 var data = [
 ['OAK-D Lite face module', 'Front and high on a pan/tilt neck, for the widest view of people and objects'],
 ['Mic array + speaker', 'Top of the head, facing whoever is talking'],
-['Main computer', 'Near the head for a short camera cable, with a ducted fan'],
+['Main computer (Pi 5)', 'Near the head for a short camera cable, with a ducted fan'],
 ['Battery pack', 'Low and centered between the hips for a low center of mass; swaps from the side'],
 ['Power board', 'BMS, main fuse, DC-DC converters, contactor wired to the E-stop'],
 ['Joint CAN hubs', 'One near each hip so the leg cables stay short'],
 ['Arm base + quick-change', 'Mid-back over the battery so reaching tips the dog the least; wrist carries the tool-changer master plate'],
-['Tool bay (3 hands)', 'Rear deck under split doors; each hand parks in its own slot, effector down inside the body'],
+['Tool bay (stretch goal)', 'Rear deck under split doors; reserved for the quick-change hands if time allows'],
 ['E-stop', 'On the tail, big and easy to reach from standing or seated'],
-['5G modem + antenna', 'On the tail, away from motor noise, antenna up'],
+['Wi-Fi antenna', 'On the tail, away from motor noise; a 5G modem fits here if sponsored'],
 ['LED status bars', 'Both sides; color shows idle, moving, holding or fault'],
 ['Charging contacts', 'Belly pads; it lies down on the dock to charge'],
 ['ToF / bumper sensors', 'Low front and rear, for close obstacles the camera misses']
@@ -1591,7 +1627,7 @@ xrayRef: this.refFor('xray', { mode: 'xray', camAngle: 0.9, robot: { variant: 'h
 <div style="font-size: 15px; line-height: 1.5">Navigates a mapped room and stops for people and obstacles</div>
 <div style="font-size: 15px; line-height: 1.5">Follows the user and carries things on its back</div>
 <div style="font-size: 15px; line-height: 1.5">Remembers names, where things live and preferences</div>
-<div style="font-size: 15px; line-height: 1.5">Reports status and takes tasks remotely over 5G</div>
+<div style="font-size: 15px; line-height: 1.5">Reports status and takes tasks remotely through a phone app</div>
 <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #A34B00; margin-top: 6px">STRETCH</div>
 <div style="font-size: 15px; line-height: 1.5">Stairs · opening drawers and doors · learning new skills from demonstration · handing tasks between robots</div>
 </div>
@@ -1623,7 +1659,7 @@ xrayRef: this.refFor('xray', { mode: 'xray', camAngle: 0.9, robot: { variant: 'h
 <div style="font-weight: 600">LLM asks for something unsafe</div><div>Language models can invent steps or misread intent</div><div>LLM may only call tested skills; confirm before anything irreversible</div>
 </div>
 <div style="display: grid; grid-template-columns: 260px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid #E1E4E7; font-size: 14px; line-height: 1.45">
-<div style="font-weight: 600">Connectivity drops</div><div>5G coverage indoors is uneven, and cloud round-trips take a second or more</div><div>Motion and safety are fully local; fall back to the on-robot agent</div>
+<div style="font-weight: 600">Connectivity drops</div><div>Home Wi-Fi is uneven, and the laptop edge node may be switched off</div><div>Motion and safety are fully local; the Pi falls back to a small model and a fixed command set</div>
 </div>
 <div style="display: grid; grid-template-columns: 260px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid #E1E4E7; font-size: 14px; line-height: 1.45">
 <div style="font-weight: 600">Grasping arbitrary objects</div><div>Success drops fast on shiny, soft or unfamiliar items</div><div>Start with a known object set; add tags or fiducials; widen gradually</div>
@@ -1638,23 +1674,23 @@ xrayRef: this.refFor('xray', { mode: 'xray', camAngle: 0.9, robot: { variant: 'h
 <div style="font-weight: 600">Battery + heat</div><div>Legs drain fast; brushless joints heat while holding a pose</div><div>Lie-down idle pose, swappable pack, auto-dock</div>
 </div>
 <div style="display: grid; grid-template-columns: 260px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 12px 0; font-size: 14px; line-height: 1.45">
-<div style="font-weight: 600">Compute budget</div><div>A Pi 5 alone will struggle to run mapping, vision and a local LLM together</div><div>Run detection on the OAK-D itself; consider a Jetson Orin Nano-class main board</div>
+<div style="font-weight: 600">Compute budget</div><div>A USD 1–2k budget means a Pi 5, which cannot run a useful LLM quickly</div><div>Detection on the OAK-D, planner on a laptop over Wi-Fi; fit a Jetson if one is loaned</div>
 </div>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
-<div style="font-size: 20px; font-weight: 700">7-month roadmap (draft)</div>
-<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">ADJUST TO YOUR CAPSTONE CALENDAR</div>
+<div style="font-size: 20px; font-weight: 700">7-month roadmap (updated Nov 2026)</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">OCT DONE · DATES FOLLOW THE CAPSTONE CALENDAR</div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px">
-<div style="background: #15191D; color: #F3F4F2; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #AEB6BE">OCT</div><div style="font-size: 14px; line-height: 1.4">Pick concept, CAD, BOM, sponsor asks; gait training starts in sim</div></div>
-<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">NOV</div><div style="font-size: 14px; line-height: 1.4">Legs on a harness stand, power, E-stop</div></div>
-<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">DEC</div><div style="font-size: 14px; line-height: 1.4">Standing + slow walk on hardware; OAK-D perception</div></div>
-<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">JAN</div><div style="font-size: 14px; line-height: 1.4">Mapping + navigation; arm pick and place</div></div>
-<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">FEB</div><div style="font-size: 14px; line-height: 1.4">LLM agent, skills, memory, face recognition</div></div>
-<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">MAR</div><div style="font-size: 14px; line-height: 1.4">5G link, app, user testing</div></div>
-<div style="background: #C8231B; color: #FFFFFF; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px">APR</div><div style="font-size: 14px; line-height: 1.4">Reliability, polish, demo + report</div></div>
+<div style="background: #15191D; color: #F3F4F2; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #AEB6BE">OCT</div><div style="font-size: 14px; line-height: 1.4">Concept, requirements, SOW, trade studies, this board (done)</div></div>
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">NOV</div><div style="font-size: 14px; line-height: 1.4">Round I prep; one DIY leg joint on the test rig; seed-money ask</div></div>
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">DEC</div><div style="font-size: 14px; line-height: 1.4">Round I; conceptual design report; order leg parts</div></div>
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">JAN</div><div style="font-size: 14px; line-height: 1.4">Hoverboard test cart runs voice, memory and the arm; gait in sim</div></div>
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">FEB</div><div style="font-size: 14px; line-height: 1.4">Round II; twelve joints built; legs on a harness stand</div></div>
+<div style="background: #FFFFFF; border: 1px solid #C9CED3; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #4E5761">MAR</div><div style="font-size: 14px; line-height: 1.4">Walking with the arm mounted; Round III demo</div></div>
+<div style="background: #C8231B; color: #FFFFFF; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px">APR</div><div style="font-size: 14px; line-height: 1.4">Reliability, poster, pitch video, Capstone Expo</div></div>
 </div>
 </div>
 </div>
@@ -1666,10 +1702,12 @@ return {};
 }</script>
 </head>
 <body>
-<header class="bar"><b>V-AID · V1.1</b><nav><a href="#b-Main">Vision</a><a href="#b-Why">Why V-AID (value prop)</a><a href="#b-Designs">Legged concepts A / B / C (V1.1 twins)</a><a href="#b-UseCases">Use cases (V1.1)</a><a href="#b-Hands">Hands + tool changer (V1.1)</a><a href="#b-Scenario">Fetch scenario (3D)</a><a href="#b-Architecture">System architecture</a><a href="#b-Packaging">Where things go (V1.1 x-ray)</a><a href="#b-Risks">Capabilities, risks, roadmap</a></nav><button id="present" type="button">Present full screen</button></header>
+<header class="bar"><b>V-AID · V1.2</b><nav><a href="#b-Main">Vision</a><a href="#b-Progress">Progress + budget (Nov 2026)</a><a href="#b-Why">Why V-AID (value prop)</a><a href="#b-Designs">Legged concepts A / B / C (V1.1 twins)</a><a href="#b-UseCases">Use cases (V1.1)</a><a href="#b-Hands">Hands + tool changer (V1.1)</a><a href="#b-Scenario">Fetch scenario (3D)</a><a href="#b-Architecture">System architecture</a><a href="#b-Packaging">Where things go (V1.1 x-ray)</a><a href="#b-Risks">Capabilities, risks, roadmap</a></nav><button id="present" type="button">Present full screen</button></header>
 <main>
 <div class="cap" id="b-Main">Vision</div>
 <div class="frame" data-name="Main" data-w="1440" data-h="920"><div class="board" style="width:1440px;height:920px"></div></div>
+<div class="cap" id="b-Progress">Progress + budget (Nov 2026)</div>
+<div class="frame" data-name="Progress" data-w="1440" data-h="1100"><div class="board" style="width:1440px;height:1100px"></div></div>
 <div class="cap" id="b-Why">Why V-AID (value prop)</div>
 <div class="frame" data-name="Why" data-w="1440" data-h="1180"><div class="board" style="width:1440px;height:1180px"></div></div>
 <div class="cap" id="b-Designs">Legged concepts A / B / C (V1.1 twins)</div>
@@ -1683,7 +1721,7 @@ return {};
 <div class="cap" id="b-Architecture">System architecture</div>
 <div class="frame" data-name="Architecture" data-w="1440" data-h="940"><div class="board" style="width:1440px;height:940px"></div></div>
 <div class="cap" id="b-Packaging">Where things go (V1.1 x-ray)</div>
-<div class="frame" data-name="Packaging" data-w="1440" data-h="990"><div class="board" style="width:1440px;height:990px"></div></div>
+<div class="frame" data-name="Packaging" data-w="1440" data-h="1000"><div class="board" style="width:1440px;height:1000px"></div></div>
 <div class="cap" id="b-Risks">Capabilities, risks, roadmap</div>
 <div class="frame" data-name="Risks" data-w="1440" data-h="1500"><div class="board" style="width:1440px;height:1500px"></div></div>
 </main>

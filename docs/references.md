@@ -44,6 +44,19 @@ Use IEEE citation style in the report (handbook requirement). Entries marked "ve
 26. ROS 2 Humble documentation; Nav2; RTAB-Map; Isaac ROS.
 27. Open-weight LLMs considered: Qwen2.5-3B-Instruct, Llama-3.2-3B-Instruct, Llama-3.1-8B-Instruct (model cards).
 
+## Actuator price survey, 2026-11-03 (retail listings, re-check before ordering)
+
+29. eBay, C6374 170KV electric skateboard motor listings, USD 40 to 59 new. https://www.ebay.com/shop/6374-motor?_nkw=6374+motor
+30. Accio supplier quotes, Eaglepower LA 8308 KV90, USD 43 to 56. https://www.accio.ai/find-product/eaglepower-8308-90kv-40-poles
+31. OpenELAB, SteadyWin GIM6010-8, USD 105 with driver. https://openelab.com/products/steadywin-gim6010-8-brushless-gearmotor ; bench comparison with CyberGear, Hackaday.io, March 2025. https://hackaday.io/project/202366-the-unnamed-spider-bot/log/239239-steadywin-gim6010-8-vs-xiaomi-cybergear-micromotor
+32. rcdrone.top, RobStride 01 QDD 17 N·m module, USD 160 to 165. https://rcdrone.top/products/robstride-01-qdd-17n-m-integrated-actuator-module-7-75-1-reduction-ratio-36v-380g-foc-drive-14-bit-encoder-for-robotics-automation ; RobStride 03, Pakronics. https://www.pakronics.com.au/products/robstride-03-qdd-60n-m-integrated-actuator-module-ss100081690
+33. rcdrone.top, Damiao DM-J4340-2EC, USD 155, 9 N·m rated, 27 N·m peak. https://rcdrone.top/products/damiao-dm-j4340-2ec-servo-motor ; Damiao 2025 product selection manual (Chinese). https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf
+34. OpenELAB, Xiaomi CyberGear micromotor guide (12 N·m peak, 4 N·m continuous, 317 g). https://openelab.io/blogs/learn/xiaomi-cybergear-micromotor-guide ; launch price 499 CNY, SMM News, August 2023. https://news.metal.com/newscontent/102352716
+35. CubeMars, AK series pricing (AK60-6 v3 USD 299, AK70-10 USD 399 to 499). https://www.cubemars.com/category-122-AK+Series+Robotic+Actuation+Module.html
+36. rcdrone.top, Unitree GO-M8010-6, USD 439. https://rcdrone.top/products/go1-motor ; MYBOTSHOP forum on A1 motor availability. https://forum.mybotshop.de/t/unitree-a1-motor-replacement/626
+37. Hackaday.io, MKS XDrive Mini setup and tuning guide (USD 33 to 35 dual-axis, legacy ODrive 0.5.1 firmware). https://hackaday.io/project/204985-mks-xdrive-mini-guide-set-up-tuning-arduino
+38. C. Kraft, Ironless-QDD-Actuator, GitHub, MIT license. https://github.com/CKraft11/Ironless-QDD-Actuator ; A. Musa, OpenQDD. https://www.aaedmusa.com/projects/openqdd ; DJI RoboMaster M3508 P19. https://store.dji.com/product/rm-m3508-p19-brushless-dc-gear-motor
+
 ## Standards and regulation
 
 28. ISO 11898 (CAN); IEEE 802.11; 3GPP 5G NR; FCC Part 15; UL 2271 and IEC 62133 (batteries); ISO/TS 15066 (collaborative robot force and pressure limits); ISO 13482 (personal care robots, safety); Illinois Biometric Information Privacy Act (740 ILCS 14); NIST Face Recognition Technology Evaluation.
