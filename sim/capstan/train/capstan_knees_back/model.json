@@ -1,0 +1,110 @@
+{
+ "what": "numbers the training actuator needs that a plain tree cannot hold; written by make_capstan_mjcf.py from cad/stl/capstan_dog_knees_back/summary.json",
+ "asset": "capstan_dog_knees_back",
+ "knees": "back",
+ "mass_kg": 17.061,
+ "stand_height_m": 0.441,
+ "walk_height_m": 0.413,
+ "walk_pose_rad": [
+  0.0,
+  0.7719,
+  -1.408
+ ],
+ "stand_pose_rad": [
+  0.0,
+  0.6677,
+  -1.2233
+ ],
+ "ratio": {
+  "collar": 12.0,
+  "hip": 21.0,
+  "knee": 21.0
+ },
+ "peak_Nm": {
+  "collar": 14.5,
+  "hip": 25.4,
+  "knee": 25.4
+ },
+ "no_load_rad_s": {
+  "collar": 18.8,
+  "hip": 10.8,
+  "knee": 10.8
+ },
+ "stall_Nm": {
+  "collar": 14.5,
+  "hip": 25.4,
+  "knee": 25.4
+ },
+ "rotor_inertia_at_output_kgm2": {
+  "collar": 0.0072,
+  "hip": 0.02205,
+  "knee": 0.02205
+ },
+ "armature_in_the_tree_kgm2": {
+  "collar": 0.0072,
+  "hip": 0.0441,
+  "knee": 0.02205
+ },
+ "range_rad": {
+  "collar": [
+   -0.5236,
+   0.5236
+  ],
+  "hip": [
+   -0.1745,
+   1.6581
+  ],
+  "knee": [
+   -2.4958,
+   -0.5236
+  ]
+ },
+ "shank_range_rad": [
+  -1.7104,
+  0.1745
+ ],
+ "knee_spring": {
+  "stiffness_Nm_per_rad": 3.5298,
+  "springref_rad": 0.0023
+ },
+ "kp": 150.0,
+ "kd": 5.0,
+ "foot_from_knee_m": [
+  0.0,
+  0.0,
+  -0.27
+ ],
+ "foot_radius_m": 0.031,
+ "lumped": {
+  "base_link": [
+   "base_link",
+   "arm_base",
+   "arm_shoulder",
+   "arm_upper_arm",
+   "arm_lower_arm",
+   "arm_wrist",
+   "arm_gripper",
+   "arm_moving_jaw_so101_v1"
+  ],
+  "FR_thigh_link": [
+   "FR_thigh_link",
+   "FR_crank_link",
+   "FR_rod_link"
+  ],
+  "FL_thigh_link": [
+   "FL_thigh_link",
+   "FL_crank_link",
+   "FL_rod_link"
+  ],
+  "BR_thigh_link": [
+   "BR_thigh_link",
+   "BR_crank_link",
+   "BR_rod_link"
+  ],
+  "BL_thigh_link": [
+   "BL_thigh_link",
+   "BL_crank_link",
+   "BL_rod_link"
+  ]
+ }
+}

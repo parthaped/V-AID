@@ -1,0 +1,3240 @@
+{
+ "what": "All four knees point back (front legs drawn as copies of the rear legs). CHASE, the capstan (rope) drive dog: rewound TYI 5008, 1 mm DM20 rope (two side by side on abduction), 21:1 hip and knee drums, 12:1 abduction, a helper spring at each knee; geometry, clearances, fit and masses as drawn; nothing built or loaded",
+ "drive": {
+  "motor": {
+   "name": "TYI 5008 rewound to 90 KV",
+   "d": 58.3,
+   "h": 38.2,
+   "mass": 160.0,
+   "peak_Nm": 1.274,
+   "cont_Nm": 0.45,
+   "kv": 90.0,
+   "rotor_J": 5e-05,
+   "usd": 18.5
+  },
+  "rope": {
+   "name": "Mastrant-M 1 mm (Dyneema DM20)",
+   "d": 1.3,
+   "breaks_N": 981.0,
+   "makers_work_load_N": 294.0,
+   "held_share": 0.2,
+   "usd_per_m": 0.49,
+   "bought": "randl.com (R&L Electronics, the maker's US outlet), 100 m for USD 48.95: in stock on 2026-12-03"
+  },
+  "rope_rejected": {
+   "name": "LIROS DC Pro 401, 1.55 mm (12-strand Dyneema SK99)",
+   "d": 1.55,
+   "breaks_N": 3924.0,
+   "strength_over_load": 14.2,
+   "why": "drawn for a few hours on 2026-12-03 and undone: SK99 is not a low-creep grade, and its maker gives no creep figure"
+  },
+  "rope_to_buy_m": 8.8,
+  "motor_drum_groove_mm": 9.1,
+  "groove_pitch_mm": {
+   "collar": 1.9,
+   "hip": 2.3,
+   "knee": 2.3
+  },
+  "ropes_side_by_side": {
+   "collar": 2,
+   "hip": 1,
+   "knee": 1
+  },
+  "driver": "MKS XDrive Mini behind every motor"
+ },
+ "placement_reference": "Aaed Musa's CARA, https://www.aaedmusa.com/projects/cara: leg motors in a carriage, abduction motors in a core. Leg, ratios, plates and body are not CARA's.",
+ "joints": {
+  "collar": {
+   "ratio": 12.0,
+   "large_drum_groove_radius_mm": 61.75,
+   "centre_distance_mm": 73.6,
+   "peak_Nm": 14.5,
+   "no_load_speed_rad_s": 18.8,
+   "motor_drum_length_mm": 26.6,
+   "sector_travel_deg": 60.0,
+   "mass_as_drawn_g": 509
+  },
+  "hip": {
+   "ratio": 21.0,
+   "large_drum_groove_radius_mm": 108.55,
+   "centre_distance_mm": 120.4,
+   "peak_Nm": 25.4,
+   "no_load_speed_rad_s": 10.8,
+   "motor_drum_length_mm": 25.6,
+   "sector_travel_deg": 105.0,
+   "mass_as_drawn_g": 490
+  },
+  "knee": {
+   "ratio": 21.0,
+   "large_drum_groove_radius_mm": 108.55,
+   "centre_distance_mm": 120.4,
+   "peak_Nm": 25.4,
+   "no_load_speed_rad_s": 10.8,
+   "motor_drum_length_mm": 26.0,
+   "sector_travel_deg": 108.0,
+   "mass_as_drawn_g": 688
+  }
+ },
+ "layout": {
+  "collar": [
+   271.7,
+   101.0,
+   20.0
+  ],
+  "hip_from_collar": [
+   0.0,
+   37.5,
+   -20.0
+  ],
+  "knee_from_hip": [
+   0.0,
+   31.0,
+   -230.0
+  ],
+  "foot_from_knee": [
+   0.0,
+   0.0,
+   -270.0
+  ],
+  "foot_radius": 31.0,
+  "crank_from_thigh": [
+   0.0,
+   31.0,
+   0.0
+  ],
+  "rod_from_crank": [
+   0.0,
+   -18.5,
+   -48.0
+  ],
+  "crank_radius_mm": 48.0,
+  "thigh_mm": 230.0,
+  "calf_mm": 270.0,
+  "wheelbase_mm": 543.4,
+  "track_mm": 339.0,
+  "stand": [
+   0.0,
+   0.6677,
+   -1.2233
+  ],
+  "crouch": [
+   0.0,
+   1.4567,
+   -2.4658
+  ],
+  "hip_height_standing_mm": 410.0,
+  "hip_height_walking_mm": 382.0,
+  "hip_height_crouched_mm": 170.0,
+  "range_rad": {
+   "collar": [
+    -0.5236,
+    0.5236
+   ],
+   "hip": [
+    -0.1745,
+    1.6581
+   ],
+   "knee": [
+    -2.4958,
+    -0.5236
+   ]
+  },
+  "shank_range_rad": [
+   -1.7104,
+   0.1745
+  ],
+  "carriage": {
+   "width_mm": 142.2,
+   "length_mm": 308.0,
+   "motors_from_hip_axis_mm": 120.4,
+   "lid_mm": 92.0,
+   "axis_from_outer_face_mm": 90.0,
+   "abduction_axis_above_hip_axis_mm": 20.0,
+   "outer_face_from_centre_line_mm": 191.0
+  },
+  "core_length_mm": 232.4,
+  "core_skin": {
+   "step_mm": 40.0,
+   "half_width_mm": 143.0,
+   "lower_half_width_mm": 128.0
+  },
+  "body_box_mm": [
+   1035.4,
+   382.0,
+   251.0
+  ],
+  "deck_top_mm": 108.0,
+  "bay": {
+   "half": 22.0,
+   "z0": 6.0,
+   "z1": 104.0,
+   "t": 3.0
+  },
+  "belly_below_hip_axis_mm": 114.0,
+  "nose_front_mm": 544.2,
+  "head": {
+   "box": [
+    434.2,
+    544.2,
+    -60.0,
+    60.0,
+    14.0,
+    108.0
+   ],
+   "rear": [
+    420.2,
+    464.2,
+    -60.0,
+    60.0,
+    14.0,
+    108.0
+   ],
+   "front": [
+    500.2,
+    544.2,
+    -56.0,
+    56.0,
+    32.0,
+    94.0
+   ],
+   "r": 22.0,
+   "visor": [
+    508.2,
+    544.2,
+    -60.0,
+    60.0,
+    48.0,
+    80.0
+   ],
+   "t": 2.0
+  },
+  "back": {
+   "half": 74.0,
+   "edge": 100.0,
+   "crown": 8.0,
+   "t": 2.0
+  },
+  "hump_mm": 22.0,
+  "tail_top_mm": 137.0,
+  "end_plate_mm": 434.2,
+  "battery": {
+   "size": [
+    74.0,
+    190.0,
+    46.0
+   ],
+   "centre": [
+    0.0,
+    0.0,
+    -33.0
+   ]
+  },
+  "computer": {
+   "size": [
+    103.0,
+    34.8,
+    90.5
+   ],
+   "centre": [
+    231.7,
+    0.0,
+    55.0
+   ]
+  },
+  "board_mm": [
+   63.0,
+   58.0,
+   27.8
+  ]
+ },
+ "envelope_standing_mm": {
+  "low": [
+   -491.2,
+   -200.5,
+   -441.0
+  ],
+  "high": [
+   544.2,
+   200.5,
+   137.0
+  ],
+  "length": 1035.4,
+  "width": 401.0
+ },
+ "links": {
+  "FR": {
+   "base": {
+    "mass_kg": 0.3824,
+    "com_m": [
+     0.07676,
+     -0.05616,
+     0.05763
+    ],
+    "inertia_kgm2": [
+     [
+      0.0005042,
+      0.0005098,
+      0.0004277
+     ],
+     [
+      0.0005098,
+      0.0040603,
+      -0.000166
+     ],
+     [
+      0.0004277,
+      -0.000166,
+      0.0041241
+     ]
+    ]
+   },
+   "scapula": {
+    "mass_kg": 1.3285,
+    "com_m": [
+     -0.01646,
+     -0.01351,
+     0.02554
+    ],
+    "inertia_kgm2": [
+     [
+      0.003855,
+      0.0005732,
+      -0.0003246
+     ],
+     [
+      0.0005732,
+      0.0187779,
+      -0.0001868
+     ],
+     [
+      -0.0003246,
+      -0.0001868,
+      0.0197625
+     ]
+    ]
+   },
+   "thigh": {
+    "mass_kg": 0.3978,
+    "com_m": [
+     0.00414,
+     -0.00434,
+     -0.0591
+    ],
+    "inertia_kgm2": [
+     [
+      0.0045691,
+      -2.28e-05,
+      -0.0002926
+     ],
+     [
+      -2.28e-05,
+      0.0049068,
+      -0.0002571
+     ],
+     [
+      -0.0002926,
+      -0.0002571,
+      0.0006161
+     ]
+    ]
+   },
+   "crank": {
+    "mass_kg": 0.1862,
+    "com_m": [
+     -0.01294,
+     0.001,
+     0.0266
+    ],
+    "inertia_kgm2": [
+     [
+      0.0003982,
+      -2.4e-06,
+      -4.97e-05
+     ],
+     [
+      -2.4e-06,
+      0.0008124,
+      1.31e-05
+     ],
+     [
+      -4.97e-05,
+      1.31e-05,
+      0.0004376
+     ]
+    ]
+   },
+   "rod": {
+    "mass_kg": 0.0495,
+    "com_m": [
+     0.0,
+     0.0,
+     -0.115
+    ],
+    "inertia_kgm2": [
+     [
+      0.0002653,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.0002658,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      9e-07
+     ]
+    ]
+   },
+   "calf": {
+    "mass_kg": 0.3409,
+    "com_m": [
+     -0.00761,
+     0.00038,
+     -0.17622
+    ],
+    "inertia_kgm2": [
+     [
+      0.0028654,
+      -1e-06,
+      3.82e-05
+     ],
+     [
+      -1e-06,
+      0.0029144,
+      -1.68e-05
+     ],
+     [
+      3.82e-05,
+      -1.68e-05,
+      0.0001137
+     ]
+    ]
+   }
+  },
+  "FL": {
+   "base": {
+    "mass_kg": 0.3824,
+    "com_m": [
+     0.07676,
+     0.05616,
+     0.05763
+    ],
+    "inertia_kgm2": [
+     [
+      0.0005042,
+      -0.0005098,
+      0.0004277
+     ],
+     [
+      -0.0005098,
+      0.0040603,
+      0.000166
+     ],
+     [
+      0.0004277,
+      0.000166,
+      0.0041241
+     ]
+    ]
+   },
+   "scapula": {
+    "mass_kg": 1.3285,
+    "com_m": [
+     -0.01646,
+     0.01351,
+     0.02554
+    ],
+    "inertia_kgm2": [
+     [
+      0.003855,
+      -0.0005732,
+      -0.0003246
+     ],
+     [
+      -0.0005732,
+      0.0187779,
+      0.0001868
+     ],
+     [
+      -0.0003246,
+      0.0001868,
+      0.0197625
+     ]
+    ]
+   },
+   "thigh": {
+    "mass_kg": 0.3978,
+    "com_m": [
+     0.00414,
+     0.00434,
+     -0.0591
+    ],
+    "inertia_kgm2": [
+     [
+      0.0045691,
+      2.28e-05,
+      -0.0002926
+     ],
+     [
+      2.28e-05,
+      0.0049068,
+      0.0002571
+     ],
+     [
+      -0.0002926,
+      0.0002571,
+      0.0006161
+     ]
+    ]
+   },
+   "crank": {
+    "mass_kg": 0.1862,
+    "com_m": [
+     -0.01294,
+     -0.001,
+     0.0266
+    ],
+    "inertia_kgm2": [
+     [
+      0.0003982,
+      2.4e-06,
+      -4.97e-05
+     ],
+     [
+      2.4e-06,
+      0.0008124,
+      -1.31e-05
+     ],
+     [
+      -4.97e-05,
+      -1.31e-05,
+      0.0004376
+     ]
+    ]
+   },
+   "rod": {
+    "mass_kg": 0.0495,
+    "com_m": [
+     0.0,
+     -0.0,
+     -0.115
+    ],
+    "inertia_kgm2": [
+     [
+      0.0002653,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.0002658,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      9e-07
+     ]
+    ]
+   },
+   "calf": {
+    "mass_kg": 0.3409,
+    "com_m": [
+     -0.00761,
+     -0.00038,
+     -0.17622
+    ],
+    "inertia_kgm2": [
+     [
+      0.0028654,
+      1e-06,
+      3.82e-05
+     ],
+     [
+      1e-06,
+      0.0029144,
+      1.68e-05
+     ],
+     [
+      3.82e-05,
+      1.68e-05,
+      0.0001137
+     ]
+    ]
+   }
+  },
+  "BR": {
+   "base": {
+    "mass_kg": 0.3824,
+    "com_m": [
+     -0.07676,
+     -0.05616,
+     0.05763
+    ],
+    "inertia_kgm2": [
+     [
+      0.0005042,
+      -0.0005098,
+      -0.0004277
+     ],
+     [
+      -0.0005098,
+      0.0040603,
+      -0.000166
+     ],
+     [
+      -0.0004277,
+      -0.000166,
+      0.0041241
+     ]
+    ]
+   },
+   "scapula": {
+    "mass_kg": 1.3285,
+    "com_m": [
+     0.01646,
+     -0.01351,
+     0.02554
+    ],
+    "inertia_kgm2": [
+     [
+      0.003855,
+      -0.0005748,
+      0.0003246
+     ],
+     [
+      -0.0005748,
+      0.0187779,
+      -0.0001868
+     ],
+     [
+      0.0003246,
+      -0.0001868,
+      0.0197625
+     ]
+    ]
+   },
+   "thigh": {
+    "mass_kg": 0.3978,
+    "com_m": [
+     0.00414,
+     -0.00434,
+     -0.0591
+    ],
+    "inertia_kgm2": [
+     [
+      0.0045691,
+      -2.28e-05,
+      -0.0002926
+     ],
+     [
+      -2.28e-05,
+      0.0049068,
+      -0.0002571
+     ],
+     [
+      -0.0002926,
+      -0.0002571,
+      0.0006161
+     ]
+    ]
+   },
+   "crank": {
+    "mass_kg": 0.1862,
+    "com_m": [
+     -0.01294,
+     0.001,
+     0.0266
+    ],
+    "inertia_kgm2": [
+     [
+      0.0003982,
+      -2.4e-06,
+      -4.97e-05
+     ],
+     [
+      -2.4e-06,
+      0.0008124,
+      1.31e-05
+     ],
+     [
+      -4.97e-05,
+      1.31e-05,
+      0.0004376
+     ]
+    ]
+   },
+   "rod": {
+    "mass_kg": 0.0495,
+    "com_m": [
+     0.0,
+     0.0,
+     -0.115
+    ],
+    "inertia_kgm2": [
+     [
+      0.0002653,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.0002658,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      9e-07
+     ]
+    ]
+   },
+   "calf": {
+    "mass_kg": 0.3409,
+    "com_m": [
+     -0.00761,
+     0.00038,
+     -0.17622
+    ],
+    "inertia_kgm2": [
+     [
+      0.0028654,
+      -1e-06,
+      3.82e-05
+     ],
+     [
+      -1e-06,
+      0.0029144,
+      -1.68e-05
+     ],
+     [
+      3.82e-05,
+      -1.68e-05,
+      0.0001137
+     ]
+    ]
+   }
+  },
+  "BL": {
+   "base": {
+    "mass_kg": 0.3824,
+    "com_m": [
+     -0.07676,
+     0.05616,
+     0.05763
+    ],
+    "inertia_kgm2": [
+     [
+      0.0005042,
+      0.0005098,
+      -0.0004277
+     ],
+     [
+      0.0005098,
+      0.0040603,
+      0.000166
+     ],
+     [
+      -0.0004277,
+      0.000166,
+      0.0041241
+     ]
+    ]
+   },
+   "scapula": {
+    "mass_kg": 1.3285,
+    "com_m": [
+     0.01646,
+     0.01351,
+     0.02554
+    ],
+    "inertia_kgm2": [
+     [
+      0.003855,
+      0.0005748,
+      0.0003246
+     ],
+     [
+      0.0005748,
+      0.0187779,
+      0.0001868
+     ],
+     [
+      0.0003246,
+      0.0001868,
+      0.0197625
+     ]
+    ]
+   },
+   "thigh": {
+    "mass_kg": 0.3978,
+    "com_m": [
+     0.00414,
+     0.00434,
+     -0.0591
+    ],
+    "inertia_kgm2": [
+     [
+      0.0045691,
+      2.28e-05,
+      -0.0002926
+     ],
+     [
+      2.28e-05,
+      0.0049068,
+      0.0002571
+     ],
+     [
+      -0.0002926,
+      0.0002571,
+      0.0006161
+     ]
+    ]
+   },
+   "crank": {
+    "mass_kg": 0.1862,
+    "com_m": [
+     -0.01294,
+     -0.001,
+     0.0266
+    ],
+    "inertia_kgm2": [
+     [
+      0.0003982,
+      2.4e-06,
+      -4.97e-05
+     ],
+     [
+      2.4e-06,
+      0.0008124,
+      -1.31e-05
+     ],
+     [
+      -4.97e-05,
+      -1.31e-05,
+      0.0004376
+     ]
+    ]
+   },
+   "rod": {
+    "mass_kg": 0.0495,
+    "com_m": [
+     0.0,
+     -0.0,
+     -0.115
+    ],
+    "inertia_kgm2": [
+     [
+      0.0002653,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.0002658,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      9e-07
+     ]
+    ]
+   },
+   "calf": {
+    "mass_kg": 0.3409,
+    "com_m": [
+     -0.00761,
+     -0.00038,
+     -0.17622
+    ],
+    "inertia_kgm2": [
+     [
+      0.0028654,
+      1e-06,
+      3.82e-05
+     ],
+     [
+      1e-06,
+      0.0029144,
+      1.68e-05
+     ],
+     [
+      3.82e-05,
+      1.68e-05,
+      0.0001137
+     ]
+    ]
+   }
+  }
+ },
+ "body": {
+  "mass_kg": 4.1942,
+  "com_m": [
+   0.04835,
+   0.0,
+   0.04338
+  ],
+  "inertia_kgm2": [
+   [
+    0.016695,
+    -0.0,
+    -0.0032373
+   ],
+   [
+    -0.0,
+    0.1575946,
+    -0.0
+   ],
+   [
+    -0.0032373,
+    -0.0,
+    0.1552472
+   ]
+  ]
+ },
+ "mass_table_front_left": [
+  {
+   "link": "base",
+   "part": "abd_motor",
+   "kind": "motor",
+   "joint": "collar",
+   "mass_g": 160.0
+  },
+  {
+   "link": "base",
+   "part": "abd_drum",
+   "kind": "drum",
+   "joint": "collar",
+   "mass_g": 8.8
+  },
+  {
+   "link": "base",
+   "part": "abd_drum_pin",
+   "kind": "steel",
+   "joint": "collar",
+   "mass_g": 9.0
+  },
+  {
+   "link": "base",
+   "part": "abd_drum_rope",
+   "kind": "rope",
+   "joint": "collar",
+   "mass_g": 0.3
+  },
+  {
+   "link": "base",
+   "part": "abd_bearings",
+   "kind": "bearing",
+   "joint": "collar",
+   "mass_g": 88.1
+  },
+  {
+   "link": "base",
+   "part": "abd_board",
+   "kind": "board",
+   "joint": "collar",
+   "mass_g": 66.0
+  },
+  {
+   "link": "base",
+   "part": "abd_cover",
+   "kind": "cover",
+   "joint": "collar",
+   "mass_g": 28.3
+  },
+  {
+   "link": "scapula",
+   "part": "outer_plate",
+   "kind": "frame",
+   "joint": "legs",
+   "mass_g": 81.9
+  },
+  {
+   "link": "scapula",
+   "part": "outer_skin",
+   "kind": "skin",
+   "joint": "legs",
+   "mass_g": 83.8
+  },
+  {
+   "link": "scapula",
+   "part": "wall_plate",
+   "kind": "frame",
+   "joint": "legs",
+   "mass_g": 120.4
+  },
+  {
+   "link": "scapula",
+   "part": "standoffs",
+   "kind": "aluminium",
+   "joint": "legs",
+   "mass_g": 82.8
+  },
+  {
+   "link": "scapula",
+   "part": "end_plates",
+   "kind": "frame",
+   "joint": "legs",
+   "mass_g": 99.0
+  },
+  {
+   "link": "scapula",
+   "part": "lid",
+   "kind": "skin",
+   "joint": "legs",
+   "mass_g": 55.9
+  },
+  {
+   "link": "scapula",
+   "part": "hip_bearings",
+   "kind": "bearing",
+   "joint": "hip",
+   "mass_g": 52.2
+  },
+  {
+   "link": "scapula",
+   "part": "hip_motor",
+   "kind": "motor",
+   "joint": "hip",
+   "mass_g": 160.0
+  },
+  {
+   "link": "scapula",
+   "part": "hip_drum",
+   "kind": "drum",
+   "joint": "hip",
+   "mass_g": 11.9
+  },
+  {
+   "link": "scapula",
+   "part": "hip_drum_bearing",
+   "kind": "bearing",
+   "joint": "hip",
+   "mass_g": 9.8
+  },
+  {
+   "link": "scapula",
+   "part": "hip_drum_pin",
+   "kind": "steel",
+   "joint": "hip",
+   "mass_g": 14.7
+  },
+  {
+   "link": "scapula",
+   "part": "hip_drum_rope",
+   "kind": "rope",
+   "joint": "hip",
+   "mass_g": 0.2
+  },
+  {
+   "link": "scapula",
+   "part": "hip_board",
+   "kind": "board",
+   "joint": "hip",
+   "mass_g": 66.0
+  },
+  {
+   "link": "scapula",
+   "part": "hip_cover",
+   "kind": "cover",
+   "joint": "hip",
+   "mass_g": 28.3
+  },
+  {
+   "link": "scapula",
+   "part": "knee_motor",
+   "kind": "motor",
+   "joint": "knee",
+   "mass_g": 160.0
+  },
+  {
+   "link": "scapula",
+   "part": "knee_drum",
+   "kind": "drum",
+   "joint": "knee",
+   "mass_g": 11.9
+  },
+  {
+   "link": "scapula",
+   "part": "knee_drum_bearing",
+   "kind": "bearing",
+   "joint": "knee",
+   "mass_g": 9.8
+  },
+  {
+   "link": "scapula",
+   "part": "knee_drum_pin",
+   "kind": "steel",
+   "joint": "knee",
+   "mass_g": 14.7
+  },
+  {
+   "link": "scapula",
+   "part": "knee_drum_rope",
+   "kind": "rope",
+   "joint": "knee",
+   "mass_g": 0.2
+  },
+  {
+   "link": "scapula",
+   "part": "knee_board",
+   "kind": "board",
+   "joint": "knee",
+   "mass_g": 66.0
+  },
+  {
+   "link": "scapula",
+   "part": "knee_cover",
+   "kind": "cover",
+   "joint": "knee",
+   "mass_g": 28.3
+  },
+  {
+   "link": "scapula",
+   "part": "hubs",
+   "kind": "frame",
+   "joint": "collar",
+   "mass_g": 58.2
+  },
+  {
+   "link": "scapula",
+   "part": "abd_sector",
+   "kind": "sector",
+   "joint": "collar",
+   "mass_g": 67.6
+  },
+  {
+   "link": "scapula",
+   "part": "abd_rope",
+   "kind": "rope",
+   "joint": "collar",
+   "mass_g": 0.8
+  },
+  {
+   "link": "thigh",
+   "part": "cord_anchor_pin",
+   "kind": "steel",
+   "joint": "knee",
+   "mass_g": 4.8
+  },
+  {
+   "link": "thigh",
+   "part": "thigh_sector",
+   "kind": "sector",
+   "joint": "hip",
+   "mass_g": 123.2
+  },
+  {
+   "link": "thigh",
+   "part": "thigh_rope",
+   "kind": "rope",
+   "joint": "hip",
+   "mass_g": 2.0
+  },
+  {
+   "link": "thigh",
+   "part": "thigh_beam",
+   "kind": "printed",
+   "joint": "legs",
+   "mass_g": 242.4
+  },
+  {
+   "link": "thigh",
+   "part": "knee_pin",
+   "kind": "bearing",
+   "joint": "knee",
+   "mass_g": 25.3
+  },
+  {
+   "link": "crank",
+   "part": "knee_sector",
+   "kind": "sector",
+   "joint": "knee",
+   "mass_g": 121.8
+  },
+  {
+   "link": "crank",
+   "part": "knee_rope",
+   "kind": "rope",
+   "joint": "knee",
+   "mass_g": 2.1
+  },
+  {
+   "link": "crank",
+   "part": "crank_bearings",
+   "kind": "bearing",
+   "joint": "knee",
+   "mass_g": 52.2
+  },
+  {
+   "link": "crank",
+   "part": "crank_pin",
+   "kind": "bearing",
+   "joint": "knee",
+   "mass_g": 4.8
+  },
+  {
+   "link": "crank",
+   "part": "crank_bush",
+   "kind": "steel",
+   "joint": "knee",
+   "mass_g": 5.4
+  },
+  {
+   "link": "rod",
+   "part": "rod",
+   "kind": "aluminium",
+   "joint": "knee",
+   "mass_g": 49.5
+  },
+  {
+   "link": "calf",
+   "part": "calf_beam",
+   "kind": "printed",
+   "joint": "legs",
+   "mass_g": 168.6
+  },
+  {
+   "link": "calf",
+   "part": "knee_spring",
+   "kind": "spring",
+   "joint": "knee",
+   "mass_g": 91.3
+  },
+  {
+   "link": "calf",
+   "part": "spring_cord",
+   "kind": "rope",
+   "joint": "knee",
+   "mass_g": 1.3
+  },
+  {
+   "link": "calf",
+   "part": "spring_pin",
+   "kind": "steel",
+   "joint": "knee",
+   "mass_g": 6.2
+  },
+  {
+   "link": "calf",
+   "part": "rod_bush",
+   "kind": "steel",
+   "joint": "knee",
+   "mass_g": 5.4
+  },
+  {
+   "link": "calf",
+   "part": "rod_pin",
+   "kind": "bearing",
+   "joint": "knee",
+   "mass_g": 4.8
+  },
+  {
+   "link": "calf",
+   "part": "foot",
+   "kind": "silicone",
+   "joint": "legs",
+   "mass_g": 63.2
+  },
+  {
+   "link": "base",
+   "part": "collar joint: screws, inserts, tensioners, rope (allowance)",
+   "kind": "allowance",
+   "joint": "collar",
+   "mass_g": 22.0
+  },
+  {
+   "link": "scapula",
+   "part": "hip joint: screws, inserts, tensioners, rope (allowance)",
+   "kind": "allowance",
+   "joint": "hip",
+   "mass_g": 22.0
+  },
+  {
+   "link": "scapula",
+   "part": "knee joint: screws, inserts, tensioners, rope (allowance)",
+   "kind": "allowance",
+   "joint": "knee",
+   "mass_g": 22.0
+  }
+ ],
+ "mass_table_body": [
+  {
+   "part": "core_wall",
+   "kind": "frame",
+   "mass_g": 208.0
+  },
+  {
+   "part": "core_brace",
+   "kind": "frame",
+   "mass_g": 206.0
+  },
+  {
+   "part": "core_ties",
+   "kind": "aluminium",
+   "mass_g": 62.4
+  },
+  {
+   "part": "core_skin",
+   "kind": "skin",
+   "mass_g": 230.7
+  },
+  {
+   "part": "deck",
+   "kind": "frame",
+   "mass_g": 62.5
+  },
+  {
+   "part": "battery_tray",
+   "kind": "skin",
+   "mass_g": 101.3
+  },
+  {
+   "part": "bay_front",
+   "kind": "frame",
+   "mass_g": 220.3
+  },
+  {
+   "part": "back_front",
+   "kind": "shell",
+   "mass_g": 114.1
+  },
+  {
+   "part": "bay_rear",
+   "kind": "frame",
+   "mass_g": 220.3
+  },
+  {
+   "part": "back_rear",
+   "kind": "shell",
+   "mass_g": 114.1
+  },
+  {
+   "part": "end_plates",
+   "kind": "frame",
+   "mass_g": 203.2
+  },
+  {
+   "part": "head",
+   "kind": "shell",
+   "mass_g": 87.8
+  },
+  {
+   "part": "visor",
+   "kind": "visor",
+   "mass_g": 12.9
+  },
+  {
+   "part": "collar",
+   "kind": "collar",
+   "mass_g": 15.0
+  },
+  {
+   "part": "rump",
+   "kind": "shell",
+   "mass_g": 28.5
+  },
+  {
+   "part": "tail",
+   "kind": "soft",
+   "mass_g": 7.1
+  },
+  {
+   "part": "battery (carried, not drawn)",
+   "kind": "carried",
+   "mass_g": 800.0
+  },
+  {
+   "part": "electronics (carried, not drawn)",
+   "kind": "carried",
+   "mass_g": 1000.0
+  },
+  {
+   "part": "wiring (carried, not drawn)",
+   "kind": "carried",
+   "mass_g": 500.0
+  }
+ ],
+ "one_leg_with_its_three_joints_kg": 2.685,
+ "printed_g": {
+  "one_leg": 1340,
+  "body": 1832
+ },
+ "carried_not_drawn_kg": {
+  "battery": 0.8,
+  "electronics": 1.0,
+  "wiring": 0.5
+ },
+ "capstan_check": {
+  "collar": {
+   "ratio_on_the_rope_centre_line": 12.0,
+   "ratio_if_rope_ignored": 13.571,
+   "sector_travel_deg": 60.0,
+   "ropes_side_by_side": 2,
+   "groove_pitch_mm": 1.9,
+   "print_between_turns_mm": 0.6,
+   "rope_pull_on_the_drum_N": 321,
+   "motor_turns_over_travel": 2.0,
+   "drum_length_needed_mm": 26.6,
+   "band_drawn_mm": 28.0,
+   "drum_fits": true,
+   "sector_arc_deg": 100.0,
+   "rim_beyond_travel_each_end_mm": 21.9,
+   "tensioner_mm": 16.0,
+   "anchors_fit": true,
+   "rope_outer_radius_mm": 63.05,
+   "clear_of_the_carriage_skin_mm": null,
+   "centre_distance_mm": 73.6,
+   "gap_between_rope_on_the_two_drums_mm": 4.7,
+   "rope_tight_side_N": 141,
+   "preload_N": 80,
+   "rope_strength_over_load": 6.94,
+   "share_of_the_makers_work_load": 0.48
+  },
+  "hip": {
+   "ratio_on_the_rope_centre_line": 21.0,
+   "ratio_if_rope_ignored": 23.857,
+   "sector_travel_deg": 105.0,
+   "ropes_side_by_side": 1,
+   "groove_pitch_mm": 2.3,
+   "print_between_turns_mm": 1.0,
+   "rope_pull_on_the_drum_N": 321,
+   "motor_turns_over_travel": 6.12,
+   "drum_length_needed_mm": 25.6,
+   "band_drawn_mm": 26.0,
+   "drum_fits": true,
+   "sector_arc_deg": 155.0,
+   "rim_beyond_travel_each_end_mm": 47.8,
+   "tensioner_mm": 16.0,
+   "anchors_fit": true,
+   "rope_outer_radius_mm": 109.85,
+   "clear_of_the_carriage_skin_mm": 4.2,
+   "centre_distance_mm": 120.4,
+   "gap_between_rope_on_the_two_drums_mm": 4.7,
+   "rope_tight_side_N": 283,
+   "preload_N": 160,
+   "rope_strength_over_load": 3.47,
+   "share_of_the_makers_work_load": 0.96
+  },
+  "knee": {
+   "ratio_on_the_rope_centre_line": 21.0,
+   "ratio_if_rope_ignored": 23.857,
+   "sector_travel_deg": 108.0,
+   "ropes_side_by_side": 1,
+   "groove_pitch_mm": 2.3,
+   "print_between_turns_mm": 1.0,
+   "rope_pull_on_the_drum_N": 321,
+   "motor_turns_over_travel": 6.3,
+   "drum_length_needed_mm": 26.0,
+   "band_drawn_mm": 26.0,
+   "drum_fits": true,
+   "sector_arc_deg": 158.0,
+   "rim_beyond_travel_each_end_mm": 47.8,
+   "tensioner_mm": 16.0,
+   "anchors_fit": true,
+   "rope_outer_radius_mm": 109.85,
+   "clear_of_the_carriage_skin_mm": 4.2,
+   "centre_distance_mm": 120.4,
+   "gap_between_rope_on_the_two_drums_mm": 4.7,
+   "rope_tight_side_N": 283,
+   "preload_N": 160,
+   "rope_strength_over_load": 3.47,
+   "share_of_the_makers_work_load": 0.96
+  },
+  "side_step": {
+   "abduction_deg": [
+    -30,
+    30
+   ],
+   "foot_swings_sideways_mm": 215,
+   "foot_outboard_of_the_abduction_axis_mm": 68.5,
+   "note": "the foot stands this far outboard of the abduction axis, so the abduction motor holds the leg's load times that arm when the floor's friction does not"
+  }
+ },
+ "fit_check": [
+  {
+   "part": "battery 6S3P 21700",
+   "size_mm": [
+    74.0,
+    190.0,
+    46.0
+   ],
+   "centre_mm": [
+    0.0,
+    0.0,
+    -33.0
+   ],
+   "lives_in": "core",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "BMS",
+   "size_mm": [
+    40.0,
+    60.0,
+    8.0
+   ],
+   "centre_mm": [
+    0.0,
+    0.0,
+    -4.5
+   ],
+   "lives_in": "core",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "DC-DC 12 V",
+   "size_mm": [
+    50.0,
+    60.0,
+    20.0
+   ],
+   "centre_mm": [
+    0.0,
+    37.0,
+    13.0
+   ],
+   "lives_in": "core",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "DC-DC 5 V",
+   "size_mm": [
+    50.0,
+    60.0,
+    20.0
+   ],
+   "centre_mm": [
+    0.0,
+    -37.0,
+    13.0
+   ],
+   "lives_in": "core",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "Jetson Orin Nano Super dev kit, on edge",
+   "size_mm": [
+    103.0,
+    34.8,
+    90.5
+   ],
+   "centre_mm": [
+    231.7,
+    0.0,
+    55.0
+   ],
+   "lives_in": "bay_front",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "safety MCU Nucleo-64, on edge",
+   "size_mm": [
+    70.0,
+    15.0,
+    82.5
+   ],
+   "centre_mm": [
+    -231.7,
+    0.0,
+    55.0
+   ],
+   "lives_in": "bay_rear",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "OAK-D Lite camera",
+   "size_mm": [
+    17.5,
+    91.0,
+    28.0
+   ],
+   "centre_mm": [
+    527.2,
+    0.0,
+    64.0
+   ],
+   "lives_in": "head",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "speaker 40 mm",
+   "size_mm": [
+    18.0,
+    40.0,
+    40.0
+   ],
+   "centre_mm": [
+    486.2,
+    0.0,
+    58.0
+   ],
+   "lives_in": "head",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "microphone array 65 mm",
+   "size_mm": [
+    6.0,
+    65.0,
+    65.0
+   ],
+   "centre_mm": [
+    442.2,
+    0.0,
+    61.0
+   ],
+   "lives_in": "head",
+   "share_inside_its_housing": 1.0,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "SO-101 arm base",
+   "size_mm": [
+    80.0,
+    80.0,
+    60.0
+   ],
+   "centre_mm": [
+    0.0,
+    0.0,
+    138.0
+   ],
+   "lives_in": "deck",
+   "share_inside_its_housing": null,
+   "touches": [],
+   "fits": true
+  },
+  {
+   "part": "e-stop button",
+   "size_mm": [
+    40.0,
+    40.0,
+    30.0
+   ],
+   "centre_mm": [
+    -140.0,
+    0.0,
+    135.0
+   ],
+   "lives_in": "deck",
+   "share_inside_its_housing": null,
+   "touches": [],
+   "fits": true
+  }
+ ],
+ "knee_spring": {
+  "what": "one steel extension spring a leg behind the shank, in the shank's plane; its cord runs over a round heel on the shank's knee end to the thigh's bridge",
+  "wire_mm": 3.0,
+  "outside_mm": 22.0,
+  "mean_mm": 19.0,
+  "index": 6.33,
+  "active_coils": 26,
+  "rate_N_per_mm": 4.5,
+  "initial_tension_N": 66.3,
+  "free_length_inside_hooks_mm": 113.0,
+  "cam_radius_mm": 28.0,
+  "cord": "3 mm Dyneema (Liros D-Pro Static 3 mm, 900 daN by its maker)",
+  "cord_breaks_N": 9000.0,
+  "knee_deg": {
+   "straight": -30.0,
+   "standing": -70.1,
+   "crouched": -141.3,
+   "folded": -143.0
+  },
+  "length_mm": {
+   "straight": 113.0,
+   "standing": 132.6,
+   "crouched": 167.4,
+   "folded": 168.2
+  },
+  "pull_N": {
+   "straight": 66.3,
+   "standing": 154.5,
+   "crouched": 311.1,
+   "folded": 314.9
+  },
+  "torque_Nm": {
+   "straight": 1.86,
+   "standing": 4.33,
+   "crouched": 8.71,
+   "folded": 8.82
+  },
+  "stretch_over_the_knees_travel_mm": 55.2,
+  "energy_stored_folded_J": 10.5,
+  "stress_folded_MPa": 698,
+  "stress_allowed_MPa": 750.0,
+  "wahl_factor": 1.238,
+  "cord_strength_over_pull_folded": 28.6,
+  "wire_mass_g": 93,
+  "knee_joint": {
+   "stiffness_Nm_per_rad": 3.5298,
+   "springref_rad": 0.0023,
+   "note": "the same spring as a torque on the knee's own angle: exact while the cord stays on the heel, which it does over the whole travel"
+  },
+  "geometry": {
+   "shank_plane_from_thigh_plane_mm": 31.0,
+   "anchor_on_thigh_from_knee_xz": [
+    -26.0,
+    34.0
+   ],
+   "heel_radius_mm": 28.0,
+   "cord_meets_heel_xz": [
+    -27.996,
+    -0.5
+   ],
+   "upper_hook_standing_xz": [
+    -26.298,
+    -95.43
+   ],
+   "cord_from_anchor_to_standing_hook_knee_straight_mm": 144.166,
+   "cord_on_heel_deg": {
+    "from_the_spring": -91.0,
+    "to_the_thigh_knee_straight": -56.5,
+    "to_the_thigh_knee_folded": 56.5
+   }
+  }
+ },
+ "checks": {
+  "FL": {
+   "standing": [],
+   "crouched": [],
+   "collar_from_standing": {
+    "clear_deg": [
+     -30.0,
+     30.0
+    ],
+    "asked_deg": [
+     -30.0,
+     30.0
+    ],
+    "stops": {}
+   },
+   "hip_from_standing": {
+    "clear_deg": [
+     -10.0,
+     80.1
+    ],
+    "asked_deg": [
+     -10.0,
+     80.1
+    ],
+    "stops": {}
+   },
+   "knee_from_standing": {
+    "clear_deg": [
+     -136.3,
+     -30.0
+    ],
+    "asked_deg": [
+     -136.3,
+     -30.0
+    ],
+    "stops": {}
+   },
+   "collar_from_crouch": {
+    "clear_deg": [
+     -5.0,
+     30.0
+    ],
+    "asked_deg": [
+     -30.0,
+     30.0
+    ],
+    "stops": {
+     "down": {
+      "at_deg": -7.5,
+      "between": [
+       [
+        "thigh_beam",
+        "core_skin",
+        127.5
+       ]
+      ]
+     }
+    }
+   },
+   "hip_and_knee_grid": {
+    "abduction_+0": {
+     "poses": 168,
+     "touching": [
+      {
+       "hip": 95.00188647496714,
+       "knee": -142.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -135.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -127.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -120.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -112.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -105.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -97.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -90.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      }
+     ]
+    },
+    "abduction_-30": {
+     "poses": 168,
+     "touching": [
+      {
+       "hip": 80.00188647496714,
+       "knee": -142.99880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -135.49880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -127.99880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -120.49880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -112.99880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -105.49880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -97.99880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -90.49880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -82.99880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 80.00188647496714,
+       "knee": -75.49880650875087,
+       "between": [
+        "thigh / battery_tray"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -142.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -135.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -127.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -120.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -112.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -105.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -97.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -90.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -82.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -142.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -135.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -127.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -120.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -112.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -105.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -97.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -90.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      }
+     ]
+    },
+    "abduction_+30": {
+     "poses": 168,
+     "touching": [
+      {
+       "hip": 87.50188647496714,
+       "knee": -142.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -135.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -127.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -120.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -112.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -105.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -97.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -90.49880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 87.50188647496714,
+       "knee": -82.99880650875087,
+       "between": [
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -142.99880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -135.49880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -127.99880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -120.49880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -112.99880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -105.49880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -97.99880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      },
+      {
+       "hip": 95.00188647496714,
+       "knee": -90.49880650875087,
+       "between": [
+        "calf / core_skin",
+        "thigh / core_skin"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "BL": {
+   "standing": [],
+   "crouched": [],
+   "collar_from_standing": {
+    "clear_deg": [
+     -30.0,
+     30.0
+    ],
+    "asked_deg": [
+     -30.0,
+     30.0
+    ],
+    "stops": {}
+   },
+   "hip_from_standing": {
+    "clear_deg": [
+     -10.0,
+     80.1
+    ],
+    "asked_deg": [
+     -10.0,
+     80.1
+    ],
+    "stops": {}
+   },
+   "knee_from_standing": {
+    "clear_deg": [
+     -136.3,
+     -30.0
+    ],
+    "asked_deg": [
+     -136.3,
+     -30.0
+    ],
+    "stops": {}
+   },
+   "collar_from_crouch": {
+    "clear_deg": [
+     -30.0,
+     30.0
+    ],
+    "asked_deg": [
+     -30.0,
+     30.0
+    ],
+    "stops": {}
+   },
+   "hip_and_knee_grid": {
+    "abduction_+0": {
+     "poses": 168,
+     "touching": []
+    },
+    "abduction_-30": {
+     "poses": 168,
+     "touching": []
+    },
+    "abduction_+30": {
+     "poses": 168,
+     "touching": []
+    }
+   }
+  }
+ },
+ "sim_meshes": {
+  "folder": "sim/capstan/assets/dog_knees_back",
+  "files": {
+   "body_frame": 10458,
+   "body_aluminium": 184,
+   "body_skin": 104,
+   "body_shell": 9544,
+   "body_visor": 552,
+   "body_collar": 812,
+   "body_soft": 312,
+   "base_motor_FR": 380,
+   "base_drum_FR": 1148,
+   "base_steel_FR": 92,
+   "base_rope_FR": 1536,
+   "base_bearing_FR": 3072,
+   "base_board_FR": 12,
+   "base_cover_FR": 28,
+   "scapula_frame_FR": 4618,
+   "scapula_skin_FR": 3372,
+   "scapula_aluminium_FR": 496,
+   "scapula_bearing_FR": 3072,
+   "scapula_motor_FR": 760,
+   "scapula_drum_FR": 2296,
+   "scapula_steel_FR": 184,
+   "scapula_rope_FR": 2680,
+   "scapula_board_FR": 24,
+   "scapula_cover_FR": 56,
+   "scapula_sector_FR": 1326,
+   "thigh_steel_FR": 92,
+   "thigh_sector_FR": 1216,
+   "thigh_rope_FR": 572,
+   "thigh_printed_FR": 2538,
+   "thigh_bearing_FR": 124,
+   "crank_sector_FR": 2060,
+   "crank_rope_FR": 572,
+   "crank_bearing_FR": 1628,
+   "crank_steel_FR": 768,
+   "rod_aluminium_FR": 620,
+   "calf_printed_FR": 3304,
+   "calf_spring_FR": 27840,
+   "calf_rope_FR": 584,
+   "calf_steel_FR": 860,
+   "calf_bearing_FR": 92,
+   "calf_silicone_FR": 3380,
+   "base_motor_FL": 380,
+   "base_drum_FL": 1148,
+   "base_steel_FL": 92,
+   "base_rope_FL": 1536,
+   "base_bearing_FL": 3072,
+   "base_board_FL": 12,
+   "base_cover_FL": 28,
+   "scapula_frame_FL": 4618,
+   "scapula_skin_FL": 3372,
+   "scapula_aluminium_FL": 496,
+   "scapula_bearing_FL": 3072,
+   "scapula_motor_FL": 760,
+   "scapula_drum_FL": 2296,
+   "scapula_steel_FL": 184,
+   "scapula_rope_FL": 2680,
+   "scapula_board_FL": 24,
+   "scapula_cover_FL": 56,
+   "scapula_sector_FL": 1326,
+   "thigh_steel_FL": 92,
+   "thigh_sector_FL": 1216,
+   "thigh_rope_FL": 572,
+   "thigh_printed_FL": 2538,
+   "thigh_bearing_FL": 124,
+   "crank_sector_FL": 2060,
+   "crank_rope_FL": 572,
+   "crank_bearing_FL": 1628,
+   "crank_steel_FL": 768,
+   "rod_aluminium_FL": 620,
+   "calf_printed_FL": 3304,
+   "calf_spring_FL": 27840,
+   "calf_rope_FL": 584,
+   "calf_steel_FL": 860,
+   "calf_bearing_FL": 92,
+   "calf_silicone_FL": 3380,
+   "base_motor_BR": 380,
+   "base_drum_BR": 1148,
+   "base_steel_BR": 92,
+   "base_rope_BR": 1536,
+   "base_bearing_BR": 3072,
+   "base_board_BR": 12,
+   "base_cover_BR": 28,
+   "scapula_frame_BR": 4618,
+   "scapula_skin_BR": 3372,
+   "scapula_aluminium_BR": 496,
+   "scapula_bearing_BR": 3072,
+   "scapula_motor_BR": 760,
+   "scapula_drum_BR": 2296,
+   "scapula_steel_BR": 184,
+   "scapula_rope_BR": 2680,
+   "scapula_board_BR": 24,
+   "scapula_cover_BR": 56,
+   "scapula_sector_BR": 1326,
+   "thigh_steel_BR": 92,
+   "thigh_sector_BR": 1216,
+   "thigh_rope_BR": 572,
+   "thigh_printed_BR": 2538,
+   "thigh_bearing_BR": 124,
+   "crank_sector_BR": 2060,
+   "crank_rope_BR": 572,
+   "crank_bearing_BR": 1628,
+   "crank_steel_BR": 768,
+   "rod_aluminium_BR": 620,
+   "calf_printed_BR": 3304,
+   "calf_spring_BR": 27840,
+   "calf_rope_BR": 584,
+   "calf_steel_BR": 860,
+   "calf_bearing_BR": 92,
+   "calf_silicone_BR": 3380,
+   "base_motor_BL": 380,
+   "base_drum_BL": 1148,
+   "base_steel_BL": 92,
+   "base_rope_BL": 1536,
+   "base_bearing_BL": 3072,
+   "base_board_BL": 12,
+   "base_cover_BL": 28,
+   "scapula_frame_BL": 4618,
+   "scapula_skin_BL": 3372,
+   "scapula_aluminium_BL": 496,
+   "scapula_bearing_BL": 3072,
+   "scapula_motor_BL": 760,
+   "scapula_drum_BL": 2296,
+   "scapula_steel_BL": 184,
+   "scapula_rope_BL": 2680,
+   "scapula_board_BL": 24,
+   "scapula_cover_BL": 56,
+   "scapula_sector_BL": 1326,
+   "thigh_steel_BL": 92,
+   "thigh_sector_BL": 1216,
+   "thigh_rope_BL": 572,
+   "thigh_printed_BL": 2538,
+   "thigh_bearing_BL": 124,
+   "crank_sector_BL": 2060,
+   "crank_rope_BL": 572,
+   "crank_bearing_BL": 1628,
+   "crank_steel_BL": 768,
+   "rod_aluminium_BL": 620,
+   "calf_printed_BL": 3304,
+   "calf_spring_BL": 27840,
+   "calf_rope_BL": 584,
+   "calf_steel_BL": 860,
+   "calf_bearing_BL": 92,
+   "calf_silicone_BL": 3380
+  },
+  "geoms": [
+   {
+    "leg": null,
+    "link": "base",
+    "kind": "frame",
+    "mesh": "body_frame"
+   },
+   {
+    "leg": null,
+    "link": "base",
+    "kind": "aluminium",
+    "mesh": "body_aluminium"
+   },
+   {
+    "leg": null,
+    "link": "base",
+    "kind": "skin",
+    "mesh": "body_skin"
+   },
+   {
+    "leg": null,
+    "link": "base",
+    "kind": "shell",
+    "mesh": "body_shell"
+   },
+   {
+    "leg": null,
+    "link": "base",
+    "kind": "visor",
+    "mesh": "body_visor"
+   },
+   {
+    "leg": null,
+    "link": "base",
+    "kind": "collar",
+    "mesh": "body_collar"
+   },
+   {
+    "leg": null,
+    "link": "base",
+    "kind": "soft",
+    "mesh": "body_soft"
+   },
+   {
+    "leg": "FR",
+    "link": "base",
+    "kind": "motor",
+    "mesh": "base_motor_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "base",
+    "kind": "drum",
+    "mesh": "base_drum_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "base",
+    "kind": "steel",
+    "mesh": "base_steel_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "base",
+    "kind": "rope",
+    "mesh": "base_rope_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "base",
+    "kind": "bearing",
+    "mesh": "base_bearing_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "base",
+    "kind": "board",
+    "mesh": "base_board_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "base",
+    "kind": "cover",
+    "mesh": "base_cover_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "frame",
+    "mesh": "scapula_frame_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "skin",
+    "mesh": "scapula_skin_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "aluminium",
+    "mesh": "scapula_aluminium_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "bearing",
+    "mesh": "scapula_bearing_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "motor",
+    "mesh": "scapula_motor_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "drum",
+    "mesh": "scapula_drum_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "steel",
+    "mesh": "scapula_steel_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "rope",
+    "mesh": "scapula_rope_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "board",
+    "mesh": "scapula_board_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "cover",
+    "mesh": "scapula_cover_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "scapula",
+    "kind": "sector",
+    "mesh": "scapula_sector_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "thigh",
+    "kind": "steel",
+    "mesh": "thigh_steel_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "thigh",
+    "kind": "sector",
+    "mesh": "thigh_sector_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "thigh",
+    "kind": "rope",
+    "mesh": "thigh_rope_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "thigh",
+    "kind": "printed",
+    "mesh": "thigh_printed_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "thigh",
+    "kind": "bearing",
+    "mesh": "thigh_bearing_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "crank",
+    "kind": "sector",
+    "mesh": "crank_sector_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "crank",
+    "kind": "rope",
+    "mesh": "crank_rope_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "crank",
+    "kind": "bearing",
+    "mesh": "crank_bearing_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "crank",
+    "kind": "steel",
+    "mesh": "crank_steel_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "rod",
+    "kind": "aluminium",
+    "mesh": "rod_aluminium_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "calf",
+    "kind": "printed",
+    "mesh": "calf_printed_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "calf",
+    "kind": "spring",
+    "mesh": "calf_spring_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "calf",
+    "kind": "rope",
+    "mesh": "calf_rope_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "calf",
+    "kind": "steel",
+    "mesh": "calf_steel_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "calf",
+    "kind": "bearing",
+    "mesh": "calf_bearing_FR"
+   },
+   {
+    "leg": "FR",
+    "link": "calf",
+    "kind": "silicone",
+    "mesh": "calf_silicone_FR"
+   },
+   {
+    "leg": "FL",
+    "link": "base",
+    "kind": "motor",
+    "mesh": "base_motor_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "base",
+    "kind": "drum",
+    "mesh": "base_drum_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "base",
+    "kind": "steel",
+    "mesh": "base_steel_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "base",
+    "kind": "rope",
+    "mesh": "base_rope_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "base",
+    "kind": "bearing",
+    "mesh": "base_bearing_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "base",
+    "kind": "board",
+    "mesh": "base_board_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "base",
+    "kind": "cover",
+    "mesh": "base_cover_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "frame",
+    "mesh": "scapula_frame_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "skin",
+    "mesh": "scapula_skin_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "aluminium",
+    "mesh": "scapula_aluminium_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "bearing",
+    "mesh": "scapula_bearing_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "motor",
+    "mesh": "scapula_motor_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "drum",
+    "mesh": "scapula_drum_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "steel",
+    "mesh": "scapula_steel_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "rope",
+    "mesh": "scapula_rope_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "board",
+    "mesh": "scapula_board_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "cover",
+    "mesh": "scapula_cover_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "scapula",
+    "kind": "sector",
+    "mesh": "scapula_sector_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "thigh",
+    "kind": "steel",
+    "mesh": "thigh_steel_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "thigh",
+    "kind": "sector",
+    "mesh": "thigh_sector_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "thigh",
+    "kind": "rope",
+    "mesh": "thigh_rope_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "thigh",
+    "kind": "printed",
+    "mesh": "thigh_printed_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "thigh",
+    "kind": "bearing",
+    "mesh": "thigh_bearing_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "crank",
+    "kind": "sector",
+    "mesh": "crank_sector_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "crank",
+    "kind": "rope",
+    "mesh": "crank_rope_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "crank",
+    "kind": "bearing",
+    "mesh": "crank_bearing_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "crank",
+    "kind": "steel",
+    "mesh": "crank_steel_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "rod",
+    "kind": "aluminium",
+    "mesh": "rod_aluminium_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "calf",
+    "kind": "printed",
+    "mesh": "calf_printed_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "calf",
+    "kind": "spring",
+    "mesh": "calf_spring_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "calf",
+    "kind": "rope",
+    "mesh": "calf_rope_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "calf",
+    "kind": "steel",
+    "mesh": "calf_steel_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "calf",
+    "kind": "bearing",
+    "mesh": "calf_bearing_FL"
+   },
+   {
+    "leg": "FL",
+    "link": "calf",
+    "kind": "silicone",
+    "mesh": "calf_silicone_FL"
+   },
+   {
+    "leg": "BR",
+    "link": "base",
+    "kind": "motor",
+    "mesh": "base_motor_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "base",
+    "kind": "drum",
+    "mesh": "base_drum_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "base",
+    "kind": "steel",
+    "mesh": "base_steel_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "base",
+    "kind": "rope",
+    "mesh": "base_rope_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "base",
+    "kind": "bearing",
+    "mesh": "base_bearing_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "base",
+    "kind": "board",
+    "mesh": "base_board_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "base",
+    "kind": "cover",
+    "mesh": "base_cover_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "frame",
+    "mesh": "scapula_frame_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "skin",
+    "mesh": "scapula_skin_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "aluminium",
+    "mesh": "scapula_aluminium_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "bearing",
+    "mesh": "scapula_bearing_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "motor",
+    "mesh": "scapula_motor_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "drum",
+    "mesh": "scapula_drum_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "steel",
+    "mesh": "scapula_steel_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "rope",
+    "mesh": "scapula_rope_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "board",
+    "mesh": "scapula_board_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "cover",
+    "mesh": "scapula_cover_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "scapula",
+    "kind": "sector",
+    "mesh": "scapula_sector_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "thigh",
+    "kind": "steel",
+    "mesh": "thigh_steel_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "thigh",
+    "kind": "sector",
+    "mesh": "thigh_sector_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "thigh",
+    "kind": "rope",
+    "mesh": "thigh_rope_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "thigh",
+    "kind": "printed",
+    "mesh": "thigh_printed_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "thigh",
+    "kind": "bearing",
+    "mesh": "thigh_bearing_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "crank",
+    "kind": "sector",
+    "mesh": "crank_sector_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "crank",
+    "kind": "rope",
+    "mesh": "crank_rope_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "crank",
+    "kind": "bearing",
+    "mesh": "crank_bearing_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "crank",
+    "kind": "steel",
+    "mesh": "crank_steel_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "rod",
+    "kind": "aluminium",
+    "mesh": "rod_aluminium_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "calf",
+    "kind": "printed",
+    "mesh": "calf_printed_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "calf",
+    "kind": "spring",
+    "mesh": "calf_spring_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "calf",
+    "kind": "rope",
+    "mesh": "calf_rope_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "calf",
+    "kind": "steel",
+    "mesh": "calf_steel_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "calf",
+    "kind": "bearing",
+    "mesh": "calf_bearing_BR"
+   },
+   {
+    "leg": "BR",
+    "link": "calf",
+    "kind": "silicone",
+    "mesh": "calf_silicone_BR"
+   },
+   {
+    "leg": "BL",
+    "link": "base",
+    "kind": "motor",
+    "mesh": "base_motor_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "base",
+    "kind": "drum",
+    "mesh": "base_drum_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "base",
+    "kind": "steel",
+    "mesh": "base_steel_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "base",
+    "kind": "rope",
+    "mesh": "base_rope_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "base",
+    "kind": "bearing",
+    "mesh": "base_bearing_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "base",
+    "kind": "board",
+    "mesh": "base_board_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "base",
+    "kind": "cover",
+    "mesh": "base_cover_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "frame",
+    "mesh": "scapula_frame_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "skin",
+    "mesh": "scapula_skin_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "aluminium",
+    "mesh": "scapula_aluminium_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "bearing",
+    "mesh": "scapula_bearing_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "motor",
+    "mesh": "scapula_motor_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "drum",
+    "mesh": "scapula_drum_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "steel",
+    "mesh": "scapula_steel_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "rope",
+    "mesh": "scapula_rope_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "board",
+    "mesh": "scapula_board_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "cover",
+    "mesh": "scapula_cover_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "scapula",
+    "kind": "sector",
+    "mesh": "scapula_sector_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "thigh",
+    "kind": "steel",
+    "mesh": "thigh_steel_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "thigh",
+    "kind": "sector",
+    "mesh": "thigh_sector_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "thigh",
+    "kind": "rope",
+    "mesh": "thigh_rope_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "thigh",
+    "kind": "printed",
+    "mesh": "thigh_printed_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "thigh",
+    "kind": "bearing",
+    "mesh": "thigh_bearing_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "crank",
+    "kind": "sector",
+    "mesh": "crank_sector_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "crank",
+    "kind": "rope",
+    "mesh": "crank_rope_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "crank",
+    "kind": "bearing",
+    "mesh": "crank_bearing_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "crank",
+    "kind": "steel",
+    "mesh": "crank_steel_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "rod",
+    "kind": "aluminium",
+    "mesh": "rod_aluminium_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "calf",
+    "kind": "printed",
+    "mesh": "calf_printed_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "calf",
+    "kind": "spring",
+    "mesh": "calf_spring_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "calf",
+    "kind": "rope",
+    "mesh": "calf_rope_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "calf",
+    "kind": "steel",
+    "mesh": "calf_steel_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "calf",
+    "kind": "bearing",
+    "mesh": "calf_bearing_BL"
+   },
+   {
+    "leg": "BL",
+    "link": "calf",
+    "kind": "silicone",
+    "mesh": "calf_silicone_BL"
+   }
+  ]
+ },
+ "knees": "back"
+}

@@ -1,20 +1,24 @@
 # Compute Host Selection for the Agentic Stack
 
-**Decision:** which computer runs V-AID's agentic capability on the robot: wake word and speech recognition, the local language model with its skill menu, retrieval-augmented memory for several users, face and speaker recognition, object detection and depth, and the ROS 2 skill executor.
+**Decision:** which computer runs CHASE's agentic capability on the robot: wake word and speech recognition, the local language model with its skill menu, retrieval-augmented memory for several users, face and speaker recognition, object detection and depth, and the ROS 2 skill executor.
 
 **Candidates named by the team:** Raspberry Pi 5, NVIDIA Jetson Nano, Apple M1 Mac mini.
 
 **Recommendation (summary):** put the **Jetson Orin Nano Super Developer Kit (8 GB)** on the robot. The 2019 "Jetson Nano" is not a candidate anymore; Orin Nano is its current replacement, and the Super firmware upgrade (December 2024) raised it to the performance class we need at the same USD 249 price. Keep a **Raspberry Pi 5** as the engineering fallback and as the rolling-testbed brain in January. Use an **M1 (or newer) Mac mini**, if the team already owns one, as a *home edge node* on the Wi-Fi network for a larger model and nightly memory consolidation, never on the robot.
 
-## Budget revision, 2026-11-04
+## Decision update, 2026-11-06
 
-The team set the prototype budget at USD 1,000 to 2,000 delivered. Twelve leg joints take about USD 1,080 of that, so the on-robot computer becomes the **Raspberry Pi 5 8 GB** (USD 80 to 90, or a department loan), with three changes that keep the agentic stack responsive:
+On 2026-11-04 the budget was set at USD 1,000 to 2,000 and the plan briefly moved to a Raspberry Pi 5 with the planner on a laptop. On 2026-11-06 the team rejected that: a Pi 5 runs a 1.5B model at about 8 to 15 tokens/s, so speech, identity and a useful local language model cannot meet the 2 s response target, and depending on a laptop over Wi-Fi breaks the "works offline" requirement. **The Jetson Orin Nano Super is the on-robot computer.**
 
-1. **Vision moves onto the camera.** The OAK-D Lite (already owned) runs object detection and face detection on its own chip, so the Pi does not carry YOLO or SCRFD.
-2. **The planner moves to a home edge node.** A team laptop runs a 7B-class model under Ollama over Wi-Fi and returns one skill call; this replaces the 3B model that would have run on the Jetson.
-3. **The Pi keeps a small fallback model.** Qwen2.5-1.5B at Q4 runs at about 8 to 15 tokens/s on a Pi 5, enough to map a simple request to the fixed skill menu when the edge node is off, at 2 to 3 s instead of under 2 s.
+Jetson-class options checked on 2026-11-06:
 
-PR-11 is relaxed to under 3 s with the edge node. The Jetson Orin Nano Super remains the technically better host (the matrix below is unchanged) and is fitted if the department, an advisor's lab or NVIDIA lends or sponsors one; no software changes are needed, since the skill menu and ROS 2 interfaces are the same.
+| Option | Price | Local LLM | Verdict |
+|---|---|---|---|
+| **Jetson Orin Nano Super Developer Kit 8 GB** | about USD 249 (Amazon, mid-2026; some retailers higher) plus about USD 25 for an NVMe SSD | NVIDIA reports Llama 3.2 3B at about 43 tokens/s and Qwen 2.5 7B at about 22 tokens/s (INT4, Super mode) | **Chosen.** Best tokens per dollar, full CUDA and ROS 2 support |
+| Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H) | about USD 210 | Hailo model zoo lists every LLM under 10 tokens/s; about 1.7B ceiling, 2,048-token context | Not equivalent |
+| Jetson Orin NX 16 GB module + carrier | about USD 600 or more | Twice the memory | Over budget; upgrade path only |
+
+Budget effect (revised 2026-11-29): the Jetson is not in the USD 1,000 budget. It is on a loan request, and buying the kit with an SSD would add about USD 275, which would go to the top of the seed-money request (requirements.md section 4.5). If no loan comes through, the no-cost fallback is a Raspberry Pi borrowed from the department on the robot with a team laptop doing the heavy computing over Wi-Fi; that is the arrangement set aside on 2026-11-06 for the 2 s response target, so the target has to be measured again if it comes to that. Borrow before buying: ask the department and capstone advisors, since the 2025 wildfire-detection drone capstone ran on a Jetson Orin Nano. Keep the OAK-D running object and face detection on its own chip so the Jetson's 8 GB stays free for speech, the language model and SLAM.
 
 Figures below are from vendor datasheets and published community benchmarks as of late 2026 and are marked where they should be re-verified before the final report.
 
@@ -128,9 +132,9 @@ Cloud (optional, Verizon 5G)
   Hosted LLM API for hard multi-step plans when the edge node is unreachable; never receives biometrics
 ```
 
-Model choices if a Jetson is fitted (swap freely, the skill menu is the stable interface): Qwen2.5-3B-Instruct or Llama-3.2-3B-Instruct at Q4 for request understanding; bge-small-en-v1.5 for embeddings; Whisper small (TensorRT); SCRFD + ArcFace (InsightFace) for faces; ECAPA-TDNN (SpeechBrain) for voices; YOLO11n for objects; Piper for speech.
+Model choices on the Jetson (swap freely, the skill menu is the stable interface): Qwen2.5-3B-Instruct or Llama-3.2-3B-Instruct at Q4 for request understanding; bge-small-en-v1.5 for embeddings; Whisper small (TensorRT); SCRFD + ArcFace (InsightFace) for faces; ECAPA-TDNN (SpeechBrain) for voices; YOLO11n for objects; Piper for speech.
 
-## 5. Memory budget if a Jetson is fitted (to be measured in week 1)
+## 5. Memory budget on the Jetson (to be measured in week 1)
 
 | Component | Target RSS |
 |---|---|

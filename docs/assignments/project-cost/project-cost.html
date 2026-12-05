@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assignment on Project Cost: CHASE</title>
+<style>
+  @page { size: Letter; margin: 0.7in 0.8in 0.75in 0.8in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.42; color: #1b1f24; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2pt 0; letter-spacing: 0.2pt; }
+  .subtitle { font-size: 11.5pt; color: #3a4350; margin: 0 0 8pt 0; }
+  .meta { font-size: 9.4pt; color: #3a4350; border-top: 1.2pt solid #1b1f24; border-bottom: 0.6pt solid #9aa3ad; padding: 5pt 0; margin-bottom: 10pt; }
+  .meta b { color: #1b1f24; }
+  h2 { font-size: 12.5pt; margin: 14pt 0 4pt 0; padding-bottom: 2pt; border-bottom: 0.6pt solid #9aa3ad; break-after: avoid; }
+  h3 { font-size: 10.4pt; margin: 9pt 0 2pt 0; break-after: avoid; }
+  p { margin: 0 0 6pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 8pt 0; font-size: 9.3pt; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  table.keep { break-inside: avoid; }
+  th { text-align: left; background: #eef1f4; border-top: 0.8pt solid #1b1f24; border-bottom: 0.8pt solid #1b1f24; padding: 3.5pt 5pt; font-weight: 600; }
+  td { border-bottom: 0.4pt solid #c6ccd3; padding: 3pt 5pt; vertical-align: top; }
+  td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.sub td { background: #f6f7f9; font-weight: 600; }
+  tr.tot td { border-top: 0.8pt solid #1b1f24; border-bottom: 0.8pt solid #1b1f24; font-weight: 700; }
+  tr.cat td { font-weight: 600; padding-top: 5pt; border-bottom: 0.4pt solid #9aa3ad; }
+  .cap { font-size: 8.8pt; color: #4a5461; margin: -4pt 0 8pt 0; }
+  .bar { display: flex; width: 100%; height: 15pt; border: 0.6pt solid #1b1f24; margin: 4pt 0 3pt 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar div { height: 100%; border-right: 0.6pt solid #fff; }
+  .legend { font-size: 8.6pt; color: #3a4350; margin-bottom: 8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  th, tr.sub td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sw { display: inline-block; width: 8pt; height: 8pt; margin: 0 3pt 0 9pt; vertical-align: -0.5pt; border: 0.4pt solid #1b1f24; }
+  .sw.first { margin-left: 0; }
+  ul { margin: 2pt 0 6pt 0; padding-left: 15pt; }
+  li { margin-bottom: 2.5pt; }
+  .small { font-size: 8.8pt; color: #4a5461; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Assignment on Project Cost</h1>
+<p class="subtitle">Cost assessment, budget and budget narrative for <b>CHASE</b>, a legged robot dog with an arm and a personal memory</p>
+<p class="meta"><b>Partha Pediredla</b> &nbsp;|&nbsp; Team SP27-26 &nbsp;|&nbsp; Advisor: Prof. Zhao Zhang &nbsp;|&nbsp; 14:332:449 Introduction to Capstone Design &nbsp;|&nbsp; November 30, 2026</p>
+
+<h2>1. Summary</h2>
+<p>CHASE is a four-legged robot with a small arm. It recognizes the people it lives with by face and voice, remembers their preferences and where things are kept, and fetches objects when asked aloud. Building the complete prototype takes about <b>$1,415</b> in purchased parts. The team has <b>$1,000</b>, which pays for a first phase that walks, carries the arm and runs all of the recognition and memory software. The remaining $415 is a second phase that the team will request as department seed money in February. Equipment worth about $449 is already owned or on loan and costs the project nothing.</p>
+
+<table class="keep">
+  <tr><th>Source of funds</th><th class="n">Amount</th><th>How it is spent</th></tr>
+  <tr><td>ECE department capstone allocation</td><td class="n">$300</td><td>Ordered through ECE Apps from approved vendors: arm servos, controller board, power and safety parts, filament, hardware</td></tr>
+  <tr><td>Faculty advisor contribution</td><td class="n">$200</td><td>Motor drivers, encoders and bearings for the leg actuators</td></tr>
+  <tr><td>Personal contribution (P. Pediredla)</td><td class="n">$500</td><td>Motors from overseas sellers, shipping and sales tax, contingency</td></tr>
+  <tr class="tot"><td>Total available</td><td class="n">$1,000</td><td></td></tr>
+</table>
+
+<h2>2. Cost assessment</h2>
+<p>The largest cost in any legged robot is its twelve leg actuators. The open-source reference design this project follows (MEVIUS2, University of Tokyo) uses integrated actuators that sell for about $224 each, or about $2,690 for twelve before shipping. The team's November estimate for the whole robot built that way was $4,140 to $4,440, four times the money available.</p>
+<p>The team will therefore build its own actuators. Each one is a hobby brushless motor, a 3D-printed planetary gearbox, a magnetic encoder and one channel of an open-source motor driver, for about $74 in parts, or about $52 for the lightly loaded hip abduction joints. All twelve cost about $800 instead of $2,690. Building them also lets each joint be sized for the load it actually carries, which a single catalog actuator used everywhere cannot do.</p>
+
+<p><b>Costs that are not cash.</b> A 3D printer, a hoverboard used as a rolling test cart, a laptop, the EE 109 lab's bench supplies and soldering stations, and GPU time on the university's Amarel cluster for gait training are all available at no charge. All software is open source, which also fits the department rule that software and subscriptions are not purchased. The team's own time is the largest real cost: four members at roughly 3 hours a week in the fall and 10 hours a week in the spring is about 750 hours. At a $35 hourly rate for an engineering intern that is about $26,000 of labor, none of it charged to the project.</p>
+
+<table>
+  <thead><tr><th style="width:19%">Subsystem</th><th>What it covers</th><th class="n">Phase 1<br>funded</th><th class="n">Phase 2<br>requested</th><th class="n">Owned or<br>on loan</th></tr></thead>
+  <tr><td><b>C</b>ompliant actuation</td><td>Legs. Phase 1: eight leg actuators and the printed body and legs. Phase 2: the last four actuators and one spare motor and driver</td><td class="n">$668</td><td class="n">$290</td><td class="n"></td></tr>
+  <tr><td><b>H</b>uman identification</td><td>OAK-D Lite depth camera, microphone and speaker, all already owned. The camera also finds the objects to fetch. Face, voice and speech recognition software is open source</td><td class="n">$0</td><td class="n">$0</td><td class="n">$174</td></tr>
+  <tr><td><b>A</b>rticulated manipulation</td><td>Arm. Six serial bus servos and a bus adapter. Links and the soft gripper are printed</td><td class="n">$130</td><td class="n">$0</td><td class="n"></td></tr>
+  <tr><td><b>S</b>emantic memory</td><td>Per-person memory database with a vector index on the SSD of the computer. Open-source software only</td><td class="n">$0</td><td class="n">$0</td><td class="n"></td></tr>
+  <tr><td><b>E</b>dge inference</td><td>Main computer, a Jetson Orin Nano Super with an SSD, on a loan request. It runs the speech, vision and language models on the robot</td><td class="n">$0</td><td class="n">$0</td><td class="n">$275</td></tr>
+  <tr><td>Control, power and safety</td><td>Phase 1: safety controller and CAN bus, power distribution, emergency stop, fuse, voltage converters, run from a lab bench supply on a tether. Phase 2: battery pack, charger and charging dock</td><td class="n">$70</td><td class="n">$125</td><td class="n"></td></tr>
+  <tr><td>Shipping and tax</td><td>Overseas shipping and New Jersey sales tax on personal purchases</td><td class="n">$50</td><td class="n">included</td><td class="n"></td></tr>
+  <tr><td>Contingency</td><td>About 9 percent of Phase 1 parts</td><td class="n">$82</td><td class="n">$0</td><td class="n"></td></tr>
+  <tr class="tot"><td>Total</td><td>Purchased parts for the complete prototype: $1,415</td><td class="n">$1,000</td><td class="n">$415</td><td class="n">$449</td></tr>
+</table>
+<p class="cap">Table 1. Cost of the complete prototype by subsystem. The $1,000 in hand covers 71 percent of the purchased parts.</p>
+
+
+<h2>3. Budget for Phase 1</h2>
+<table>
+  <thead><tr><th style="width:4%"></th><th>Item</th><th class="n">Qty</th><th class="n">Unit</th><th class="n">Total</th><th style="width:17%">Paid by</th></tr></thead>
+  <tr class="cat"><td>A</td><td colspan="5">Leg actuators, built by the team (hip pitch and knee on four legs)</td></tr>
+  <tr><td></td><td>Brushless outrunner motor, 8308 class, 90 KV</td><td class="n">8</td><td class="n">$45</td><td class="n">$360</td><td>Personal</td></tr>
+  <tr><td></td><td>Dual-axis open-source motor driver board (one board runs two joints)</td><td class="n">4</td><td class="n">$35</td><td class="n">$140</td><td>Advisor</td></tr>
+  <tr><td></td><td>Magnetic angle encoder module (MT6701)</td><td class="n">8</td><td class="n">$3</td><td class="n">$24</td><td>Advisor</td></tr>
+  <tr><td></td><td>Gearbox hardware per joint: output bearing, planet bearings, steel pins, sun shaft, screws</td><td class="n">8</td><td class="n">$8</td><td class="n">$64</td><td>Advisor $36, Dept. $20, Personal $8</td></tr>
+  <tr class="sub"><td></td><td colspan="3">Subtotal, leg actuators (about $74 per joint)</td><td class="n">$588</td><td></td></tr>
+  <tr class="cat"><td>B</td><td colspan="5">Structure</td></tr>
+  <tr><td></td><td>PLA filament for the body, covers, leg links and gearbox parts</td><td class="n">3 kg</td><td class="n">$15</td><td class="n">$45</td><td>Department</td></tr>
+  <tr><td></td><td>Heat-set inserts, fasteners, leg pivot bearings, knee rods, flexible filament for feet</td><td class="n">1 lot</td><td class="n">$35</td><td class="n">$35</td><td>Department</td></tr>
+  <tr class="sub"><td></td><td colspan="3">Subtotal, structure</td><td class="n">$80</td><td></td></tr>
+  <tr class="cat"><td>C</td><td colspan="5">Control and safety electronics</td></tr>
+  <tr><td></td><td>STM32 Nucleo safety controller board and two CAN transceivers</td><td class="n">1 set</td><td class="n">$30</td><td class="n">$30</td><td>Department</td></tr>
+  <tr><td></td><td>Emergency stop switch, fuse, power distribution, 12 V and 5 V converters, wire and connectors</td><td class="n">1 lot</td><td class="n">$40</td><td class="n">$40</td><td>Department</td></tr>
+  <tr class="sub"><td></td><td colspan="3">Subtotal, control and safety</td><td class="n">$70</td><td></td></tr>
+  <tr class="cat"><td>D</td><td colspan="5">Arm</td></tr>
+  <tr><td></td><td>Serial bus servo, 12 V (Feetech STS3215 class), multi-pack price</td><td class="n">6</td><td class="n">$20</td><td class="n">$120</td><td>Department</td></tr>
+  <tr><td></td><td>Servo bus adapter and mounting hardware</td><td class="n">1</td><td class="n">$10</td><td class="n">$10</td><td>Department</td></tr>
+  <tr class="sub"><td></td><td colspan="3">Subtotal, arm</td><td class="n">$130</td><td></td></tr>
+  <tr class="cat"><td>E</td><td colspan="3">Shipping and sales tax</td><td class="n">$50</td><td>Personal</td></tr>
+  <tr class="cat"><td>F</td><td colspan="3">Contingency</td><td class="n">$82</td><td>Personal</td></tr>
+  <tr class="tot"><td></td><td colspan="3">Total, Phase 1</td><td class="n">$1,000</td><td></td></tr>
+</table>
+<p class="cap">Table 2. Itemized Phase 1 budget. By source: department $300, advisor $200, personal $500.</p>
+
+<div class="keep">
+<div class="bar" aria-label="Share of the Phase 1 budget by category">
+  <div style="width:58.8%; background:#1b1f24"></div>
+  <div style="width:8%; background:#55606c"></div>
+  <div style="width:13%; background:#8d97a3"></div>
+  <div style="width:7%; background:#b9c0c8"></div>
+  <div style="width:5%; background:#dde1e6"></div>
+  <div style="width:8.2%; background:#ffffff; border-right:none"></div>
+</div>
+<p class="legend"><span class="sw first" style="background:#1b1f24"></span>Leg actuators 59%<span class="sw" style="background:#55606c"></span>Structure 8%<span class="sw" style="background:#8d97a3"></span>Arm 13%<span class="sw" style="background:#b9c0c8"></span>Control and safety 7%<span class="sw" style="background:#dde1e6"></span>Shipping and tax 5%<span class="sw" style="background:#ffffff"></span>Contingency 8%</p>
+</div>
+
+<h2>4. Budget narrative</h2>
+
+<h3>Leg actuators, $588</h3>
+<p>This is 59 cents of every dollar, and it is where building instead of buying matters most. Phase 1 buys the eight joints that carry the robot's weight: the hip pitch joint and the knee joint on each of the four legs. Each uses an 8308-class motor at about $45, half of a $35 two-channel driver board, a $3 encoder and about $8 of bearings and pins. The gearbox itself is printed. One complete joint is bought and tested in December, at about $95 with shipping, before the other seven are ordered. The remaining order is priced from what that first joint actually cost and how much torque it actually delivers.</p>
+<p>The four hip abduction joints, which swing a leg sideways, are held at their neutral angle by printed brackets in Phase 1. In the team's walking simulations the flat-floor gait moves those joints by less than 4 degrees, so the first prototype can walk indoors without powering them. The gait will be retrained with those joints fixed before the brackets are printed. They are the first purchase in Phase 2 and can use a smaller, cheaper motor because their load is the lightest of the three joint types.</p>
+
+<h3>Structure, $80</h3>
+<p>The body, covers and leg links are printed in PLA on a printer I already own, with thick walls and the same bolt patterns as the reference design. Three kilograms of filament is $45. The other $35 buys threaded inserts, fasteners, pivot bearings, the rods that drive the knees, and flexible filament for the feet. The reference design's welded and machined aluminum structure is listed at about $6,150, so printing is the second largest saving after the actuators.</p>
+
+<h3>Control and safety electronics, $70</h3>
+<p>A $30 microcontroller board with two CAN transceivers runs the joints and can stop the robot on its own if the main computer fails. The other $40 covers the emergency stop switch, a fuse, power distribution, two voltage converters and wiring. The main computer is not in this budget because the team is borrowing one. If no loan comes through, a Raspberry Pi borrowed from the department on the robot with the team laptop doing the heavy computing over Wi-Fi is the no-cost fallback.</p>
+
+<h3>Arm, $130</h3>
+<p>The arm follows an open-source pattern (SO-101) with six serial bus servos and printed links. Servos are about $20 each in a multi-pack and about $29 bought singly, so they are ordered as one pack. This line goes on the department order because the servos are catalog parts that can be returned to the department in May and reused by a later team.</p>
+
+<h3>Shipping, tax and contingency, $132</h3>
+<p>University orders are tax exempt. The $50 covers overseas shipping on the motors and sales tax on personal purchases. The $82 contingency is about 9 percent of the parts cost. It exists because every price here is a retail listing and not a quote, and because a first hand-built actuator usually needs a second set of bearings or a reprinted gear set. Any contingency left in March goes toward Phase 2.</p>
+
+<h3>Why each source pays for what it does</h3>
+<p>Department money can only be spent through ECE Apps, from approved vendors, with advisor approval, and student purchases are never reimbursed. The department's $300 is therefore assigned to parts that approved vendors stock. Hobby motors come from overseas marketplace sellers, so they are paid for personally and stay with the team. The advisor's $200 covers the drivers, encoders and bearings that complete each actuator. The split between sources can move without changing the total.</p>
+
+<h3>Phase 2, $415, not yet funded</h3>
+<table class="keep">
+  <tr><th>Item</th><th class="n">Cost</th><th>What the robot does without it</th></tr>
+  <tr><td>Four hip abduction actuators (smaller motor, same driver and encoder), about $52 each</td><td class="n">$210</td><td>Walks on flat floors with those joints locked. Cannot sidestep or handle uneven ground</td></tr>
+  <tr><td>Battery pack (6S, 5 Ah), balance charger, pack fuse and alarm</td><td class="n">$110</td><td>Runs from a bench supply on a tether</td></tr>
+  <tr><td>Charging dock contacts and wiring</td><td class="n">$15</td><td>No self-docking demonstration</td></tr>
+  <tr><td>Spare motor and spare driver board</td><td class="n">$80</td><td>A failed part stops testing until a replacement ships</td></tr>
+  <tr class="tot"><td>Total, Phase 2</td><td class="n">$415</td><td></td></tr>
+</table>
+<p>The team will apply for department seed money to cover Phase 2 before the deadline in the third week of February, with the measured results from the first eight joints as evidence. If the request is not funded, the robot shown at the Capstone Expo is the Phase 1 robot: walking on a tether with locked abduction joints, with the arm, recognition and memory all working.</p>
+
+<h3>When the money is spent</h3>
+<table class="keep">
+  <tr><th style="width:21%">When</th><th>Purchase</th><th class="n">Amount</th></tr>
+  <tr><td>December 2026</td><td>One complete actuator for bench testing</td><td class="n">$95</td></tr>
+  <tr><td>Early January 2027</td><td>Department order: arm servos, controller, power and safety parts, filament, hardware</td><td class="n">$300</td></tr>
+  <tr><td>Late January 2027</td><td>Remaining seven actuators, after the first one passes its torque and temperature tests</td><td class="n">$523</td></tr>
+  <tr><td>February 2027</td><td>Seed money application for Phase 2</td><td class="n"></td></tr>
+  <tr><td>By about March 1, 2027</td><td>Phase 2 order if funded, placed before the department's parts ordering deadline. Unspent contingency is released</td><td class="n">up to $82</td></tr>
+</table>
+
+<div class="keep">
+<h3>Risks to this budget</h3>
+<ul>
+  <li><b>Driver board price.</b> The budget assumes $35 per board. Other sellers list the same board at $60 or more. Each $10 of increase costs $40 in Phase 1, which the contingency can absorb once.</li>
+  <li><b>The first actuator falls short.</b> If the December joint misses its torque target, the fix is a higher gear ratio at the knee, which costs print time and not money. Buying integrated knee actuators instead would cost about $620 and is not affordable inside this budget.</li>
+  <li><b>Import costs.</b> Import duty and shipping can add 20 to 30 percent to marketplace prices. A 20 percent rise on the motors is $72, most of the contingency.</li>
+  <li><b>No computer loan.</b> Buying the Jetson and SSD would add $275. That would move to the top of the seed money request.</li>
+</ul>
+</div>
+
+<p class="small"><b>Basis of estimate.</b> Prices are retail listings from the team's November 2026 parts survey, with the servo, battery and driver board prices rechecked on November 29, 2026: 8308-class motors $43 to $56, two-channel driver boards from $35, 12 V bus servos $29 singly and about $20 in multi-packs, 6S 5 Ah lithium packs about $60, integrated leg actuators $224. Every price will be quoted again when its order is placed. Department rules cited are from the ECE Capstone Design Project Handbook (August 2025) and the department's "Ordering Parts for Capstone Design" notice.</p>
+
+</body>
+</html>

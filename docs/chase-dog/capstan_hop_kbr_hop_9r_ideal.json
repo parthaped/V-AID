@@ -1,0 +1,145 @@
+{
+ "robot": "capstan dog, fifth draft (21:1 hip and knee), all four knees pointing back",
+ "note": "policy trained in Isaac Lab 3 + Newton with a non-ideal drive, replayed on the MuJoCo twin with one too (capstan_real.py); every range is an estimate; the motor's continuous torque (0.45 N.m) is a guess; nothing built or measured",
+ "world": {
+  "floor_friction": 1.0,
+  "air": false,
+  "body_mass_scale": 1.0,
+  "latency_ms": 0.0,
+  "dry_friction_Nm": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "viscous_Nm_s_rad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "slack_rad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "zero_error_rad_abs": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rope_stiffness_Nm_rad": [
+   null,
+   null,
+   null
+  ],
+  "motor_strength": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ripple": 0.0,
+  "no_load_speed_scale": 1.0,
+  "kp_scale": 1.0,
+  "kd_scale": 1.0,
+  "sensor_noise": false,
+  "friction_model": "stick"
+ },
+ "policy": "kbr_hop_9r_policy.pt",
+ "fell": false,
+ "standing_height_m": 0.354,
+ "cycle": "one hop every 3.0 s: 1.2 s of hop, 1.8 s standing; torques are over the whole cycle",
+ "hops": [
+  {
+   "time_with_all_four_feet_off_s": 0.223,
+   "fewest_feet_down": 0,
+   "lowest_foot_clears_mm": 62.4,
+   "body_rises_mm": 110.4,
+   "largest_tilt_deg": 11.6,
+   "lands_away_mm": 27.5,
+   "lands_forward_mm": -15.6,
+   "lands_left_mm": -22.6,
+   "turns_deg": 4.8,
+   "moves_in_the_hop_mm": 51.7,
+   "creeps_while_standing_mm": 26.9,
+   "standing_rms_over_continuous": {
+    "abduction": 1.5,
+    "hip": 1.07,
+    "knee": 0.5
+   },
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.1309,
+   "rms_over_continuous": {
+    "abduction": 1.58,
+    "hip": 0.97,
+    "knee": 0.67
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 1.0,
+    "knee": 1.0
+   }
+  },
+  {
+   "time_with_all_four_feet_off_s": 0.208,
+   "fewest_feet_down": 0,
+   "lowest_foot_clears_mm": 50.8,
+   "body_rises_mm": 107.2,
+   "largest_tilt_deg": 11.6,
+   "lands_away_mm": 33.3,
+   "lands_forward_mm": -10.7,
+   "lands_left_mm": -31.5,
+   "turns_deg": 2.2,
+   "moves_in_the_hop_mm": 52.5,
+   "creeps_while_standing_mm": 26.4,
+   "standing_rms_over_continuous": {
+    "abduction": 1.53,
+    "hip": 1.06,
+    "knee": 0.48
+   },
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.1208,
+   "rms_over_continuous": {
+    "abduction": 1.52,
+    "hip": 1.0,
+    "knee": 0.66
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 1.0,
+    "knee": 1.0
+   }
+  },
+  {
+   "time_with_all_four_feet_off_s": 0.21,
+   "fewest_feet_down": 0,
+   "lowest_foot_clears_mm": 54.8,
+   "body_rises_mm": 113.2,
+   "largest_tilt_deg": 11.6,
+   "lands_away_mm": 40.2,
+   "lands_forward_mm": -14.1,
+   "lands_left_mm": -37.6,
+   "turns_deg": 2.9,
+   "moves_in_the_hop_mm": 60.1,
+   "creeps_while_standing_mm": 27.1,
+   "standing_rms_over_continuous": {
+    "abduction": 1.63,
+    "hip": 1.1,
+    "knee": 0.46
+   },
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.1142,
+   "rms_over_continuous": {
+    "abduction": 1.58,
+    "hip": 1.03,
+    "knee": 0.66
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 1.0,
+    "knee": 1.0
+   }
+  }
+ ]
+}

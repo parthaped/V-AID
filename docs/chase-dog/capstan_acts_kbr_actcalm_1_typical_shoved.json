@@ -1,0 +1,197 @@
+{
+ "robot": "capstan dog, fifth draft (21:1 hip and knee), all four knees pointing back",
+ "note": "policy trained in Isaac Lab 3 + Newton with a non-ideal drive, replayed on the MuJoCo twin with one too (capstan_real.py); every range is an estimate; the motor's continuous torque (0.45 N.m) is a guess; nothing built or measured",
+ "world": {
+  "floor_friction": 0.7,
+  "air": true,
+  "body_mass_scale": 1.0,
+  "latency_ms": 10.0,
+  "dry_friction_Nm": [
+   0.125,
+   0.225,
+   0.225
+  ],
+  "viscous_Nm_s_rad": [
+   0.075,
+   0.15,
+   0.15
+  ],
+  "slack_rad": [
+   0.0075,
+   0.005,
+   0.005
+  ],
+  "zero_error_rad_abs": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "rope_stiffness_Nm_rad": [
+   3350,
+   5500,
+   5500
+  ],
+  "motor_strength": [
+   0.95,
+   0.95,
+   0.95
+  ],
+  "ripple": 0.03,
+  "no_load_speed_scale": 0.925,
+  "kp_scale": 1.0,
+  "kd_scale": 1.0,
+  "sensor_noise": true,
+  "friction_model": "stick"
+ },
+ "policy": "kbr_actcalm_1_policy.pt",
+ "clips": {
+  "play_bow": {
+   "fell": false,
+   "joint_error_rms_deg": 2.69,
+   "joint_error_largest_deg": 21.9,
+   "body_height_error_rms_mm": 4.5,
+   "body_lean_error_rms_deg": 2.22,
+   "body_lean_error_largest_deg": 6.0,
+   "planted_feet_slip_mm": 163.6,
+   "share_of_time_a_foot_is_not_as_the_clip_has_it": 0.0982,
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.2125,
+   "rms_over_continuous": {
+    "abduction": 1.46,
+    "hip": 0.55,
+    "knee": 0.69
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 0.66,
+    "knee": 0.84
+   }
+  },
+  "wiggle": {
+   "fell": false,
+   "joint_error_rms_deg": 2.7,
+   "joint_error_largest_deg": 14.2,
+   "body_height_error_rms_mm": 12.4,
+   "body_lean_error_rms_deg": 6.23,
+   "body_lean_error_largest_deg": 16.4,
+   "planted_feet_slip_mm": 110.6,
+   "share_of_time_a_foot_is_not_as_the_clip_has_it": 0.2083,
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.2611,
+   "rms_over_continuous": {
+    "abduction": 1.52,
+    "hip": 0.67,
+    "knee": 0.76
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 0.71,
+    "knee": 0.74
+   }
+  },
+  "slump": {
+   "fell": false,
+   "joint_error_rms_deg": 3.55,
+   "joint_error_largest_deg": 11.4,
+   "body_height_error_rms_mm": 6.1,
+   "body_lean_error_rms_deg": 1.12,
+   "body_lean_error_largest_deg": 4.2,
+   "planted_feet_slip_mm": 101.7,
+   "share_of_time_a_foot_is_not_as_the_clip_has_it": 0.0873,
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.0194,
+   "rms_over_continuous": {
+    "abduction": 1.24,
+    "hip": 0.46,
+    "knee": 0.57
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 0.74,
+    "knee": 0.84
+   }
+  },
+  "tilt": {
+   "fell": false,
+   "joint_error_rms_deg": 2.81,
+   "joint_error_largest_deg": 16.6,
+   "body_height_error_rms_mm": 2.9,
+   "body_lean_error_rms_deg": 2.75,
+   "body_lean_error_largest_deg": 7.0,
+   "planted_feet_slip_mm": 164.5,
+   "share_of_time_a_foot_is_not_as_the_clip_has_it": 0.1352,
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.3513,
+   "rms_over_continuous": {
+    "abduction": 1.69,
+    "hip": 0.85,
+    "knee": 0.77
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 0.61,
+    "knee": 0.7
+   }
+  },
+  "stretch": {
+   "fell": true,
+   "at_s_into_the_clip": 4.0
+  },
+  "paw": {
+   "fell": false,
+   "joint_error_rms_deg": 2.11,
+   "joint_error_largest_deg": 13.9,
+   "body_height_error_rms_mm": 8.6,
+   "body_lean_error_rms_deg": 5.73,
+   "body_lean_error_largest_deg": 18.4,
+   "planted_feet_slip_mm": 85.4,
+   "share_of_time_a_foot_is_not_as_the_clip_has_it": 0.1129,
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.0509,
+   "rms_over_continuous": {
+    "abduction": 0.7,
+    "hip": 0.85,
+    "knee": 1.06
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 1.0,
+    "knee": 1.0
+   }
+  },
+  "nod": {
+   "fell": false,
+   "joint_error_rms_deg": 1.96,
+   "joint_error_largest_deg": 8.9,
+   "body_height_error_rms_mm": 8.4,
+   "body_lean_error_rms_deg": 4.12,
+   "body_lean_error_largest_deg": 10.9,
+   "planted_feet_slip_mm": 58.7,
+   "share_of_time_a_foot_is_not_as_the_clip_has_it": 0.187,
+   "floor_contacts_not_by_a_foot": 0,
+   "robot_on_robot_contacts": 0,
+   "share_of_time_a_motor_is_at_its_limit": 0.0868,
+   "rms_over_continuous": {
+    "abduction": 1.26,
+    "hip": 0.64,
+    "knee": 0.75
+   },
+   "peak_over_peak": {
+    "abduction": 1.0,
+    "hip": 0.71,
+    "knee": 0.75
+   }
+  }
+ },
+ "shoved": {
+  "sideways_N": 80.0,
+  "for_s": 0.2,
+  "impulse_Ns": 16.0,
+  "when": "the middle of every clip"
+ }
+}

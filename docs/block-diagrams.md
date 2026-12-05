@@ -18,7 +18,9 @@ The Mermaid blocks below are simplified versions of the same diagrams that rende
 | 4. Fetch-and-hand-over flowchart | [diagrams/fig4-fetch-flowchart.svg](diagrams/fig4-fetch-flowchart.svg) | Report preliminary design; test plan |
 | 5. Identity: face + voice fusion and enrollment | [diagrams/fig5-identity-fusion.svg](diagrams/fig5-identity-fusion.svg) | Memory and user recognition design |
 | 6. Personal memory: stores, read path, write path | [diagrams/fig6-memory-architecture.svg](diagrams/fig6-memory-architecture.svg) | Memory and user recognition design |
-| 7. Leg actuator unit | [diagrams/fig7-leg-actuator.svg](diagrams/fig7-leg-actuator.svg) | Actuator sourcing; single-leg rig plan |
+| 7. Leg joint built by the team: a capstan (rope) drive | [diagrams/fig7-leg-actuator.svg](diagrams/fig7-leg-actuator.svg) | Leg bench test |
+
+Design change 2026-12-04: figures 1, 2 and 7 were regenerated for the capstan-drive dog. Each leg joint is a hand-rewound brushless outrunner driving a rope (capstan) drive, with its own driver board behind the motor, so there are twelve driver boards for twelve joints (eight in the first phase). They sit on two CAN buses from the safety MCU.
 
 ---
 
@@ -33,7 +35,7 @@ flowchart TB
   subgraph CLOUD["Home edge node / cloud (Wi-Fi, never receives biometrics)"]
     cloud[Cloud LLM planner] <-.-> edge[Home edge node, team laptop] <-.-> app[Caregiver app] <-.-> fiveg[Wi-Fi, 5G if sponsored]
   end
-  subgraph JETSON["On-robot computer: Raspberry Pi 5 8 GB (Jetson if loaned), ROS 2"]
+  subgraph JETSON["On-robot computer: Jetson Orin Nano Super 8 GB, ROS 2"]
     mic[Mic array] --> asr[Wake word + ASR]
     mic --> ident[Identity: ArcFace + ECAPA fusion]
     cam[OAK-D Lite] --> ident
@@ -57,7 +59,7 @@ flowchart TB
   exec -- motion targets + heartbeat --> arm
   exec -- motion targets + heartbeat --> gait
   subgraph HW["Actuators and sensors"]
-    legs[12 DIY QDD leg joints] 
+    legs[12 leg joints built by the team, 6 dual-axis driver boards] 
     armact[6 arm servos]
     sens[IMU, ToF, bumpers]
     bms[Battery + BMS]
@@ -74,7 +76,7 @@ flowchart TB
 
 ![Electrical power and bus diagram](diagrams/fig2-electrical-power.svg)
 
-Three rails. The 12 V and 5 V rails are always on so the safety MCU, radio and main computer stay up; only the 24 V motor bus passes through the contactor that the E-stop button and the safety MCU open. Data buses: two CAN 2.0B buses from the MCU to the leg drivers (six joints each), a CAN-to-servo bridge for the arm, UART or CAN between the main computer and the MCU, USB 3 for the camera and microphone array.
+Three rails. The 12 V and 5 V rails are always on so the safety MCU, radio and main computer stay up; only the motor bus passes through the contactor that the E-stop button and the safety MCU open. The motor bus is 24 V: a bench supply on a tether in the first phase, a 6S 5 Ah pack in the second (2026-11-29). The driver boards need brake resistors, because a bench supply cannot absorb the energy the joints return. Data buses: two CAN 2.0B buses from the safety MCU to the driver boards (left legs and right legs), a CAN-to-servo bridge for the arm, UART or CAN between the main computer and the MCU, USB 3 for the camera and microphone array.
 
 ## Figure 3. Spoken-request data flow and latency budget
 
@@ -89,7 +91,7 @@ flowchart LR
   voice -- v --> fuse
   asr -- request text --> rag[Memory retrieval, < 200 ms]
   fuse -- speaker card --> rag
-  rag --> ctx[Context assembly] --> llm[LLM planner: edge node 7B, or local 1.5B fallback]
+  rag --> ctx[Context assembly] --> llm[Local LLM 3B, first token < 0.5 s]
   llm -- JSON skill call --> val[Validator + TTS confirmation]
   val -- user says yes --> exec[Skill executor]
   exec -- outcome + transcript --> learn[Post-task extraction]
@@ -168,4 +170,4 @@ flowchart LR
 
 ![Leg actuator unit](diagrams/fig7-leg-actuator.svg)
 
-The baseline leg joint for the USD 1–2k budget: 8308 or 6374-class outrunner, printed 8:1 planetary, 14-bit output encoder, one axis of an MKS XDrive Mini on CAN 2.0B. Target 0.65 kg, 20 N·m peak, about USD 90 per joint; twelve per robot. Integrated units (Damiao, RobStride) are the upgrade if funding allows; see actuator-sourcing.md.
+The leg joint: a TYI 5008 brushless outrunner rewound by hand to 90 KV, one MKS XDrive Mini driver board behind it, and a rope drive with no gears: a 9.1 mm motor drum winds 1 mm low-creep Dyneema DM20 rope round a printed drum sector, 21:1 at hip and knee and 12:1 at abduction on the rope's centre line. About USD 95 a joint; 25.4 N·m peak designed at hip and knee and 14.5 at abduction, to be measured on the first joint in December. The knee motor sits at the hip and drives the shank through a rod beside the thigh. All twelve motors are inside the body. Drawing and checks: [../cad/README.md](../cad/README.md).

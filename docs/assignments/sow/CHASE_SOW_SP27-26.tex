@@ -1,0 +1,173 @@
+% Statement of Work, Rutgers ECE Capstone SP27-26.
+% Built on the department's SOW_template.tex (Canvas, "SOW submission"): same header, same six
+% numbered items, scope of work under 1000 words covering problem, background, objective, approach.
+% Compile: pdflatex CHASE_SOW_SP27-26.tex
+\documentclass{article}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\newcommand{\ProjectName}{CHASE}
+\newcommand{\ProjectAcronym}{Compliant actuation, Human identification, Articulated manipulation, Semantic memory, Edge inference}
+
+% Sub-heading inside the scope of work: bold, on its own line, with a thin rule under it.
+\newcommand{\scopehead}[1]{\par\vspace{0.9em}\noindent\textbf{#1}\par\vspace{-0.8em}\noindent\rule{\linewidth}{0.4pt}\par\vspace{0.25em}}
+% Lists inside the scope of work.
+\newlist{points}{itemize}{1}
+\setlist[points]{label=\textbullet, leftmargin=1.3em, itemsep=0.2em, topsep=0.3em, parsep=0pt, partopsep=0pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{document}
+
+\begin{center}
+    \textcolor{red}{\textbf{\Large Rutgers ECE}} \\
+
+    \vspace{1em}
+    \textcolor{red}{\textbf{\Large Capstone Program Fall 2026 - Spring 2027}} \\
+
+    \vspace{1em}
+    \textcolor{red}{\textbf{\Large Project Scope of Work Info}} \\
+\end{center}
+
+\vspace{1em}
+\noindent Please provide the following information to be shared with on capstone information exchange platform:
+
+\vspace{2em}
+\begin{enumerate}[leftmargin=1.5cm]
+    \item \textbf{\large Project Number:} SP27-26
+
+    \vspace{1em}
+
+    \item \textbf{\large  Project title (as will appear on the poster):} \\
+    \ProjectName: A Next-Generation Assistive Robot Dog \\
+    {\small (\ProjectName{} stands for the five subsystems the robot is built from: \ProjectAcronym.)}
+
+    \vspace{1em}
+
+    \item \textbf{\large Team members:} \\
+    Partha Pediredla (point of contact), Shiv Patel, Ved Patel, Tirth Patel
+
+    \vspace{1em}
+
+    \item \textbf{\large Adviser(s) name(s):} \\
+    Prof.\ Zhao Zhang, Department of Electrical and Computer Engineering, Rutgers University
+
+    \vspace{1em}
+
+    \item \textbf{\large Up to 5 keywords that will help to classify the project scope:} \\
+    quadruped robot; assistive robotics; user recognition; personal memory (retrieval-augmented); embodied language agent
+
+    \vspace{1em}
+
+    \item \textbf{\large Project scope of work (up to 1000 words):}
+
+    %% ------------------------------------------------------------------ Problem
+    \scopehead{Problem}
+    People who need small physical help at home, such as a phone brought from another room or an interior door opened, have no affordable option today:
+    \begin{points}
+        \item \textbf{Service dogs} do these tasks but cost USD 20,000 to 50,000, with waitlists of one to three years.
+        \item \textbf{Consumer robot dogs} (Unitree Go2, Sony aibo) walk and charm but have no arm and keep no memory of tasks.
+        \item \textbf{Industrial legged manipulators} (Boston Dynamics Spot with arm) do the work but cost six figures.
+    \end{points}
+    \smallskip
+    Older adults rank fetching, carrying and finding objects as the help they most want from a home robot. \textbf{No affordable robot combines legs, an arm and a memory of the people it serves; that gap is \ProjectName's target.}
+
+    %% ------------------------------------------------------------------ Background
+    \scopehead{Background}
+    Three developments make a student build possible:
+    \begin{points}
+        \item \textbf{Open-source quadrupeds} ship with CAD, URDF and walking policies. We build on MEVIUS2 (JSK Laboratory, University of Tokyo, MIT licence), re-making its metal structure in 3D-printed PLA and building our own actuators.
+        \item \textbf{On-device language and speech.} Open-weight models run on a 25 W embedded GPU, so a robot can understand spoken requests with no cloud dependence.
+        \item \textbf{Robot memory.} Research (NVIDIA's ReMEmbR) has shown that a robot can answer ``where'' and ``when'' questions from its own history, but no consumer robot has it.
+    \end{points}
+    \smallskip
+    \textbf{Done so far:} our walking policies were trained in NVIDIA Isaac Lab on the Rutgers Amarel cluster and verified in MuJoCo on flat ground, stairs, slopes and rough terrain.
+
+    %% ------------------------------------------------------------------ Objective
+    \scopehead{Objective}
+    By the Spring 2027 Capstone Expo, deliver a quadruped with a five-degree-of-freedom arm that serves enrolled users in a mapped indoor space, live and without a remote control. Each capability is proven on a wheeled test cart first, then moved onto the legs.
+
+    \smallskip
+    \noindent\textbf{Core capabilities (committed):}
+    \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=0.2em, topsep=0.3em, parsep=0pt]
+        \item \textbf{Person identification:} recognize an enrolled person by face and voice, greet them by name and apply their permissions.
+        \item \textbf{Semantic memory from past tasks:} record each completed task (who asked, what object, where it was found, any correction) and retrieve the relevant memories before the next request, so a correction stated once changes the next attempt.
+        \item \textbf{Go from A to B:} walk to a named place on a spoken request.
+        \item \textbf{Grab at A, bring to B:} find a known object at its remembered or stated location, grasp it, carry it and deliver it.
+    \end{enumerate}
+
+    \smallskip
+    \noindent\textbf{Stretch capabilities (attempted once the core passes):}
+    \begin{enumerate}[label=(\alph*), resume, leftmargin=2em, itemsep=0.2em, topsep=0.3em, parsep=0pt]
+        \item \textbf{Give from person A to person B:} take an object from one enrolled person and deliver it to another, found by recognition rather than location.
+        \item \textbf{Open a door:} operate an interior lever-handle door that opens away from it.
+    \end{enumerate}
+
+    \medskip
+    \noindent\begin{tabular}{@{}p{0.25\linewidth}p{\dimexpr0.75\linewidth-2\tabcolsep\relax}@{}}
+        \hline
+        \textbf{Measure} & \textbf{Target for the core capabilities} \\
+        \hline
+        Reliability & Five consecutive passes of each in Expo rehearsal \\
+        Identity & True-accept above 95 percent, false-accept below 1 percent \\
+        Grasping & Success above 80 percent on five household objects \\
+        Response time & Under two seconds from request to confirmation \\
+        \hline
+    \end{tabular}
+
+    \medskip
+    \noindent\textbf{Limits of version 1:}
+    \begin{points}
+        \item five household objects that fit its soft hand, at table height;
+        \item a fixed menu of request types;
+        \item flat indoor floors only;
+        \item not a legal substitute for a service animal.
+    \end{points}
+
+    %% ------------------------------------------------------------------ Approach
+    \scopehead{Approach}
+    \ProjectName{} is organized around the five subsystems in its name:
+    \begin{points}
+        \item \textbf{Compliant actuation.} MEVIUS2's leg geometry and parallel-rod knees printed in PLA, with do-it-yourself quasi-direct-drive joints (brushless outrunner, printed planetary reduction, magnetic encoder, field-oriented-control driver on a CAN bus) sized to simulated joint torques. Phase 1 powers the eight hip-pitch and knee joints; the four hip-abduction joints stay locked at neutral, with the gait retrained for it, until seed money adds them.
+        \item \textbf{Human identification.} Face recognition (ArcFace) from an OAK-D Lite depth camera fused with speaker recognition (ECAPA-TDNN) from a microphone array. Enrollment is opt-in, biometric data never leaves the robot, and ``forget me'' deletes it.
+        \item \textbf{Articulated manipulation.} An open-source SO-101-pattern arm with six bus servos, printed links and a compliant fin-ray hand. The depth camera also serves mapping, object finding and grasp selection.
+        \item \textbf{Semantic memory.} A per-person store of episodes, preferences and object locations in a local database with a vector index, queried by retrieval-augmented generation. Nothing is retrained, so learning is instant, inspectable and deletable.
+        \item \textbf{Edge inference.} An NVIDIA Jetson Orin Nano Super (loan requested) running ROS 2 hosts a wake word, on-device speech recognition and a small open-weight language model that may only choose from a tested menu of nine skills.
+        \item \textbf{Safety.} A separate microcontroller owns speed and force limits, the emergency stop and a heartbeat watchdog, so the language model can never move a motor unsafely.
+    \end{points}
+
+    %% ------------------------------------------------------------------ Constraints
+    \scopehead{Constraints}
+    \begin{points}
+        \item \textbf{Budget:} USD 1,000 (USD 300 department, USD 200 adviser, USD 500 team). It funds Phase 1: eight actuators, arm, structure and electronics, on a bench-supply tether.
+        \item \textbf{Phase 2:} the complete prototype costs about USD 1,415. The USD 415 balance (four abduction actuators, battery, charging dock, spares) is a February seed-money request.
+        \item \textbf{Mass:} about 18 kg with payload, 20 kg ceiling.
+        \item \textbf{Standards:} CAN (ISO 11898), battery safety (IEC 62133 intent), collaborative-robot force limits (ISO/TS 15066) and biometric privacy (Illinois BIPA).
+    \end{points}
+
+    %% ------------------------------------------------------------------ Work plan
+    \scopehead{Tentative work plan and mini milestones}
+    \noindent\begin{tabular}{@{}p{0.2\linewidth}p{\dimexpr0.8\linewidth-2\tabcolsep\relax}@{}}
+        \textbf{By} & \textbf{Mini milestone and check} \\
+        \hline
+        Dec 10, 2026 & Conceptual design report submitted. \\
+        Dec 20 & First actuator bench-tested: 15 N$\cdot$m peak, 5 N$\cdot$m held ten minutes. Go or no-go on the other seven. \\
+        Jan 15, 2027 & Body and four legs printed. Department order placed. \\
+        Jan 31 & Test cart running with Jetson, camera, microphones and arm: two members identified, a spoken request confirmed in under two seconds. \\
+        Feb 15 & Eight actuators built. One leg tracks the trained gait on a stand. \\
+        Feb, Round II & Robot stands on eight joints for five minutes. Cart demonstrates identification, a remembered correction and go-from-A-to-B. Seed-money application filed. \\
+        Mar 15 & Robot walks 3 m on a flat floor, tethered. Cart arm grasps three of five objects. \\
+        Mar, Round III & Robot walks 5 m with the arm mounted and goes from A to B on legs. Grab-and-bring passes on the cart at 80 percent. \\
+        Apr 15 & All four core capabilities pass five times in a row on the legged robot. Stretch capabilities attempted. \\
+        Apr, Expo & Live demonstration. Poster, pitch video and final report delivered. \\
+        \hline
+    \end{tabular}
+\end{enumerate}
+
+\end{document}

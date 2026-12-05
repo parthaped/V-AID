@@ -1,2 +1,32 @@
 personal/
 .claude/
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# regenerable: the arm's meshes (fetched, see sim/chase/README.md), recordings and scratch output
+sim/chase/assets/
+sim/chase/out/
+sim/ref/
+
+# deck intermediates
+docs/assignments/round1/check/
+docs/assignments/round1/CHASE_Round_I_draft.pptx
+~$*
+
+# reference files that are not ours to redistribute
+cad/capstan_ref/
+cad/mevius2_ref/
+cad/go2_ref/
+
+# left on disk from earlier work, not part of the repository
+cad/stl/go2_1to1/
+cad/stl/vaid_site/
+cad/stl/mevius2/
+cad/stl/mevius2_pla/
+cad/stl/actuator/
+sim/isaaclab/
+sim/mujoco/
+sim/actuator/

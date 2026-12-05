@@ -1,0 +1,92 @@
+[
+ {
+  "name": "dog_frame",
+  "file": "assembly/dog_frame.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_aluminium",
+  "file": "assembly/dog_aluminium.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_skin",
+  "file": "assembly/dog_skin.stl",
+  "color": "#E3C28F"
+ },
+ {
+  "name": "dog_shell",
+  "file": "assembly/dog_shell.stl",
+  "color": "#E3C28F"
+ },
+ {
+  "name": "dog_visor",
+  "file": "assembly/dog_visor.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_collar",
+  "file": "assembly/dog_collar.stl",
+  "color": "#C8102E"
+ },
+ {
+  "name": "dog_soft",
+  "file": "assembly/dog_soft.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_motor",
+  "file": "assembly/dog_motor.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_drum",
+  "file": "assembly/dog_drum.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_steel",
+  "file": "assembly/dog_steel.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_rope",
+  "file": "assembly/dog_rope.stl",
+  "color": "#E3C28F"
+ },
+ {
+  "name": "dog_bearing",
+  "file": "assembly/dog_bearing.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_board",
+  "file": "assembly/dog_board.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_cover",
+  "file": "assembly/dog_cover.stl",
+  "color": "#C8102E"
+ },
+ {
+  "name": "dog_sector",
+  "file": "assembly/dog_sector.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_printed",
+  "file": "assembly/dog_printed.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_spring",
+  "file": "assembly/dog_spring.stl",
+  "color": "#2B2E33"
+ },
+ {
+  "name": "dog_silicone",
+  "file": "assembly/dog_silicone.stl",
+  "color": "#2B2E33"
+ }
+]

@@ -1,0 +1,219 @@
+{
+ "robot": "capstan dog, fifth draft (21:1 hip and knee)",
+ "note": "MuJoCo model, scripted trot; nothing here has been built or measured",
+ "walking_with_abduction_joints_held_at_zero": {
+  "forward_0.30": {
+   "commanded": [
+    0.3,
+    0,
+    0
+   ],
+   "speed_m_s": 0.209,
+   "turn_deg_s": 0.6,
+   "max_tilt_deg": 0.8,
+   "share_of_time_a_motor_is_at_its_limit": 0.0
+  },
+  "forward_0.45": {
+   "commanded": [
+    0.45,
+    0,
+    0
+   ],
+   "speed_m_s": 0.326,
+   "turn_deg_s": 0.6,
+   "max_tilt_deg": 1.8,
+   "share_of_time_a_motor_is_at_its_limit": 0.005
+  },
+  "turn_0.6_rad_s": {
+   "commanded": [
+    0,
+    0,
+    0.6
+   ],
+   "speed_m_s": 0.025,
+   "turn_deg_s": 22.8,
+   "max_tilt_deg": 1.5,
+   "share_of_time_a_motor_is_at_its_limit": 0.0
+  },
+  "forward_0.30_and_turn_0.4": {
+   "commanded": [
+    0.3,
+    0,
+    0.4
+   ],
+   "speed_m_s": 0.188,
+   "turn_deg_s": 15.7,
+   "max_tilt_deg": 0.9,
+   "share_of_time_a_motor_is_at_its_limit": 0.001
+  }
+ },
+ "arm_reach_with_a_level_gripper": {
+  "standing": {
+   "pan_axis_height_m": 0.614,
+   "floor": {
+    "reaches": false,
+    "sideways_from_pan_axis_m": null
+   },
+   "table_0.6_m": {
+    "reaches": true,
+    "sideways_from_pan_axis_m": [
+     0.2,
+     0.42
+    ]
+   }
+  },
+  "crouched": {
+   "pan_axis_height_m": 0.374,
+   "floor": {
+    "reaches": false,
+    "sideways_from_pan_axis_m": null
+   },
+   "table_0.6_m": {
+    "reaches": true,
+    "sideways_from_pan_axis_m": [
+     0.16,
+     0.3
+    ]
+   }
+  }
+ },
+ "camera_view_of_a_standing_person": {
+  "camera_height_m": 0.505,
+  "vertical_field_of_view_deg": 54.5,
+  "camera_looks": "level",
+  "closest_distance_to_see_a_face_at_1.60_m": 2.13,
+  "closest_distance_to_see_the_top_of_a_1.75_m_head": 2.42
+ },
+ "strength": {
+  "what_the_joints_have": {
+   "abduction": {
+    "peak_Nm": 14.5,
+    "continuous_Nm_estimated": 5.1,
+    "no_load_speed_rad_s": 18.8
+   },
+   "hip": {
+    "peak_Nm": 25.4,
+    "continuous_Nm_estimated": 9.0,
+    "no_load_speed_rad_s": 10.8
+   },
+   "knee": {
+    "peak_Nm": 25.4,
+    "continuous_Nm_estimated": 9.0,
+    "no_load_speed_rad_s": 10.8
+   }
+  },
+  "what_the_scripted_trot_takes": {
+   "trot_forward_0.30": {
+    "commanded": [
+     0.3,
+     0,
+     0
+    ],
+    "speed_m_s": 0.208,
+    "share_of_time_a_motor_is_at_its_limit": 0.0,
+    "abduction": {
+     "rms_Nm": 2.4,
+     "peak_Nm": 5.0,
+     "rms_over_continuous": 0.47,
+     "peak_over_peak": 0.34
+    },
+    "hip": {
+     "rms_Nm": 7.1,
+     "peak_Nm": 19.4,
+     "rms_over_continuous": 0.78,
+     "peak_over_peak": 0.77
+    },
+    "knee": {
+     "rms_Nm": 8.2,
+     "peak_Nm": 15.4,
+     "rms_over_continuous": 0.91,
+     "peak_over_peak": 0.61
+    }
+   },
+   "trot_forward_0.45": {
+    "commanded": [
+     0.45,
+     0,
+     0
+    ],
+    "speed_m_s": 0.325,
+    "share_of_time_a_motor_is_at_its_limit": 0.004,
+    "abduction": {
+     "rms_Nm": 2.7,
+     "peak_Nm": 6.4,
+     "rms_over_continuous": 0.52,
+     "peak_over_peak": 0.44
+    },
+    "hip": {
+     "rms_Nm": 7.6,
+     "peak_Nm": 25.4,
+     "rms_over_continuous": 0.85,
+     "peak_over_peak": 1.0
+    },
+    "knee": {
+     "rms_Nm": 8.9,
+     "peak_Nm": 18.6,
+     "rms_over_continuous": 0.98,
+     "peak_over_peak": 0.73
+    }
+   },
+   "turn_0.6_rad_s": {
+    "commanded": [
+     0,
+     0,
+     0.6
+    ],
+    "speed_m_s": 0.023,
+    "share_of_time_a_motor_is_at_its_limit": 0.0,
+    "abduction": {
+     "rms_Nm": 3.4,
+     "peak_Nm": 6.0,
+     "rms_over_continuous": 0.66,
+     "peak_over_peak": 0.41
+    },
+    "hip": {
+     "rms_Nm": 7.7,
+     "peak_Nm": 16.8,
+     "rms_over_continuous": 0.85,
+     "peak_over_peak": 0.66
+    },
+    "knee": {
+     "rms_Nm": 7.6,
+     "peak_Nm": 13.4,
+     "rms_over_continuous": 0.84,
+     "peak_over_peak": 0.53
+    }
+   }
+  },
+  "requirement_PR3": {
+   "abduction": {
+    "asked": {
+     "continuous_Nm": 3.0,
+     "peak_Nm": 8.0
+    },
+    "peak_met": true,
+    "continuous_met_on_the_estimate": true,
+    "speed_6_rad_s_met": true
+   },
+   "hip": {
+    "asked": {
+     "continuous_Nm": 5.0,
+     "peak_Nm": 15.0
+    },
+    "peak_met": true,
+    "continuous_met_on_the_estimate": true,
+    "speed_6_rad_s_met": true
+   },
+   "knee": {
+    "asked": {
+     "continuous_Nm": 10.0,
+     "peak_Nm": 25.0
+    },
+    "peak_met": true,
+    "continuous_met_on_the_estimate": false,
+    "speed_6_rad_s_met": true
+   }
+  },
+  "note": "PR-3 came from a trained gait replayed on the 18 kg robot with MEVIUS2's legs at 0.5 m/s and no knee springs; this robot is 16.2 kg, has a spring at each knee and has only a scripted trot at 0.2 to 0.4 m/s. The continuous torque is an estimate for a hand-rewound motor."
+ }
+}

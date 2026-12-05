@@ -1,0 +1,214 @@
+{
+ "frames": 1932,
+ "duration_s": 62.76,
+ "penetration": [
+  {
+   "pair": "bottle on a table",
+   "deepest_mm": 0.097,
+   "at_s": 56.16,
+   "contacts": 2871
+  },
+  {
+   "pair": "bottle on the grip pads",
+   "deepest_mm": 0.217,
+   "at_s": 15.92,
+   "contacts": 4889
+  },
+  {
+   "pair": "foot on the floor",
+   "deepest_mm": 1.654,
+   "at_s": 5.46,
+   "contacts": 7177
+  }
+ ],
+ "robot_touches_the_room_other_than_by_its_feet": [],
+ "bottle_unsupported_frames": 1,
+ "frames_by_feet_on_the_floor": {
+  "0": 0,
+  "1": 0,
+  "2": 242,
+  "3": 67,
+  "4": 1623
+ },
+ "legs": {
+  "frames_checked": 129,
+  "clashes": {},
+  "joint_angles_deg": {
+   "abduction": [
+    -8.8,
+    6.2
+   ],
+   "hip": [
+    20.4,
+    48.3
+   ],
+   "knee": [
+    -84.7,
+    -61.9
+   ]
+  }
+ },
+ "arm_into_body": {
+  "frames_checked": 129,
+  "deepest_overlap_mm3": 0.0,
+  "at_s": 0.0,
+  "link": "",
+  "into": "",
+  "note": "arm links as convex hulls, which over-reports"
+ },
+ "static": {
+  "fitted_parts_checked": 11,
+  "fitted_parts_ok": 11,
+  "leg_poses_checked": 1008,
+  "leg_poses_touching": 52
+ },
+ "run": {
+  "fps": 30,
+  "phases": [
+   [
+    0.0,
+    "request",
+    "Spoken request: bring me my medicine"
+   ],
+   [
+    3.6,
+    "ready",
+    "Standing by"
+   ],
+   [
+    4.8,
+    "go",
+    "Go from A to B: walking to the shelf"
+   ],
+   [
+    11.6,
+    "grab",
+    "Grab at A: picking up the bottle"
+   ],
+   [
+    17.215,
+    "tuck",
+    "Bottle secured for carrying"
+   ],
+   [
+    19.89,
+    "identify",
+    "Identify: who is asking?"
+   ],
+   [
+    34.47,
+    "bring",
+    "Bring to B: carrying it to the coffee table"
+   ],
+   [
+    51.69,
+    "place",
+    "Setting it down within reach"
+   ],
+   [
+    61.267,
+    "done",
+    "Done"
+   ]
+  ],
+  "checks": {
+   "stop_error_A_mm": 8.0,
+   "reach_needed_m": 0.341,
+   "pick_ik_error_mm_rad": [
+    0.03,
+    0.0005,
+    0.01,
+    0.0
+   ],
+   "lift_mm": 78.9,
+   "carry_ik_error_mm_rad": [
+    0.01,
+    0.0003
+   ],
+   "stop_error_B_mm": 37.1,
+   "bottle_held_after_walk": true,
+   "place_reach_needed_m": 0.352,
+   "place_ik_error_mm_rad": [
+    0.01,
+    0.0001,
+    0.01,
+    0.0002
+   ],
+   "bottle_final_xyz": [
+    4.456,
+    -1.328,
+    0.645
+   ],
+   "bottle_upright_on_B": true,
+   "place_error_mm": 10.0
+  },
+  "duration": 62.77,
+  "max_tilt_deg": 4.03,
+  "max_leg_torque": [
+   13.7,
+   14.5,
+   25.4,
+   10.6,
+   19.8,
+   25.4,
+   14.5,
+   14.9,
+   25.4,
+   10.8,
+   15.0,
+   25.4
+  ],
+  "max_arm_servo_torque": 3.35,
+  "mass": 17.06,
+  "robot": "capstan dog, fifth draft (21:1 hip and knee), all four knees pointing back",
+  "gait": "trained policy kbr_trote2_1r_policy.pt (Isaac Lab + Newton, a Capstan-Trot-Real task), on the non-ideal drive",
+  "torque_limit_Nm": [
+   14.5,
+   25.4,
+   25.4
+  ],
+  "share_of_time_a_motor_is_at_its_limit": 0.0075,
+  "world": {
+   "floor_friction": 0.7,
+   "air": true,
+   "body_mass_scale": 1.0,
+   "latency_ms": 10.0,
+   "dry_friction_Nm": [
+    0.125,
+    0.225,
+    0.225
+   ],
+   "viscous_Nm_s_rad": [
+    0.075,
+    0.15,
+    0.15
+   ],
+   "slack_rad": [
+    0.0075,
+    0.005,
+    0.005
+   ],
+   "zero_error_rad_abs": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "rope_stiffness_Nm_rad": [
+    3350,
+    5500,
+    5500
+   ],
+   "motor_strength": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "ripple": 0.03,
+   "no_load_speed_scale": 0.925,
+   "kp_scale": 1.0,
+   "kd_scale": 1.0,
+   "sensor_noise": true,
+   "friction_model": "stick"
+  }
+ }
+}

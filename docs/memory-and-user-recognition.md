@@ -1,6 +1,6 @@
 # Personal Memory and User Recognition Design
 
-How V-AID knows who is talking, what it knows about them, and how it remembers tasks and preferences for several people in one household. Satisfies FR-10 to FR-22 and PR-8 to PR-13 in [requirements.md](requirements.md). Runs on the host chosen in [compute-host-selection.md](compute-host-selection.md).
+How CHASE knows who is talking, what it knows about them, and how it remembers tasks and preferences for several people in one household. Satisfies FR-10 to FR-22 and PR-8 to PR-13 in [requirements.md](requirements.md). Runs on the host chosen in [compute-host-selection.md](compute-host-selection.md).
 
 Figures: [Figure 5, identity fusion and enrollment](diagrams/fig5-identity-fusion.svg); [Figure 6, memory stores and read/write paths](diagrams/fig6-memory-architecture.svg); [Figure 3, spoken-request data flow](diagrams/fig3-voice-request-pipeline.svg).
 
@@ -31,12 +31,12 @@ Guest is the safe default. A guest can ask for simple things ("what time is it",
 
 ### 1.3 Enrollment (opt-in, owner-initiated)
 
-Owner says: "V-AID, this is my daughter Maria." The robot: asks Maria to look at it and turn her head slightly (captures 5 to 8 face templates), asks her to say two sentences (captures 2 voiceprints), stores a person record with `relationship_to_owner = daughter`, `tier = family`, and says it aloud so both can object. Enrollment is refused if the person says no. Tiers: **owner**, **family**, **caregiver**, **guest**. Caregivers get check-in and task rights but not owner preferences.
+Owner says: "Chase, this is my daughter Maria." The robot: asks Maria to look at it and turn her head slightly (captures 5 to 8 face templates), asks her to say two sentences (captures 2 voiceprints), stores a person record with `relationship_to_owner = daughter`, `tier = family`, and says it aloud so both can object. Enrollment is refused if the person says no. Tiers: **owner**, **family**, **caregiver**, **guest**. Caregivers get check-in and task rights but not owner preferences.
 
 ### 1.4 Privacy rules
 
 - Embeddings and samples never leave the robot; the cloud planner receives names and tiers only, never images or audio.
-- "V-AID, forget Maria" deletes templates, voiceprints, the person record, and every memory whose subject is Maria, then confirms (FR-13).
+- "Chase, forget Maria" deletes templates, voiceprints, the person record, and every memory whose subject is Maria, then confirms (FR-13).
 - Raw enrollment images and audio are deleted after templates are computed; only embeddings are kept.
 - LED pattern shows when the camera stream is being shared with the caregiver app (IR-4).
 - Report section on social impact should cite Illinois BIPA and the NIST face-recognition vendor test as the strictest reference points.
@@ -112,17 +112,17 @@ Request: "bring me the 10 mm wrench"
 
 ---
 
-## 3. Models and resources (Raspberry Pi 5 baseline; Jetson if fitted)
+## 3. Models and resources (on the Jetson)
 
 | Function | Model | Size | Latency target |
 |---|---|---|---|
 | Wake word | openWakeWord | 1 MB | always on |
-| ASR | Whisper base on the Pi 5 CPU (small, TensorRT, on a Jetson) | 0.2 GB | about 1 s per 4 s, verify |
-| Face | SCRFD detection on the OAK-D's own chip; ArcFace embedding on the OAK-D or the Pi 5 | 0.1 GB | under 100 ms per face |
+| ASR | Whisper small, TensorRT | 0.5 GB | under 0.7 s per 4 s |
+| Face | SCRFD detection on the OAK-D's own chip; ArcFace embedding on the Jetson | 0.1 GB | under 50 ms per face |
 | Voice | ECAPA-TDNN | 0.1 GB | under 300 ms |
 | Embeddings | bge-small-en-v1.5 | 0.1 GB | under 30 ms |
-| LLM, planner | Qwen2.5-7B-Instruct Q4 on the edge node (laptop, Ollama) | on laptop | first token under 0.5 s |
-| LLM, on-robot fallback | Qwen2.5-1.5B-Instruct Q4 on the Pi 5 (3B on a Jetson) | 1.5 GB | 8 to 15 tokens/s, verify |
+| LLM | Qwen2.5-3B-Instruct Q4 (or Llama-3.2-3B) | 2.5 GB | first token under 0.5 s |
+| LLM, optional edge planner | Qwen2.5-7B-Instruct Q4 on a laptop (Ollama), for harder multi-step plans | on laptop | when Wi-Fi is up |
 | TTS | Piper | 0.1 GB | under 300 ms |
 
 Cloud or edge planner (optional, FR-21): a larger hosted or edge-node model receives the same context minus biometrics, for requests the local model marks as "needs_plan" (multi-step, ambiguous). The local executor still validates every step.

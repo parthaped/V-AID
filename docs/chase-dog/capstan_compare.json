@@ -1,0 +1,417 @@
+{
+ "cost": {
+  "prices": {
+   "motor_usd": {
+    "planetary_and_third_draft": 82.69,
+    "fourth_draft": 18.5,
+    "rewinding_wire_for_twelve_estimate": 15.0
+   },
+   "driver_usd": 40.99,
+   "filament_usd_per_kg": 16.22,
+   "planetary_bought_hardware_usd": {
+    "budgeted": 8.0,
+    "likely": 20.0
+   },
+   "capstan_bought_hardware_one_leg_usd": {
+    "bearings_30x42x7_seven": 21.67,
+    "bearings_6x19x6_three_estimate": 3.0,
+    "rope_roller_bearings_three_joints": 19.47,
+    "rope_1_mm_three_joints_estimate": 2.0,
+    "screws_nuts_standoffs_three_joints": 17.7,
+    "knee_bearings_two_estimate": 2.0,
+    "rod_flat_bar_and_pins_estimate": 3.0,
+    "carriage_standoffs_three_estimate": 3.0,
+    "hardened_dowels_through_three_motor_drums_estimate": 3.0,
+    "two_steel_bushes_for_the_rod_pins_estimate": 1.5,
+    "knee_spring_its_cord_and_two_pins_estimate": 7.0,
+    "total": 83.34,
+    "in_whole_packs": 94.5
+   },
+   "not_quoted": "the planetary joint's bearings, pins, pinions and coupling; capstan hardware bought for this robot rather than the test stand; the rows marked estimate; shipping"
+  },
+  "one_joint_usd": {
+   "planetary_hip": {
+    "motor": 82.69,
+    "driver": 40.99,
+    "bought_hardware": 8.0,
+    "filament": 6.26
+   },
+   "planetary_knee": {
+    "motor": 82.69,
+    "driver": 40.99,
+    "bought_hardware": 8.0,
+    "filament": 9.75
+   },
+   "capstan_third_draft": {
+    "motor": 82.69,
+    "driver": 40.99,
+    "bought_hardware": 27.73,
+    "filament": 7.39
+   },
+   "capstan": {
+    "motor": 18.5,
+    "driver": 40.99,
+    "bought_hardware": 27.78,
+    "filament": 7.24
+   },
+   "totals": {
+    "planetary_hip": 137.94,
+    "planetary_knee": 141.43,
+    "capstan_third_draft": 158.8,
+    "capstan": 94.51
+   },
+   "share_that_is_motor_and_driver": 0.629
+  },
+  "printed_g": {
+   "capstan_one_leg": 1340,
+   "capstan_by_joint": {
+    "collar": 163,
+    "legs": 852,
+    "hip": 163,
+    "knee": 162
+   },
+   "capstan_body": 1832,
+   "capstan_third_draft_one_leg": 1367,
+   "capstan_third_draft_body": 2050,
+   "planetary_one_leg": 2065,
+   "planetary_body": 1868
+  },
+  "twelve_joints_legs_and_body_usd": {
+   "planetary": {
+    "motors": 992.28,
+    "drivers": 491.88,
+    "bought_hardware": 96.0,
+    "filament": 164.25,
+    "filament_kg": 10.13,
+    "of_which_body_kg": 1.87,
+    "total": 1744.41,
+    "total_if_hardware_is_20_a_joint": 1888.41
+   },
+   "capstan_third_draft": {
+    "motors": 992.28,
+    "drivers": 491.88,
+    "bought_hardware": 338.76,
+    "filament": 121.91,
+    "filament_kg": 7.52,
+    "of_which_body_kg": 2.05,
+    "total": 1944.83,
+    "total_in_whole_packs": 1986.07
+   },
+   "capstan": {
+    "motors": 237.0,
+    "drivers": 491.88,
+    "bought_hardware": 339.36,
+    "filament": 116.63,
+    "filament_kg": 7.19,
+    "of_which_body_kg": 1.83,
+    "total": 1184.87,
+    "total_in_whole_packs": 1229.51,
+    "not_costed": "the hours to rewind twelve motors by hand, a winding jig, motors spoiled while learning"
+   }
+  },
+  "fourth_minus_third_usd": -759.96,
+  "capstan_minus_planetary_usd": {
+   "as_budgeted": -559.54,
+   "if_planetary_hardware_is_20_a_joint": -703.54
+  },
+  "the_rest": "arm, computer, battery, wiring, feet: the same parts and the same money on both robots",
+  "deck_budget_usd": {
+   "phase_1": 1384.0,
+   "phase_2": 652.0,
+   "both": 2036.0,
+   "capstan_as_budgeted": 1476
+  }
+ },
+ "differences": [
+  {
+   "group": "size",
+   "measure": "motors and boards outside the body",
+   "chase": "12 of 12",
+   "third": "0 of 12",
+   "capstan": "0 of 12",
+   "weak": "",
+   "unit": "",
+   "better": null,
+   "note": ""
+  },
+  {
+   "group": "size",
+   "measure": "length / width over the legs",
+   "chase": "884 / 589",
+   "third": "1016 / 415",
+   "capstan": "1035 / 401",
+   "weak": "",
+   "unit": "mm",
+   "better": "capstan",
+   "note": "the pod and tail are part of the length"
+  },
+  {
+   "group": "size",
+   "measure": "body without the links: long / wide / tall",
+   "chase": "",
+   "third": "1,016 / 402 / 253",
+   "capstan": "1,035 / 382 / 251",
+   "weak": "",
+   "unit": "mm",
+   "better": "capstan",
+   "note": ""
+  },
+  {
+   "group": "size",
+   "measure": "one carriage: long / wide",
+   "chase": "",
+   "third": "306 / 144.5",
+   "capstan": "308 / 142.2",
+   "weak": "",
+   "unit": "mm",
+   "better": "capstan",
+   "note": "the motor is 10 mm longer, so the width stays"
+  },
+  {
+   "group": "size",
+   "measure": "leg joint large drum at its grooves",
+   "chase": "n/a",
+   "third": 190.0,
+   "capstan": 217.1,
+   "weak": "",
+   "unit": "mm",
+   "better": "capstan",
+   "note": "abduction: 126 and 123.5"
+  },
+  {
+   "group": "size",
+   "measure": "mass with the arm",
+   "chase": 22.95,
+   "third": 19.48,
+   "capstan": 17.06,
+   "weak": 17.06,
+   "unit": "kg",
+   "better": "capstan",
+   "note": ""
+  },
+  {
+   "group": "strength",
+   "measure": "motor peak at abduction / hip / knee",
+   "chase": "15.0 / 15.0 / 25.0",
+   "third": "15.8 / 23.8 / 23.8",
+   "capstan": "14.5 / 25.4 / 25.4",
+   "weak": "11.6 / 20.3 / 20.3",
+   "unit": "N\u00b7m",
+   "better": null,
+   "note": "TYI: 1.274 N\u00b7m stall, Aaed Musa's measurement"
+  },
+  {
+   "group": "strength",
+   "measure": "standing: busiest motor's share of its peak",
+   "chase": 33,
+   "third": 32,
+   "capstan": 6,
+   "weak": 7,
+   "unit": "%",
+   "better": "capstan",
+   "note": ""
+  },
+  {
+   "group": "strength",
+   "measure": "with its own weight again on its back",
+   "chase": 73,
+   "third": 71,
+   "capstan": 34,
+   "weak": 43,
+   "unit": "%",
+   "better": null,
+   "note": "simulated"
+  },
+  {
+   "group": "strength",
+   "measure": "heaviest load it stands with",
+   "chase": "not run",
+   "third": 19.7,
+   "capstan": 34.7,
+   "weak": 31.9,
+   "unit": "kg",
+   "better": "capstan",
+   "note": "on top of the arm; simulated"
+  },
+  {
+   "group": "strength",
+   "measure": "heaviest load it gets up with",
+   "chase": "not run",
+   "third": 11.6,
+   "capstan": 27.2,
+   "weak": 23.6,
+   "unit": "kg",
+   "better": "capstan",
+   "note": "from its lowest crouch"
+  },
+  {
+   "group": "strength",
+   "measure": "heaviest load it trots on the spot with",
+   "chase": "not run",
+   "third": 6.9,
+   "capstan": 25.0,
+   "weak": 15.3,
+   "unit": "kg",
+   "better": "capstan",
+   "note": "under 5 % of the time at a torque limit"
+  },
+  {
+   "group": "strength",
+   "measure": "arm out sideways, 5 kg on the back",
+   "chase": "not run",
+   "third": "stands, trot 1.45",
+   "capstan": "stands, trot 1.07",
+   "weak": "",
+   "unit": "",
+   "better": null,
+   "note": "0.25 kg in the gripper; trot: RMS over continuous"
+  },
+  {
+   "group": "strength",
+   "measure": "50 mm drop: share of time at a torque limit",
+   "chase": 3.0,
+   "third": 0.0,
+   "capstan": 0.0,
+   "weak": 0.0,
+   "unit": "%",
+   "better": null,
+   "note": "simulated"
+  },
+  {
+   "group": "strength",
+   "measure": "gets up from its lowest crouch",
+   "chase": "not run",
+   "third": "yes (20.3 N\u00b7m)",
+   "capstan": "yes (9.7 N\u00b7m)",
+   "weak": "yes (9.7 N\u00b7m)",
+   "unit": "",
+   "better": null,
+   "note": "nothing on its back"
+  },
+  {
+   "group": "strength",
+   "measure": "trot on the spot: RMS torque over continuous",
+   "chase": "not run",
+   "third": "1.12",
+   "capstan": "0.79",
+   "weak": "0.98",
+   "unit": "",
+   "better": "capstan",
+   "note": "above 1 overheats; the TYI's figure is a guess"
+  },
+  {
+   "group": "strength",
+   "measure": "rope strength over its load: hip and knee / abduction",
+   "chase": "n/a",
+   "third": "7.2 / 7.2",
+   "capstan": "3.5 / 6.9",
+   "weak": "",
+   "unit": "",
+   "better": "third",
+   "note": "5 asked; two ropes side by side on abduction"
+  },
+  {
+   "group": "speed",
+   "measure": "no-load joint speed, hip / knee",
+   "chase": "28.3 / 18.8",
+   "third": "18.8 / 18.8",
+   "capstan": "10.8 / 10.8",
+   "weak": "",
+   "unit": "rad/s",
+   "better": "chase",
+   "note": "both motors 90 KV at 24 V"
+  },
+  {
+   "group": "speed",
+   "measure": "hip motor can accelerate the free leg at",
+   "chase": 131,
+   "third": 445,
+   "capstan": 500,
+   "weak": "",
+   "unit": "rad/s\u00b2",
+   "better": null,
+   "note": "rotor inertia of the TYI is an estimate"
+  },
+  {
+   "group": "speed",
+   "measure": "side step in a trot, 8 deg of abduction a step",
+   "chase": "not run",
+   "third": "0.061 m/s",
+   "capstan": "0.097 m/s",
+   "weak": "0.095 m/s",
+   "unit": "",
+   "better": null,
+   "note": "open loop; a trained gait would do better"
+  },
+  {
+   "group": "stability",
+   "measure": "centre of mass above the floor",
+   "chase": 465,
+   "third": 468,
+   "capstan": 446,
+   "weak": "",
+   "unit": "mm",
+   "better": null,
+   "note": "standing, arm stowed"
+  },
+  {
+   "group": "stability",
+   "measure": "feet apart, side to side / front to back",
+   "chase": "346 / 531",
+   "third": "353 / 516",
+   "capstan": "339 / 543",
+   "weak": "",
+   "unit": "mm",
+   "better": null,
+   "note": ""
+  },
+  {
+   "group": "stability",
+   "measure": "tips over sideways / forward or back at",
+   "chase": "20.4 / 27.3",
+   "third": "20.7 / 27.7",
+   "capstan": "20.8 / 29.9",
+   "weak": "",
+   "unit": "deg",
+   "better": null,
+   "note": "static, all four feet down"
+  },
+  {
+   "group": "stability",
+   "measure": "a trained walking gait",
+   "chase": "yes, 0.9 m/s",
+   "third": "none",
+   "capstan": "none",
+   "weak": "none",
+   "unit": "",
+   "better": "chase",
+   "note": "CHASE walks at its torque limits"
+  }
+ ],
+ "noise": {
+  "measured_here": false,
+  "others_figures": [
+   {
+    "what": "rope capstan, 5:1 to 10:1, Vectran on aluminium sheaves (Sandia, Mazumdar et al. 2017)",
+    "figure": "about 60 dBA at 305 mm, motor and transmission moving",
+    "url": "https://www.osti.gov/pages/servlets/purl/1340266"
+   },
+   {
+    "what": "printed PLA planetary, two stages, 25:1, on a stepper (Hrdlicka 2022)",
+    "figure": "motor alone 48 dB(A); with the gearbox 63 dry, 59 greased, at 100 mm",
+    "url": "https://web.uni-miskolc.hu/dms/docs/DMS_vol12_nr1_2022/04_Hrdlicka.pdf"
+   },
+   {
+    "what": "printed gear pairs, module 2.5 (How To Mechatronics)",
+    "figure": "spur about 77 dB, helical 75, herringbone 74; distance not stated",
+    "url": "https://howtomechatronics.com/how-it-works/how-to-3d-print-gears-the-ultimate-guide/"
+   },
+   {
+    "what": "Aaed Musa on his capstan drive and on CARA",
+    "figure": "no number: 'low noise', 'quiet operation'; printed gearboxes 'can also be a bit loud'",
+    "url": "https://www.aaedmusa.com/projects/capstandrive"
+   }
+  ],
+  "reading": "different distances, loads and motors: the numbers cannot be set side by side"
+ }
+}

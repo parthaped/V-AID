@@ -1,4 +1,4 @@
-"""Generate the V-AID preliminary block diagrams as SVG files.
+"""Generate the CHASE preliminary block diagrams as SVG files.
 
 Run:  python make_diagrams.py
 Output: one .svg per figure in this folder, plus a lint report on stdout that
@@ -234,25 +234,25 @@ class Diagram:
 # Figure 1: System block diagram
 # ---------------------------------------------------------------------------
 def fig_system():
-    d = Diagram(1180, 830, "Figure 1. V-AID system block diagram",
+    d = Diagram(1180, 830, "Figure 1. CHASE system block diagram",
                 "Three bands. Nothing above the safety MCU can move a motor directly; the LLM only selects from a fixed skill menu.")
     d.band(20, 60, 1140, 120, "HOME EDGE NODE / CLOUD  ·  OVER WI-FI (5G ONLY IF SPONSORED)  ·  NEVER RECEIVES BIOMETRICS", BAND_BLUE, BLUE)
     d.box("cloud", 50, 92, 240, 68, ["Cloud LLM planner", "hard multi-step plans only"])
-    d.box("edge", 330, 92, 300, 68, ["Home edge node (team laptop)", "7B planner (Ollama), memory consolidation"])
+    d.box("edge", 330, 92, 300, 68, ["Home edge node (optional)", "larger planner, memory consolidation"])
     d.box("app", 670, 92, 230, 68, ["Caregiver app", "live view, status, consent LEDs"])
     d.box("fiveg", 940, 92, 190, 68, ["Wi-Fi radio", "on board; 5G if sponsored"], fill="#F3F4F2")
     d.connect("cloud", "r", "edge", "l", color=BLUE, dashed=True, both=True)
     d.connect("edge", "r", "app", "l", color=BLUE, dashed=True, both=True)
     d.connect("app", "r", "fiveg", "l", color=BLUE, dashed=True, both=True)
 
-    d.band(20, 210, 1140, 330, "ON-ROBOT COMPUTER  ·  RASPBERRY PI 5 8 GB (JETSON ORIN NANO SUPER IF LOANED)  ·  ROS 2", BAND_GRAY)
+    d.band(20, 210, 1140, 330, "ON-ROBOT COMPUTER  ·  JETSON ORIN NANO SUPER 8 GB  ·  JETPACK 6 + ROS 2", BAND_GRAY)
     yA, yB, yC = 250, 340, 430
     d.box("mic", 50, yA, 120, 60, ["Mic array", "USB, 4 ch"], fill="#F3F4F2")
     d.box("cam", 50, yC, 120, 60, ["OAK-D Lite", "USB 3, depth"], fill="#F3F4F2")
     d.box("asr", 210, yA, 170, 60, ["Wake word + ASR", "openWakeWord, Whisper small"])
     d.box("ident", 210, yB, 170, 60, ["Identity", "ArcFace + ECAPA, fusion"])
     d.box("perc", 210, yC, 170, 60, ["Perception", "detect on OAK-D, SLAM map"])
-    d.box("agent", 500, yA, 220, 80, ["On-robot agent", "skill menu, small LLM fallback", "go_to find pick place hand_over"])
+    d.box("agent", 500, yA, 220, 80, ["On-robot agent", "3B LLM, fixed skill menu", "go_to find pick place hand_over"])
     d.box("mem", 500, yC, 220, 80, ["Personal memory", "SQLite + vector index", "per-person RAG, audience tags"])
     d.box("exec", 840, yA, 220, 80, ["Skill executor", "validates args vs map + objects", "Nav2, grasp planner, hand-over"])
     d.box("tts", 840, yC, 220, 60, ["Speech + LEDs", "Piper TTS, status lights"])
@@ -269,7 +269,7 @@ def fig_system():
     d.route("perc", "b", "exec", "l", [(295, 520), (800, 520), (800, 314)], fa=0.5, fb=0.8, label="map, object poses", lab_at=1, lab_dy=14)
     d.route("exec", "b", "mem", "r", [(906, 410), (745, 410), (745, 470)], fa=0.3, fb=0.5, label="task outcome", lab_at=1, lab_dy=-6)
     d.route("agent", "b", "tts", "t", [(687, 380), (950, 380)], fa=0.85, fb=0.5, label="confirmation", lab_at=1, lab_dy=-6)
-    d.connect("fiveg", "b", "exec", "t", "edge plan over Wi-Fi", fa=0.5, fb=0.886, color=BLUE, dashed=True, lab_dx=68, lab_dy=4)
+    d.connect("fiveg", "b", "exec", "t", "optional edge plan", fa=0.5, fb=0.886, color=BLUE, dashed=True, lab_dx=68, lab_dy=4)
 
     d.band(20, 570, 1140, 110, "REAL-TIME + SAFETY MICROCONTROLLER  ·  ALWAYS ON  ·  STM32G474, TWO LEG CAN BUSES  ·  CAN VETO ANYTHING ABOVE", BAND_ORANGE, ORANGE)
     d.box("gait", 50, 603, 240, 60, ["Gait controller", "1 kHz loop, sim-trained policy"])
@@ -282,10 +282,10 @@ def fig_system():
     d.connect("arm", "l", "gait", "r", color=RED)
 
     d.band(20, 710, 1140, 100, "ACTUATORS AND SENSORS", BAND_GREEN, GREEN)
-    d.box("legs", 50, 740, 240, 54, ["12 DIY QDD leg joints", "2 CAN buses, 400+ Hz torque"])
+    d.box("legs", 50, 740, 240, 54, ["12 rope-drive joints, team-built", "12 drivers, one a joint, 2 CAN buses"])
     d.box("armact", 330, 740, 240, 54, ["6 arm servos (STS3215)", "serial servo bus"])
     d.box("sens", 650, 740, 200, 54, ["IMU, ToF, bumpers", "SPI / I2C / GPIO"])
-    d.box("bms", 870, 740, 120, 54, ["Battery + BMS", "6S Li-ion, 24 V"])
+    d.box("bms", 870, 740, 120, 54, ["24 V power", "tether, then 6S"])
     d.box("estop", 1010, 740, 120, 54, ["E-stop button", "tail, hard-wired"], stroke=RED)
     d.connect("gait", "b", "legs", "t", both=True)
     d.connect("arm", "b", "armact", "t", both=True)
@@ -301,10 +301,10 @@ def fig_system():
 def fig_electrical():
     d = Diagram(1180, 620, "Figure 2. Electrical power and bus diagram",
                 "Solid black = power. Dashed = data. Red = hard-wired safety loop that does not pass through software.")
-    d.box("dock", 40, 70, 150, 56, ["Dock contacts", "charger, 25.2 V"], fill="#F3F4F2")
-    d.box("batt", 230, 70, 190, 56, ["Battery pack", "6S Li-ion 22.2 V, 10 Ah"])
-    d.box("bms", 460, 70, 190, 56, ["BMS", "balance, OC, OT, UV cutoffs"])
-    d.box("cont", 820, 70, 190, 56, ["Main contactor", "switches the 24 V motor bus"], stroke=RED, stroke_w=1.8)
+    d.box("dock", 40, 70, 150, 56, ["Dock contacts", "Phase 2, 25.2 V"], fill="#F3F4F2")
+    d.box("batt", 230, 70, 190, 56, ["24 V source", "bench supply; 6S 5 Ah later"])
+    d.box("bms", 460, 70, 190, 56, ["Fuse + protection", "pack cutoffs with battery"])
+    d.box("cont", 820, 70, 190, 56, ["Main contactor", "switches the motor bus"], stroke=RED, stroke_w=1.8)
     d.box("estop", 1040, 56, 110, 44, ["E-stop button", "tail"], stroke=RED, size=11)
     d.box("mstop", 1040, 112, 110, 44, ["Safety MCU", "stop output"], stroke=RED, size=11)
     d.connect("dock", "r", "batt", "l", color=INK, width=2.2)
@@ -323,15 +323,15 @@ def fig_electrical():
 
     rail(40, 420, 262, "12 V RAIL")
     rail(460, 780, 262, "5 V RAIL")
-    rail(810, 1140, 262, "24 V MOTOR BUS")
+    rail(810, 1140, 262, "MOTOR BUS, 24 V")
     d.arrow([(245, 220), (245, 262)], color=INK, width=2.2, owners=("dc12",))
     d.arrow([(615, 220), (615, 262)], color=INK, width=2.2, owners=("dc5",))
     d.arrow([(915, 126), (915, 262)], color=INK, width=2.2, owners=("cont",))
-    d.box("jet", 40, 300, 210, 80, ["Raspberry Pi 5 8 GB", "SSD, up to 12 W", "(Jetson if loaned: 25 W)"])
-    d.box("rad", 270, 300, 150, 80, ["Wi-Fi", "on-board radio", "5G only if sponsored"])
+    d.box("jet", 40, 300, 210, 80, ["Jetson Orin Nano Super", "NVMe SSD, up to 25 W", "8 GB shared memory"])
+    d.box("rad", 270, 300, 150, 80, ["Wi-Fi", "M.2 card in dev kit", "5G only if sponsored"])
     d.box("mcu", 460, 300, 180, 80, ["Safety + RT MCU", "STM32G474 Nucleo", "3x CAN controllers"], stroke=RED)
     d.box("sens", 655, 300, 125, 80, ["IMU, ToF x4", "bumpers, LEDs", "SPI / I2C / GPIO"])
-    d.box("legdrv", 810, 300, 155, 80, ["Leg FOC drivers", "6x XDrive Mini", "2 axes, 40 A each"])
+    d.box("legdrv", 810, 300, 155, 80, ["12 driver boards", "12 joints (8 at first)", "brake resistors"])
     d.box("armdrv", 985, 300, 155, 80, ["Arm servo bridge", "CAN to servo bus", "6x STS3215, 12 V"])
     for key in ("jet", "rad", "mcu", "sens", "legdrv", "armdrv"):
         x, y, w, h = d.boxes[key]
@@ -341,7 +341,7 @@ def fig_electrical():
     d.route("jet", "b", "mcu", "b", [(218, 410), (490, 410)], fa=0.85, fb=0.17, dashed=True, both=True,
             label="UART / CAN: heartbeat + skill commands", lab_at=1, lab_dy=-6)
     d.parts.append(f'<path d="M 550,432 L 1062,432" stroke="{LINE}" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>')
-    d.note(806, 452, "2 CAN 2.0B BUSES, 1 Mbit/s, 6 LEG JOINTS EACH", anchor="middle")
+    d.note(806, 452, "2 CAN 2.0B BUSES FROM THE SAFETY MCU: LEFT LEGS, RIGHT LEGS, 6 DRIVER BOARDS EACH", anchor="middle")
     for key, fa in (("mcu", 0.5), ("legdrv", 0.55), ("armdrv", 0.5)):
         x, y, w, h = d.boxes[key]
         d.arrow([(x + w * fa, y + h), (x + w * fa, 432)], dashed=True, both=True, owners=(key,))
@@ -354,7 +354,7 @@ def fig_electrical():
     for key in ("oak", "micb", "spk"):
         x, y, w, h = d.boxes[key]
         d.arrow([(x + w / 2, y), (x + w / 2, 470)], dashed=True, owners=(key,))
-    d.note(40, 595, "Power budget, walking / idle: actuators 150 / 10 W, Pi 5 10 / 5 W, MCU + sensors 5 W, radio 3 W, total about 170 / 25 W. 10 Ah pack: ~45 min mixed use (PR-4).")
+    d.note(40, 595, "Power, walking / standing (estimate from simulated torque, to measure): leg joints 150 to 250 W / about 100 W, Jetson 25 W, MCU, sensors, radio 8 W. Phase 2 pack: 110 Wh.")
     d.save(os.path.join(HERE, "fig2-electrical-power.svg"))
 
 
@@ -363,14 +363,14 @@ def fig_electrical():
 # ---------------------------------------------------------------------------
 def fig_pipeline():
     d = Diagram(1180, 520, "Figure 3. Spoken-request data flow and latency budget",
-                "End of speech to spoken confirmation: under 3 s with the edge-node planner, 2 s with a Jetson (PR-11).")
+                "End of speech to spoken confirmation: under 2 s on the Jetson (PR-11). Per-stage targets in each block.")
     yA, yB = 90, 230
     d.box("mic", 30, yA, 110, 60, ["Mic array", "16 kHz, 4 ch"], fill="#F3F4F2")
     d.box("ww", 180, yA, 140, 60, ["Wake word", "openWakeWord"])
-    d.box("asr", 395, yA, 150, 60, ["ASR", "Whisper base, ~1 s"])
+    d.box("asr", 395, yA, 150, 60, ["ASR", "Whisper small, 0.7 s"])
     d.box("rag", 635, yA, 160, 60, ["Memory retrieval", "hybrid search, <200 ms"])
     d.box("ctx", 830, 84, 160, 72, ["Context assembly", "rules, skill menu, speaker", "preferences, memories, map"])
-    d.box("llm", 1015, 84, 145, 72, ["LLM planner", "edge 7B / local 1.5B", "one skill call (JSON)"])
+    d.box("llm", 1015, 84, 145, 72, ["Local LLM", "3B Q4, 1st token <0.5 s", "one skill call (JSON)"])
     d.box("cam", 30, yB, 110, 60, ["OAK-D Lite", "RGB 10 fps"], fill="#F3F4F2")
     d.box("face", 180, yB, 140, 60, ["Face ID", "on OAK-D, <100 ms"])
     d.box("voice", 395, yB, 150, 60, ["Speaker ID", "ECAPA-TDNN, 300 ms"])
@@ -514,7 +514,7 @@ def fig_memory():
     d.connect("wr", "l", "sql", "r", "rows", fa=0.3, fb=0.65, elbow="mid-h", lab_at=1, lab_dx=16, lab_dy=4)
     d.connect("wr", "l", "vec", "r", "embed + insert", fa=0.8, fb=0.4, elbow="mid-h", lab_at=1, lab_dx=50, lab_dy=4)
     d.connect("con", "l", "vec", "r", fa=0.5, fb=0.75, elbow="mid-h", dashed=True)
-    d.box("llm", 40, 420, 320, 60, ["LLM planner", "edge node 7B, or local 1.5B fallback"])
+    d.box("llm", 40, 420, 320, 60, ["Local LLM, 3B, on the Jetson", "returns one skill call"])
     d.box("exe", 430, 420, 320, 60, ["Skill executor", "validates, runs, records outcome"])
     d.box("usr", 820, 420, 320, 60, ["Transcript", "requests, confirmations, corrections"])
     d.connect("ctx", "b", "llm", "t", "context", fa=0.5, fb=0.5, lab_dx=30, lab_dy=4)
@@ -530,25 +530,25 @@ def fig_memory():
 # Figure 7: Leg actuator unit
 # ---------------------------------------------------------------------------
 def fig_actuator():
-    d = Diagram(1060, 370, "Figure 7. Leg joint, DIY quasi-direct-drive (budget baseline)",
-                "Target per joint: 0.65 kg, 20 N·m peak, 400+ Hz torque control over CAN 2.0B, about USD 90. Twelve per robot.")
-    d.box("bus", 30, 110, 130, 56, ["24 V motor bus", "+ CAN 2.0B"], fill="#F3F4F2")
-    d.box("drv", 190, 100, 200, 76, ["FOC driver", "1 axis of an MKS XDrive Mini", "about USD 17 per joint"])
-    d.box("mot", 450, 100, 190, 76, ["Brushless outrunner", "8308 KV90, about USD 45", "or a free salvaged 6374"])
-    d.box("gear", 680, 100, 180, 76, ["Planetary 8:1", "printed Nylon-CF ring", "steel sun shaft, bearings"])
-    d.box("out", 900, 100, 140, 76, ["Output", "hip joint, or", "1.5:1 belt to knee"])
-    d.box("enc", 680, 230, 180, 56, ["Output encoder", "14-bit magnetic"])
-    d.box("tmp", 450, 230, 190, 56, ["Thermistor + Halls", "thermal limit, commutation"])
+    d = Diagram(1060, 400, "Figure 7. Leg joint built by the team: a capstan (rope) drive",
+                "Per joint: about USD 95 in parts; 25.4 N·m peak designed at hip and knee, 14.5 at abduction (to be measured in December). Twelve per robot.")
+    d.box("bus", 30, 110, 130, 56, ["Motor bus 24 V", "+ CAN 2.0B"], fill="#F3F4F2")
+    d.band(190, 80, 560, 120, "ONE JOINT  ·  ONE DRIVER BOARD BEHIND EVERY MOTOR", BAND_GRAY)
+    d.box("drv", 210, 110, 160, 70, ["FOC driver board", "MKS XDrive Mini", "ODrive 0.5.1 firmware"])
+    d.box("mot", 400, 110, 150, 70, ["Brushless outrunner", "TYI 5008, rewound", "by hand to 90 KV"])
+    d.box("gear", 580, 110, 150, 70, ["Rope drive, no gears", "21:1 hip and knee", "12:1 abduction"])
+    d.box("out", 790, 100, 240, 90, ["Printed drum sector", "abduction: turns the carriage", "hip: thigh; knee: rod to the shank"])
+    d.box("mnt", 790, 230, 240, 60, ["Inside the body", "hip + knee motors in a carriage", "abduction motors in the core"], size=11)
+    d.box("rod", 400, 230, 330, 60, ["Knee rod beside the thigh", "knee motor at the hip drives the shank", "through a rod, so the shank stays light"], size=11)
     d.connect("bus", "r", "drv", "l")
-    d.connect("drv", "r", "mot", "l", "3-phase")
+    d.connect("drv", "r", "mot", "l", both=True)
     d.connect("mot", "r", "gear", "l")
-    d.connect("gear", "r", "out", "l")
-    d.route("out", "b", "enc", "r", [(970, 258)], fa=0.5, fb=0.5, label="shaft", lab_at=0, lab_dx=24, lab_dy=4)
-    d.route("enc", "b", "drv", "b", [(770, 310), (290, 310)], fa=0.5, fb=0.5, label="position feedback", lab_at=1, lab_dy=14)
-    d.route("tmp", "b", "drv", "b", [(545, 300), (330, 300)], fa=0.5, fb=0.7)
-    d.connect("mot", "b", "tmp", "t")
-    d.note(30, 338, "Single-leg rig (Fall): measure peak and continuous torque, backdrive friction, bandwidth and temperature rise;")
-    d.note(30, 352, "compare with one purchased QDD reference actuator (AK60-6 class) before committing to twelve.")
+    d.connect("gear", "r", "out", "l", "rope")
+    d.connect("out", "b", "mnt", "t", fa=0.5, fb=0.5)
+    d.route("out", "b", "rod", "t", [(850, 215), (565, 215)], fa=0.25, fb=0.5, label="knee output", lab_at=1, lab_dy=-6)
+    d.note(30, 338, "Bench test with the first joint (Dec): peak and continuous torque, backdrive friction, bandwidth, temperature after 10 min of holding.")
+    d.note(30, 352, "The other seven joints are ordered only after it passes. Rope: 1 mm Dyneema DM20 (low creep), tensioned at both ends of each sector.")
+    d.note(30, 380, "First phase: hip pitch and knee on four legs, abduction joints held still. Drawing: cad/capstan_dog.py. Loads: sim/capstan.")
     d.save(os.path.join(HERE, "fig7-leg-actuator.svg"))
 
 

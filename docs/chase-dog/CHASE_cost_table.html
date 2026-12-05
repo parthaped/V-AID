@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CHASE cost table</title>
+<style>
+@page { size: Letter; margin: 12mm 15mm 11mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #23262B; font-size: 9.2pt; line-height: 1.26; margin: 0; }
+h1 { font-size: 19pt; font-weight: 600; margin: 0 0 2pt 0; }
+h2 { font-size: 11pt; margin: 9pt 0 4pt 0; }
+p { margin: 0 0 5pt 0; }
+.sub { color: #5F6670; font-size: 9.6pt; margin-bottom: 9pt; }
+.cards { display: flex; gap: 7pt; margin: 8pt 0 4pt 0; }
+.card { flex: 1; background: #F2F3F5; border-radius: 6pt; padding: 5pt 9pt; }
+.card .big { font-size: 16pt; font-weight: 700; }
+.card .lab { font-size: 8.4pt; color: #5F6670; }
+.card.short { background: #FBE9ED; }
+.card.short .big { color: #CC0033; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 8.2pt; color: #5F6670; text-align: left; font-weight: 600; padding: 3pt 5pt; border-bottom: 1.2pt solid #23262B; }
+td { padding: 1.7pt 5pt; border-bottom: 0.6pt solid #D5D8DD; vertical-align: top; }
+td span { color: #5F6670; font-size: 8pt; }
+td b { font-weight: 600; }
+.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c { text-align: center; white-space: nowrap; }
+th.n { text-align: right; } th.c { text-align: center; }
+.b { font-size: 8.2pt; color: #5F6670; }
+tr.sec td { background: #F2F3F5; font-weight: 700; border-bottom: 0.6pt solid #9AA1AB; padding-top: 2.6pt; padding-bottom: 2.6pt; }
+tr.tot td { font-weight: 700; border-top: 1.2pt solid #23262B; border-bottom: none; font-size: 10.5pt; padding-top: 4pt; }
+tr { break-inside: avoid; }
+ul { margin: 0; padding-left: 13pt; }
+li { margin-bottom: 1.6pt; }
+.two { display: flex; gap: 16pt; }
+.two > div { flex: 1; }
+.foot { color: #5F6670; font-size: 8pt; margin-top: 5pt; }
+</style></head><body>
+<h1>CHASE: what it costs to build</h1>
+<div class="sub">The rope-drive robot dog as it is drawn now: fifth draft, all four knees pointing back, twelve joints, SO-101 arm. Team <span style="white-space:nowrap">SP27-26</span>.
+Prices in US dollars as found between 29 November and 3 December 2026. Nothing has been ordered.</div>
+
+<h2>Everything to buy</h2>
+<table>
+<tr><th style="width:44%">Item</th><th class="c">Qty</th><th class="n">Each</th><th class="n">Total</th><th class="n">Phase 1</th><th class="n">Phase 2</th><th class="c">Price is</th></tr>
+<tr class="sec"><td colspan="3">Leg joints: 12 rope drives (8 in Phase 1, the 4 abduction joints in Phase 2)</td><td class="n">728.88</td><td class="n">490.92</td><td class="n">237.96</td><td></td></tr>
+<tr><td><b>Motor: TYI 5008 hobby outrunner</b><br><span>335 KV as sold; the team rewinds each by hand to 90 KV</span></td><td class="c">12</td><td class="n">18.50</td><td class="n">222.00</td><td class="n">148.00</td><td class="n">74.00</td><td class="c b">listed</td></tr>
+<tr><td><b>Magnet wire for the rewinding</b><br><span>enough for all twelve motors</span></td><td class="c">1 lot</td><td class="n">15.00</td><td class="n">15.00</td><td class="n">15.00</td><td class="n"></td><td class="c b">estimate</td></tr>
+<tr><td><b>Driver: MKS XDrive Mini</b><br><span>one behind every motor; the angle sensor is on the board</span></td><td class="c">12</td><td class="n">40.99</td><td class="n">491.88</td><td class="n">327.92</td><td class="n">163.96</td><td class="c b">listed</td></tr>
+<tr class="sec"><td colspan="3">Leg hardware for four legs (bought parts of the rope drives)</td><td class="n">418.95</td><td class="n">295.62</td><td class="n">123.33</td><td></td></tr>
+<tr><td><b>Thin bearings 30 x 42 x 7 mm</b><br><span>the abduction, hip and knee-sector axes</span></td><td class="c">28</td><td class="n"></td><td class="n">86.68</td><td class="n">57.79</td><td class="n">28.89</td><td class="c b">listed</td></tr>
+<tr><td><b>Small bearings 3 x 10 x 4 mm</b><br><span>rollers that guide the rope on to each motor drum</span></td><td class="c">48</td><td class="n"></td><td class="n">77.88</td><td class="n">51.92</td><td class="n">25.96</td><td class="c b">listed</td></tr>
+<tr><td><b>Screws, nuts and standoffs</b><br><span>one set a joint</span></td><td class="c">12 sets</td><td class="n"></td><td class="n">70.80</td><td class="n">47.20</td><td class="n">23.60</td><td class="c b">listed</td></tr>
+<tr><td><b>Bearings 6 x 19 x 6 mm</b><br><span>the far end of each motor drum</span></td><td class="c">12</td><td class="n"></td><td class="n">12.00</td><td class="n">8.00</td><td class="n">4.00</td><td class="c b">estimate</td></tr>
+<tr><td><b>Knee bearings</b><br><span>two a knee</span></td><td class="c">8</td><td class="n"></td><td class="n">8.00</td><td class="n">5.33</td><td class="n">2.67</td><td class="c b">estimate</td></tr>
+<tr><td><b>Knee rods and their pins</b><br><span>aluminium flat bar from the knee sector to the shank</span></td><td class="c">4 sets</td><td class="n"></td><td class="n">12.00</td><td class="n">8.00</td><td class="n">4.00</td><td class="c b">estimate</td></tr>
+<tr><td><b>Steel bushes for the rod pins</b><br><span>so the pins do not wear the plastic</span></td><td class="c">8</td><td class="n"></td><td class="n">6.00</td><td class="n">4.00</td><td class="n">2.00</td><td class="c b">estimate</td></tr>
+<tr><td><b>Hardened steel pins through the motor drums</b><br><span>carry the rope's pull across each printed drum</span></td><td class="c">12</td><td class="n"></td><td class="n">12.00</td><td class="n">8.00</td><td class="n">4.00</td><td class="c b">estimate</td></tr>
+<tr><td><b>Carriage standoffs</b><br><span>tie each leg's motor carriage together</span></td><td class="c">12</td><td class="n"></td><td class="n">12.00</td><td class="n">8.00</td><td class="n">4.00</td><td class="c b">estimate</td></tr>
+<tr><td><b>Knee helper springs</b><br><span>one steel spring, its cord and two pins a leg</span></td><td class="c">4 sets</td><td class="n"></td><td class="n">28.00</td><td class="n">18.67</td><td class="n">9.33</td><td class="c b">estimate</td></tr>
+<tr><td><b>Left over from buying whole packs</b><br><span>bearings and screws come in packs larger than the count</span></td><td class="c"></td><td class="n"></td><td class="n">44.64</td><td class="n">29.76</td><td class="n">14.88</td><td class="c b">estimate</td></tr>
+<tr><td><b>Rope: Mastrant-M 1 mm, Dyneema DM20</b><br><span>low-creep rope, one 100 m spool for every joint and spares</span></td><td class="c">1 spool</td><td class="n">48.95</td><td class="n">48.95</td><td class="n">48.95</td><td class="n"></td><td class="c b">listed</td></tr>
+<tr class="sec"><td colspan="3">Printed structure</td><td class="n">151.63</td><td class="n">151.63</td><td class="n"></td><td></td></tr>
+<tr><td><b>PLA filament</b><br><span>four legs with their drums and sectors 5.4 kg, body 1.8 kg</span></td><td class="c">7.2 kg</td><td class="n">16.22</td><td class="n">116.63</td><td class="n">116.63</td><td class="n"></td><td class="c b">listed</td></tr>
+<tr><td><b>Inserts, body fasteners, tie rods, silicone</b><br><span>heat-set inserts, two aluminium tie rods, a kit to cast the feet</span></td><td class="c">1 lot</td><td class="n">35.00</td><td class="n">35.00</td><td class="n">35.00</td><td class="n"></td><td class="c b">estimate</td></tr>
+<tr class="sec"><td colspan="3">Arm (SO-101 pattern, links printed)</td><td class="n">130.00</td><td class="n">130.00</td><td class="n"></td><td></td></tr>
+<tr><td><b>Bus servo, Feetech STS3215 class, 12 V</b><br><span>six joints of the arm and gripper; multi-pack price</span></td><td class="c">6</td><td class="n">20.00</td><td class="n">120.00</td><td class="n">120.00</td><td class="n"></td><td class="c b">listed</td></tr>
+<tr><td><b>Servo bus adapter and mounting hardware</b></td><td class="c">1</td><td class="n">10.00</td><td class="n">10.00</td><td class="n">10.00</td><td class="n"></td><td class="c b">estimate</td></tr>
+<tr class="sec"><td colspan="3">Control, power and safety</td><td class="n">195.00</td><td class="n">70.00</td><td class="n">125.00</td><td></td></tr>
+<tr><td><b>Safety controller: STM32 Nucleo, 2 CAN transceivers</b><br><span>owns the limits, the emergency stop and the watchdog</span></td><td class="c">1 set</td><td class="n">30.00</td><td class="n">30.00</td><td class="n">30.00</td><td class="n"></td><td class="c b">estimate</td></tr>
+<tr><td><b>E-stop, fuse, power distribution, converters, wiring</b><br><span>12 V and 5 V; Phase 1 runs from a lab bench supply on a tether</span></td><td class="c">1 lot</td><td class="n">40.00</td><td class="n">40.00</td><td class="n">40.00</td><td class="n"></td><td class="c b">estimate</td></tr>
+<tr><td><b>Battery: 6S 5 Ah lithium pack, charger, fuse, alarm</b><br><span>takes the robot off the tether</span></td><td class="c">1 set</td><td class="n">110.00</td><td class="n">110.00</td><td class="n"></td><td class="n">110.00</td><td class="c b">estimate</td></tr>
+<tr><td><b>Charging dock contacts and wiring</b></td><td class="c">1 lot</td><td class="n">15.00</td><td class="n">15.00</td><td class="n"></td><td class="n">15.00</td><td class="c b">estimate</td></tr>
+<tr class="sec"><td colspan="3">Shipping and sales tax</td><td class="n">50.00</td><td class="n">50.00</td><td class="n"></td><td></td></tr>
+<tr><td><b>Shipping and New Jersey sales tax</b><br><span>on parts bought personally; department orders are tax exempt</span></td><td class="c"></td><td class="n"></td><td class="n">50.00</td><td class="n">50.00</td><td class="n"></td><td class="c b">estimate</td></tr>
+<tr class="tot"><td colspan="3">Total to buy</td><td class="n">1,674.46</td><td class="n">1,188.17</td><td class="n">486.29</td><td></td></tr>
+</table>
+<p class="foot">"Listed": a price read from a shop page or from a published parts list. "Estimate": our own figure, not yet looked up.
+$ 1,235 of the $ 1,674 is listed, the rest is estimated. Leg hardware is split two thirds to Phase 1 (hip and knee) and one third to Phase 2 (abduction).</p>
+
+<div class="two">
+<div>
+<h2>Already owned or on loan: no cash</h2>
+<table>
+<tr><th>Item</th><th class="n">Worth</th></tr>
+<tr><td><b>Jetson Orin Nano Super with SSD</b><br><span>the robot's computer; loan requested</span></td><td class="n">275</td></tr>
+<tr><td><b>OAK-D Lite depth camera</b><br><span>finds people and objects; owned</span></td><td class="n">149</td></tr>
+<tr><td><b>Microphone and speaker</b><br><span>owned</span></td><td class="n">25</td></tr>
+<tr><td><b>Printer, test cart, bench supplies, GPU time</b><br><span>the team's, the lab's or the university's; software is open source</span></td><td class="n">0</td></tr>
+<tr class="tot"><td>Total</td><td class="n">449</td></tr>
+</table>
+</div>
+<div>
+<h2>Not in the total</h2>
+<ul>
+<li><b>Contingency: none.</b> Nothing is set aside for a part that fails or a price that rises.</li>
+<li><b>Rewinding by hand:</b> the hours for twelve motors, a winding jig, motors spoiled while learning.</li>
+<li><b>Spares:</b> no spare motor or driver board (about $ 59 for one of each).</li>
+<li><b>Import duty</b> on marketplace parts: can add 20 to 30 percent to those lines.</li>
+<li><b>The kit to cast the silicone feet</b> is not priced yet; it sits inside the $ 35 lot.</li>
+<li><b>A battery management system:</b> the Phase 2 line is a hobby pack with a balance charger, fuse and alarm.</li>
+</ul>
+</div>
+</div>
+
+<h2>Where it stands</h2>
+<ul>
+<li><b>Phase 1 is $ 188 over the $ 1,000 in hand</b>, not settled. Options: move the arm ($ 130) to Phase 2, or ask for more seed money in February.</li>
+<li><b>Phase 2 ($ 486) has no money yet:</b> the seed-money request due the third week of February. Without it the Expo robot walks on eight joints, tethered.</li>
+<li><b>Least certain lines:</b> the leg hardware, priced from the parts list of the rope-drive test stand this design started from, not yet from quotes for our own drawing.</li>
+<li><b>The motor price depends on the rewind working.</b> If the hand-rewound $ 18.50 motor falls short on the bench, the motor we priced before it is $ 82.69 each.</li>
+</ul>
+</body></html>

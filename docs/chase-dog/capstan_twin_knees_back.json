@@ -1,0 +1,490 @@
+{
+ "method": "MuJoCo, 9.81 m/s2, kp 150 / kd 5 at each motor's output with torque clipped to each motor's peak, arm stowed; masses as drawn with a 10 percent margin. Capstan dog: torques are per motor (abduction, hip motor, knee motor); its knee motor turns hip + knee",
+ "not_tested": "walking, turning and pushes: those are capstan_real.py's, on the trained gait",
+ "capstan": {
+  "measured": {
+   "mass_kg": 17.06,
+   "moving_leg_links_kg": 10.13,
+   "hip_axis_above_floor_mm": 441,
+   "belly_above_floor_mm": 327,
+   "centre_of_mass_above_floor_mm": 446,
+   "centre_of_mass_ahead_of_the_middle_of_the_feet_mm": 4.6,
+   "track_mm": 339,
+   "wheelbase_mm": 543,
+   "tips_sideways_at_deg": 20.8,
+   "tips_forward_or_back_at_deg": 30.9,
+   "length_mm": 1035,
+   "width_mm": 401,
+   "height_without_arm_mm": 578,
+   "inertia_each_motor_turns_kgm2": {
+    "collar": 0.0726,
+    "hip": 0.0508,
+    "knee": 0.0391
+   },
+   "peak_torque_Nm": {
+    "collar": 14.5,
+    "hip": 25.4,
+    "knee": 25.4
+   },
+   "peak_acceleration_of_a_free_leg_rad_s2": {
+    "collar": 200,
+    "hip": 500,
+    "knee": 649
+   }
+  },
+  "expected_continuous_torque_Nm": {
+   "collar": 5.1,
+   "hip": 9.0,
+   "knee": 9.0
+  },
+  "cases": {
+   "standing": {
+    "payload_kg": 0.0,
+    "weight_N": 167.4,
+    "sag_mm": 2.3,
+    "max_tilt_deg": 0.12,
+    "upright": true,
+    "holding_torque_Nm": [
+     0.11,
+     0.92,
+     1.38
+    ],
+    "peak_torque_Nm": [
+     0.19,
+     4.13,
+     4.37
+    ],
+    "share_of_peak": [
+     0.007,
+     0.036,
+     0.054
+    ]
+   },
+   "with_5_kg": {
+    "payload_kg": 5.0,
+    "weight_N": 216.4,
+    "sag_mm": 5.8,
+    "max_tilt_deg": 0.25,
+    "upright": true,
+    "holding_torque_Nm": [
+     0.14,
+     2.72,
+     3.19
+    ],
+    "peak_torque_Nm": [
+     0.2,
+     4.98,
+     5.05
+    ],
+    "share_of_peak": [
+     0.009,
+     0.107,
+     0.125
+    ]
+   },
+   "with_its_own_weight_again": {
+    "payload_kg": 17.06,
+    "weight_N": 334.7,
+    "sag_mm": 15.1,
+    "max_tilt_deg": 0.66,
+    "upright": true,
+    "holding_torque_Nm": [
+     0.21,
+     7.32,
+     7.79
+    ],
+    "peak_torque_Nm": [
+     0.24,
+     12.71,
+     12.47
+    ],
+    "share_of_peak": [
+     0.014,
+     0.288,
+     0.307
+    ]
+   },
+   "dropped_50_mm": {
+    "height_mm": 50.0,
+    "peak_torque_Nm": [
+     0.19,
+     16.6,
+     12.02
+    ],
+    "deepest_sag_mm": 13.8,
+    "max_tilt_deg": 0.46,
+    "upright": true,
+    "share_of_time_at_a_torque_limit": 0.0
+   },
+   "knee_holding_torque_over_expected_continuous": 0.153,
+   "hip_holding_torque_over_expected_continuous": 0.102,
+   "shifted_15_deg": {
+    "payload_kg": 0.0,
+    "weight_N": 167.4,
+    "sag_mm": 12.9,
+    "max_tilt_deg": 4.51,
+    "upright": true,
+    "holding_torque_Nm": [
+     3.77,
+     2.74,
+     2.8
+    ],
+    "peak_torque_Nm": [
+     11.27,
+     9.53,
+     8.97
+    ],
+    "share_of_peak": [
+     0.26,
+     0.108,
+     0.11
+    ],
+    "busiest_leg_holds_Nm": [
+     6.08,
+     3.68,
+     4.16
+    ],
+    "abduction_share_of_peak": 0.419,
+    "body_slid_sideways_mm": 12.8
+   },
+   "spread_15_deg": {
+    "payload_kg": 0.0,
+    "weight_N": 167.4,
+    "sag_mm": 3.6,
+    "max_tilt_deg": 0.14,
+    "upright": true,
+    "holding_torque_Nm": [
+     0.66,
+     1.24,
+     1.69
+    ],
+    "peak_torque_Nm": [
+     0.71,
+     4.12,
+     4.37
+    ],
+    "share_of_peak": [
+     0.046,
+     0.049,
+     0.066
+    ],
+    "busiest_leg_holds_Nm": [
+     0.69,
+     1.34,
+     1.76
+    ],
+    "abduction_share_of_peak": 0.048,
+    "body_slid_sideways_mm": 0.0
+   },
+   "shifted_15_deg_with_its_own_weight_again": {
+    "payload_kg": 17.06,
+    "weight_N": 334.7,
+    "sag_mm": 238.1,
+    "max_tilt_deg": 145.0,
+    "upright": false,
+    "holding_torque_Nm": [
+     0.96,
+     3.55,
+     3.91
+    ],
+    "peak_torque_Nm": [
+     14.5,
+     22.82,
+     21.88
+    ],
+    "share_of_peak": [
+     0.066,
+     0.14,
+     0.154
+    ],
+    "busiest_leg_holds_Nm": [
+     1.91,
+     3.57,
+     3.91
+    ],
+    "abduction_share_of_peak": 0.132,
+    "body_slid_sideways_mm": -711.0
+   },
+   "trot_on_the_spot": {
+    "sideways_deg": 0.0,
+    "steps": 16,
+    "step_time_s": 0.25,
+    "foot_lift_mm": 40.0,
+    "hip_axis_height_mm": 413,
+    "went_sideways_mm": 2,
+    "sideways_speed_m_s": 0.0,
+    "drifted_fore_aft_mm": -94,
+    "max_tilt_deg": 0.78,
+    "upright": true,
+    "peak_torque_Nm": [
+     5.17,
+     13.28,
+     13.94
+    ],
+    "rms_torque_Nm": [
+     2.26,
+     7.02,
+     7.29
+    ],
+    "rms_over_expected_continuous": [
+     0.44,
+     0.782,
+     0.812
+    ],
+    "share_of_time_at_a_torque_limit": 0.0
+   },
+   "side_step_trot": {
+    "sideways_deg": 8.0,
+    "steps": 16,
+    "step_time_s": 0.25,
+    "foot_lift_mm": 40.0,
+    "hip_axis_height_mm": 413,
+    "went_sideways_mm": 373,
+    "sideways_speed_m_s": 0.093,
+    "drifted_fore_aft_mm": -117,
+    "max_tilt_deg": 2.24,
+    "upright": true,
+    "peak_torque_Nm": [
+     14.5,
+     15.04,
+     13.56
+    ],
+    "rms_torque_Nm": [
+     8.49,
+     6.35,
+     7.43
+    ],
+    "rms_over_expected_continuous": [
+     1.655,
+     0.708,
+     0.828
+    ],
+    "share_of_time_at_a_torque_limit": 0.318
+   },
+   "side_step_trot_wide": {
+    "sideways_deg": 14.0,
+    "steps": 16,
+    "step_time_s": 0.25,
+    "foot_lift_mm": 40.0,
+    "hip_axis_height_mm": 413,
+    "went_sideways_mm": 527,
+    "sideways_speed_m_s": 0.132,
+    "drifted_fore_aft_mm": -84,
+    "max_tilt_deg": 12.19,
+    "upright": true,
+    "peak_torque_Nm": [
+     14.5,
+     22.23,
+     25.4
+    ],
+    "rms_torque_Nm": [
+     10.08,
+     7.48,
+     8.86
+    ],
+    "rms_over_expected_continuous": [
+     1.964,
+     0.833,
+     0.986
+    ],
+    "share_of_time_at_a_torque_limit": 0.655
+   },
+   "getting_up_from_a_crouch": {
+    "payload_kg": 0.0,
+    "reached_mm": 438.7,
+    "standing_height_mm": 441.0,
+    "up": true,
+    "max_tilt_deg": 0.22,
+    "peak_torque_Nm": [
+     0.88,
+     5.07,
+     5.83
+    ],
+    "share_of_time_at_a_torque_limit": 0.0
+   },
+   "heaviest_load_it_gets_up_with_kg": 28.4
+  }
+ },
+ "motors": {
+  "drawn": {
+   "name": "TYI 5008 rewound to 90 KV",
+   "usd": 18.5,
+   "peak_Nm": 1.274,
+   "cont_Nm": 0.45,
+   "mass_g": 160.0,
+   "rotor_J": 5e-05,
+   "d_mm": 58.3,
+   "h_mm": 38.2
+  }
+ },
+ "capstan_weaker_rewind": {
+  "motor": "TYI 5008 rewound to 90 KV, four fifths of the measured torque",
+  "ratio": {
+   "collar": 12.0,
+   "hip": 21.0,
+   "knee": 21.0
+  },
+  "mass_kg": 17.06,
+  "peak_torque_Nm": [
+   11.6,
+   20.3,
+   20.3
+  ],
+  "expected_continuous_torque_Nm": [
+   4.1,
+   7.2,
+   7.2
+  ],
+  "no_load_speed_rad_s": null,
+  "cases": {
+   "standing": {
+    "payload_kg": 0.0,
+    "weight_N": 167.4,
+    "sag_mm": 2.3,
+    "max_tilt_deg": 0.12,
+    "upright": true,
+    "holding_torque_Nm": [
+     0.11,
+     0.92,
+     1.38
+    ],
+    "peak_torque_Nm": [
+     0.19,
+     4.13,
+     4.37
+    ],
+    "share_of_peak": [
+     0.009,
+     0.045,
+     0.068
+    ]
+   },
+   "with_5_kg": {
+    "payload_kg": 5.0,
+    "weight_N": 216.4,
+    "sag_mm": 5.8,
+    "max_tilt_deg": 0.25,
+    "upright": true,
+    "holding_torque_Nm": [
+     0.14,
+     2.72,
+     3.19
+    ],
+    "peak_torque_Nm": [
+     0.2,
+     4.98,
+     5.05
+    ],
+    "share_of_peak": [
+     0.012,
+     0.134,
+     0.157
+    ]
+   },
+   "with_its_own_weight_again": {
+    "payload_kg": 17.06,
+    "weight_N": 334.7,
+    "sag_mm": 15.1,
+    "max_tilt_deg": 0.66,
+    "upright": true,
+    "holding_torque_Nm": [
+     0.21,
+     7.32,
+     7.79
+    ],
+    "peak_torque_Nm": [
+     0.24,
+     12.71,
+     12.47
+    ],
+    "share_of_peak": [
+     0.018,
+     0.36,
+     0.383
+    ]
+   },
+   "dropped_50_mm": {
+    "height_mm": 50.0,
+    "peak_torque_Nm": [
+     0.19,
+     16.6,
+     12.02
+    ],
+    "deepest_sag_mm": 13.8,
+    "max_tilt_deg": 0.46,
+    "upright": true,
+    "share_of_time_at_a_torque_limit": 0.0
+   },
+   "getting_up_from_a_crouch": {
+    "payload_kg": 0.0,
+    "reached_mm": 438.7,
+    "standing_height_mm": 441.0,
+    "up": true,
+    "max_tilt_deg": 0.22,
+    "peak_torque_Nm": [
+     0.88,
+     5.07,
+     5.83
+    ],
+    "share_of_time_at_a_torque_limit": 0.0
+   },
+   "trot_on_the_spot": {
+    "sideways_deg": 0.0,
+    "steps": 16,
+    "step_time_s": 0.25,
+    "foot_lift_mm": 40.0,
+    "hip_axis_height_mm": 413,
+    "went_sideways_mm": 2,
+    "sideways_speed_m_s": 0.0,
+    "drifted_fore_aft_mm": -94,
+    "max_tilt_deg": 0.78,
+    "upright": true,
+    "peak_torque_Nm": [
+     5.17,
+     13.28,
+     13.94
+    ],
+    "rms_torque_Nm": [
+     2.26,
+     7.02,
+     7.29
+    ],
+    "rms_over_expected_continuous": [
+     0.55,
+     0.978,
+     1.015
+    ],
+    "share_of_time_at_a_torque_limit": 0.0
+   },
+   "side_step_trot": {
+    "sideways_deg": 8.0,
+    "steps": 16,
+    "step_time_s": 0.25,
+    "foot_lift_mm": 40.0,
+    "hip_axis_height_mm": 413,
+    "went_sideways_mm": 373,
+    "sideways_speed_m_s": 0.093,
+    "drifted_fore_aft_mm": -115,
+    "max_tilt_deg": 2.31,
+    "upright": true,
+    "peak_torque_Nm": [
+     11.62,
+     15.11,
+     14.28
+    ],
+    "rms_torque_Nm": [
+     7.57,
+     6.37,
+     7.43
+    ],
+    "rms_over_expected_continuous": [
+     1.844,
+     0.887,
+     1.035
+    ],
+    "share_of_time_at_a_torque_limit": 0.424
+   }
+  }
+ },
+ "knees": "back"
+}

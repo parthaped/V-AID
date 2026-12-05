@@ -1,0 +1,312 @@
+{
+ "inputs": {
+  "motor": "Eaglepower LA8308 KV90",
+  "kt_Nm_per_A": 0.0919,
+  "motor_peak_torque_Nm": 2.083,
+  "motor_peak_current_A": 22.7,
+  "rope": "Dyneema DM20, 2 mm",
+  "rope_breaking_load_N": {
+   "low": 4000,
+   "high": 5663
+  },
+  "friction": 0.08,
+  "wraps": 4,
+  "efficiency": {
+   "capstan_assumed": 0.95,
+   "planetary_rev_a": 0.86
+  }
+ },
+ "ratio_table": [
+  {
+   "ratio": 8.0,
+   "large_drum_groove_mm": 126.0,
+   "ratio_if_rope_ignored": 9.0,
+   "wrong_ratio_from_groove_sizes": 7.125
+  },
+  {
+   "ratio": 10.0,
+   "large_drum_groove_mm": 158.0,
+   "ratio_if_rope_ignored": 11.286,
+   "wrong_ratio_from_groove_sizes": 8.875
+  },
+  {
+   "ratio": 12.0,
+   "large_drum_groove_mm": 190.0,
+   "ratio_if_rope_ignored": 13.571,
+   "wrong_ratio_from_groove_sizes": 10.625
+  }
+ ],
+ "joints": {
+  "collar": {
+   "joint": "collar",
+   "ratio": 8.0,
+   "range_deg": 90.0,
+   "small_drum_groove_mm": 14.0,
+   "large_drum_groove_mm": 126.0,
+   "large_drum_radius_mm": 63.0,
+   "ratio_if_rope_ignored": 9.0,
+   "ratio_if_drums_sized_without_rope": 7.125,
+   "output_peak_torque_Nm": 15.8,
+   "output_no_load_speed_rad_s": 28.3,
+   "rope_force_at_peak_N": 260,
+   "wraps_on_motor_drum": 4,
+   "preload_N": 170,
+   "tight_side_N": 301,
+   "strength_over_load": {
+    "low": 13.3,
+    "high": 18.8
+   },
+   "share_of_breaking_load": 0.075,
+   "within_low_creep_share": true,
+   "load_on_motor_drum_bearings_N": 341,
+   "motor_turns_over_range": 2.0,
+   "motor_drum_length_mm": 24.5,
+   "centre_distance_mm": 78.0,
+   "rope_stretch_at_peak_mm": 0.118,
+   "output_give_at_peak_deg": 0.105,
+   "thickness_mm": 61.0,
+   "footprint_mm": [
+    188,
+    94
+   ],
+   "large_drum_arc_deg": 140.0,
+   "printed_g": {
+    "large_drum": 62,
+    "small_drum": 7,
+    "frame": 112,
+    "tensioner": 8
+   },
+   "mass_g": 677,
+   "printed_pieces": 4
+  },
+  "hip": {
+   "joint": "hip",
+   "ratio": 8.0,
+   "range_deg": 120.0,
+   "small_drum_groove_mm": 14.0,
+   "large_drum_groove_mm": 126.0,
+   "large_drum_radius_mm": 63.0,
+   "ratio_if_rope_ignored": 9.0,
+   "ratio_if_drums_sized_without_rope": 7.125,
+   "output_peak_torque_Nm": 15.8,
+   "output_no_load_speed_rad_s": 28.3,
+   "rope_force_at_peak_N": 260,
+   "wraps_on_motor_drum": 4,
+   "preload_N": 170,
+   "tight_side_N": 301,
+   "strength_over_load": {
+    "low": 13.3,
+    "high": 18.8
+   },
+   "share_of_breaking_load": 0.075,
+   "within_low_creep_share": true,
+   "load_on_motor_drum_bearings_N": 341,
+   "motor_turns_over_range": 2.67,
+   "motor_drum_length_mm": 26.8,
+   "centre_distance_mm": 78.0,
+   "rope_stretch_at_peak_mm": 0.118,
+   "output_give_at_peak_deg": 0.105,
+   "thickness_mm": 63.3,
+   "footprint_mm": [
+    188,
+    94
+   ],
+   "large_drum_arc_deg": 170.0,
+   "printed_g": {
+    "large_drum": 81,
+    "small_drum": 8,
+    "frame": 112,
+    "tensioner": 8
+   },
+   "mass_g": 697,
+   "printed_pieces": 4
+  },
+  "knee": {
+   "joint": "knee",
+   "ratio": 12.0,
+   "range_deg": 120.0,
+   "small_drum_groove_mm": 14.0,
+   "large_drum_groove_mm": 190.0,
+   "large_drum_radius_mm": 95.0,
+   "ratio_if_rope_ignored": 13.571,
+   "ratio_if_drums_sized_without_rope": 10.625,
+   "output_peak_torque_Nm": 23.8,
+   "output_no_load_speed_rad_s": 18.8,
+   "rope_force_at_peak_N": 260,
+   "wraps_on_motor_drum": 4,
+   "preload_N": 170,
+   "tight_side_N": 301,
+   "strength_over_load": {
+    "low": 13.3,
+    "high": 18.8
+   },
+   "share_of_breaking_load": 0.075,
+   "within_low_creep_share": true,
+   "load_on_motor_drum_bearings_N": 341,
+   "motor_turns_over_range": 4.0,
+   "motor_drum_length_mm": 31.5,
+   "centre_distance_mm": 110.0,
+   "rope_stretch_at_peak_mm": 0.143,
+   "output_give_at_peak_deg": 0.085,
+   "thickness_mm": 68.0,
+   "footprint_mm": [
+    252,
+    126
+   ],
+   "large_drum_arc_deg": 170.0,
+   "printed_g": {
+    "large_drum": 211,
+    "small_drum": 9,
+    "frame": 112,
+    "tensioner": 8
+   },
+   "mass_g": 828,
+   "printed_pieces": 4
+  }
+ },
+ "knee_at_8_to_1": {
+  "joint": "knee at 8:1",
+  "ratio": 8.0,
+  "range_deg": 120.0,
+  "small_drum_groove_mm": 14.0,
+  "large_drum_groove_mm": 126.0,
+  "large_drum_radius_mm": 63.0,
+  "ratio_if_rope_ignored": 9.0,
+  "ratio_if_drums_sized_without_rope": 7.125,
+  "output_peak_torque_Nm": 15.8,
+  "output_no_load_speed_rad_s": 28.3,
+  "rope_force_at_peak_N": 260,
+  "wraps_on_motor_drum": 4,
+  "preload_N": 170,
+  "tight_side_N": 301,
+  "strength_over_load": {
+   "low": 13.3,
+   "high": 18.8
+  },
+  "share_of_breaking_load": 0.075,
+  "within_low_creep_share": true,
+  "load_on_motor_drum_bearings_N": 341,
+  "motor_turns_over_range": 2.67,
+  "motor_drum_length_mm": 26.8,
+  "centre_distance_mm": 78.0,
+  "rope_stretch_at_peak_mm": 0.118,
+  "output_give_at_peak_deg": 0.105,
+  "thickness_mm": 63.3,
+  "footprint_mm": [
+   188,
+   94
+  ],
+  "large_drum_arc_deg": 170.0,
+  "printed_g": {
+   "large_drum": 81,
+   "small_drum": 8,
+   "frame": 112,
+   "tensioner": 8
+  },
+  "mass_g": 697,
+  "printed_pieces": 4
+ },
+ "knee_torque_needed": {
+  "14 kg": {
+   "peak_Nm": 16.3,
+   "rms_Nm": 9.9
+  },
+  "16 kg": {
+   "peak_Nm": 18.6,
+   "rms_Nm": 11.3
+  },
+  "18 kg": {
+   "peak_Nm": 20.9,
+   "rms_Nm": 12.7
+  },
+  "23 kg": {
+   "peak_Nm": 26.7,
+   "rms_Nm": 16.2
+  }
+ },
+ "rev_a": {
+  "hip": {
+   "ratio": 8.0,
+   "peak": 15.0,
+   "mass": 965.0,
+   "length": 126.5,
+   "od": 103.0,
+   "printed_pieces": 15
+  },
+  "knee": {
+   "ratio": 12.0,
+   "peak": 25.0,
+   "mass": 1186.0,
+   "length": 126.5,
+   "od": 151.0,
+   "printed_pieces": 15
+  }
+ },
+ "actuators_per_leg_g": {
+  "rev_a": 3116,
+  "capstan_estimate": 2202,
+  "saved": 914
+ },
+ "twelve_actuators_kg": {
+  "rev_a": 12.46,
+  "capstan_estimate": 8.81
+ },
+ "references": {
+  "cara": {
+   "mass_kg": 14.25,
+   "size_mm": [
+    630.55,
+    456.81,
+    427.51
+   ],
+   "joints": 12,
+   "ratio": "8:1",
+   "motor": "Eaglepower 90KV",
+   "cost_usd": 3300
+  },
+  "capstan_test_stand": {
+   "mass_g": 852,
+   "ratio_stated": "8.55:1 on the web page, 8:1 in the build guide",
+   "rope": "Dyneema DM20 2 mm",
+   "output_range_deg": 120,
+   "ratio_from_its_drums_on_the_rope_centre_line": 7.956,
+   "measured": {
+    "small_drum_groove_mm": 14.0,
+    "small_drum_land_mm": 17.0,
+    "groove_pitch_mm": 3.5,
+    "groove_turns": 8,
+    "small_drum_length_mm": 43.0,
+    "big_drum_groove_mm": 125.3,
+    "big_drum_thickness_mm": 28.0,
+    "big_drum_rim_deg": 258,
+    "big_drum_pla_g": 149,
+    "rope_mm": 2.0,
+    "output_travel_deg": 120,
+    "current_limit_A": 36
+   },
+   "hardware_usd_without_motor_and_driver": 31.57
+  },
+  "peak_at_the_test_stands_current": {
+   "current_A": 36,
+   "motor_Nm": 3.31,
+   "output_Nm_8_to_1": 25.1,
+   "output_Nm_12_to_1": 37.7,
+   "rope_tight_side_N": 477,
+   "note": "short bursts only; the motor's heating at this current is not measured"
+  }
+ },
+ "arm": [
+  {
+   "robot_kg": 16.0,
+   "com_shift_mm": 16.1,
+   "share_of_half_track": 0.093,
+   "load_at_reach_that_tips_it_kg": 10.7
+  },
+  {
+   "robot_kg": 23.0,
+   "com_shift_mm": 11.2,
+   "share_of_half_track": 0.065,
+   "load_at_reach_that_tips_it_kg": 15.8
+  }
+ ]
+}
