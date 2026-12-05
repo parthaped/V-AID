@@ -45,7 +45,7 @@ CHASE is named for its five subsystems: **C**apstan actuation (the rope-drive le
 | [docs/](docs/README.md) | planning documents: proposal, requirements, statement of work, block diagrams, compute and memory design |
 | [docs/chase-dog/](docs/chase-dog/) | result files, figures and videos the tools write |
 | [docs/assignments/](docs/assignments/) | course submissions: the Round I deck and what builds it, the cost assessment, the statement of work |
-| `index.html` | the project vision board, served by GitHub Pages at https://parthaped.github.io/V-AID/ (drawn before this design; not yet updated) |
+| `index.html` | the project vision board, served by GitHub Pages at https://parthaped.github.io/V-AID/ : nine boards on the need, the robot as drawn, the simulated fetch run, the budget, the risks and the roadmap |
 
 ## Running it
 

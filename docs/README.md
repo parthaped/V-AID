@@ -1,6 +1,6 @@
 # CHASE Capstone Documents
 
-Planning documents for CHASE, a legged robot dog with an arm and a personal memory. Rutgers ECE Senior Capstone Design, 14:332:449 (Fall 2026) and 14:332:448 (Spring 2027). Team SP27-26: Partha Pediredla (point of contact), Shiv Patel, Ved Patel, Tirth Patel; advisor Prof. Zhao Zhang. Vision board with the 3D digital twins: https://parthaped.github.io/V-AID/
+Planning documents for CHASE, a legged robot dog with an arm and a personal memory. Rutgers ECE Senior Capstone Design, 14:332:449 (Fall 2026) and 14:332:448 (Spring 2027). Team SP27-26: Partha Pediredla (point of contact), Shiv Patel, Ved Patel, Tirth Patel; advisor Prof. Zhao Zhang. Vision board, with the robot as drawn and the simulated fetch run: https://parthaped.github.io/V-AID/
 
 CHASE is the project name since 2026-11-29. The letters are the five subsystems the robot is built from: Capstan actuation (the rope-drive leg joints the team builds), Human identification (face and voice), Articulated manipulation (the arm), Semantic memory (what it retains about each person) and Edge inference (speech, vision and language models on the computer it carries). CHASE replaced the working name V-AID, which survives in the repository name, the site address and the code identifiers (`vaid_*`, `VAID_*`), all left unchanged so that paths, links and trained policies keep working. Since 2026-12-04 the robot is the capstan-drive dog of the repository's [README](../README.md); the planning documents below carry a dated note where their mechanical sections are superseded.
 
